@@ -14,7 +14,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.7`; increase it for every shipped package change.
+- Current package version: `0.7.8`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
@@ -307,3 +307,35 @@ the offending fragment instead of weakening required privacy/access guidance.
 The supported listing metadata and separate connector registration requirement
 remain unchanged. This work does not send an appeal, publish a version, make an
 authenticated MCP call or modify a hosted platform environment.
+
+## Returned-navigation correction, 2026-12-13 (0.7.8)
+
+The owner supplied the fresh refusal for 0.7.7 at commit
+`c05e15ea4ccb6742abc0063508bf947c782ca59d`. The commands/web-addresses file finding
+now names only SKILL; architecture is no longer named. Security scanning passed.
+The report still gives no exact line/matched fragment. Supported listing-field
+warnings remain. Do not equate their presence with a failed security scan.
+
+SKILL alone retained three unnecessary address-shaped examples: an employee page
+route, an internal run API route and a made-up absolute result path. Use the actual
+authenticated automation page returned by Motivs instead of either route. This
+also agrees with the existing rule that agents use MCP, not internal HTTP APIs.
+The result example now uses `report_path`, explicitly defined as the actual file
+created, reopened and verified within the runner-supplied output directory. The
+output map key/schema and source adapter signature stay the same. No platform
+route is renamed and no hosted service is changed.
+
+The full nine-step privacy-first workflow, collaboration/versions reference, MCP
+configuration, product image and licenses remain unchanged from 0.7.7. The manifest
+example is unchanged. The only backend-result example change is replacing a
+fabricated path constant with a binding to the real verified file. Add regressions
+for the removed address examples and retained result/adapter structure.
+
+This is a defensible documentation correction and a focused compatibility attempt;
+it does not establish the portal's private matching rule or promise acceptance.
+Native strict validation, package checks and local tests are not live OAuth or
+ordinary-run acceptance. Check the new 0.7.8 report for its exact merged commit
+on the existing submission after owner merge. Do not drop supported policy links,
+source identifiers, permissions or validation obligations to silence a finding.
+If required API terminology still triggers the filter, request precise reviewer
+feedback with the exact report before further broad edits.

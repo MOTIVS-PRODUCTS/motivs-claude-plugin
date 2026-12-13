@@ -182,6 +182,8 @@ def check(root):
     for path in (skill_dir / 'SKILL.md', skill_dir / 'references/architecture.md'):
         require(not schematic.search(path.read_text()),
                 f"replace schematic artifact rows and placeholder links with prose: {path.relative_to(root)}")
+    require(not re.search(r'/(?:api|automations|platform)/', skill),
+            "use returned navigation and actual output paths, not hard-coded internal address examples")
     normalized = ' '.join(skill.split())
     for guard in (
         'Never obtain, reconstruct, or execute omitted helper programs.',

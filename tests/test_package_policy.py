@@ -149,6 +149,33 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                     self.run_check()
         path.write_text(original)
 
+    def test_internal_address_examples_are_not_reintroduced(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for snippet in ('/automations/example', '/api/automations/example/platform-runs', '/platform/run/outputs/example.xlsx'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + '\n' + snippet + '\n')
+                with self.assertRaisesRegex(ValueError, 'hard-coded internal address examples'):
+                    self.run_check()
+        path.write_text(original)
+
+    def test_result_example_uses_real_output_binding_with_the_same_contract(self):
+        import ast
+        import re
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        blocks = re.findall(r'```python\n(.*?)\n```', path.read_text(), re.S)
+        signature = ast.parse(blocks[0]).body[0]
+        self.assertEqual(signature.name, 'run_automation')
+        self.assertEqual([arg.arg for arg in signature.args.args], ['input_paths', 'output_dir', 'parameters'])
+        result = ast.parse(blocks[1], mode='eval').body
+        values = {key.value: value for key, value in zip(result.keys, result.values)}
+        self.assertEqual(values['status'].value, 'passed')
+        outputs = values['outputs']
+        self.assertEqual(outputs.keys[0].value, 'excel_report')
+        self.assertIsInstance(outputs.values[0], ast.Name)
+        self.assertEqual(outputs.values[0].id, 'report_path')
+        self.assertIn('created, reopened and verified inside that supplied output directory', path.read_text())
+
     @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
     def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
         import os
