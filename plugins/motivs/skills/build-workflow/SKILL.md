@@ -1,5 +1,5 @@
 ---
-name: excel-workflow-automation-builder
+name: build-workflow
 description: "Build, validate, repair, and maintain one platform-hosted Marimo automation for recurring Excel/CSV work, including reports, reconciliations, deterministic calculations, constrained plans, forecasts, scenarios, and decision support. Use when a user asks an AI tool to find a draft or existing Motivs automation by name, define its business outcome and rules, turn its metadata-only data contract into one self-contained automation notebook, validate it against protected examples inside Motivs, or repair a failed version. Always use the minimum sufficient intelligence: keep ordinary reporting on the existing deterministic path and activate prediction, simulation, allocation, or comparison only when the requested outcome requires it. Source rows and cell values stay in Motivs Platform. The only successful deliverable is a contract-bound, validated platform automation version and Motivs URL. Do not ask the user to upload protected examples to the AI tool or create local bundles."
 ---
 
