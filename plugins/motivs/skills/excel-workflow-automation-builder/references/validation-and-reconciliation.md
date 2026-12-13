@@ -12,7 +12,7 @@ Detect required fields, optional fields, unexpected fields, renamed fields, remo
 
 Check that numbers, dates, datetimes, currencies, percentages, booleans, and identifiers parse safely. Preserve leading zeros where required. Apply configured blank-value and locale rules.
 
-Prefer Pandera when available for formal DataFrame schema validation, lazy error reports, range/category checks, and reusable contract checks. If Pandera is missing, implement explicit plain-Python/pandas checks for the same critical rules and show a runtime capability warning.
+Implement explicit plain-Python/pandas schema validation, collected error reports, range/category checks and reusable contract checks. Required-column, type, key, nullability and business-rule checks remain mandatory; do not make validation depend on an extra package outside the documented hosted runner.
 
 ## Business Rules, Duplicates, And Joins
 
@@ -54,9 +54,9 @@ Critical issues must never be bypassed with a generic `Continue anyway`. Overrid
 
 ## Audit Logging
 
-Create an in-notebook and optional local JSON audit record for every run with run ID, timestamp, notebook version, parameters, input filenames and hashes, classifications, schema/template/rule versions when applicable, validation findings, employee decisions, row counts by stage, control values, output paths and hashes, execution mode, and success/failure status.
+Create an in-notebook and optional platform-side JSON audit record for every run with run ID, timestamp, notebook version, parameters, input filenames and hashes, classifications, schema/template/rule versions when applicable, validation findings, employee decisions, row counts by stage, control values, output paths and hashes, execution mode, and success/failure status.
 
-Include dependency/capability status in the audit record: DuckDB available/used, Pandera available/used, formula recalculation method, Excel/LibreOffice availability when tested, and any fallback mode.
+Include dependency/capability status in the audit record: DuckDB available/used, plain-Python/pandas validation method, formula recalculation method and the platform capability actually confirmed by validation, and any fallback mode.
 
 Do not log passwords, full card details, tokens, API keys, secrets, or unnecessary personal data.
 

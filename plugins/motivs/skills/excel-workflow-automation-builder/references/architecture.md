@@ -32,7 +32,7 @@ Keep these sections in the same notebook:
 - Transformations as local functions.
 - Optional DuckDB helper functions for large data and reconciliation.
 - Validation and reconciliation functions.
-- Optional Pandera schemas for serious validation when available.
+- Explicit plain-Python and pandas schema checks for required fields, types, keys, nullability and business constraints.
 - Excel/template handling.
 - Output generation.
 - Output-file reopening and verification.

@@ -14,7 +14,7 @@ Include a `run_self_checks()` function that verifies:
 - Type parsers preserve identifiers, dates, currency, percentages, and leading zeros.
 - Duplicate and join controls behave as expected.
 - DuckDB-backed reconciliation helpers work when DuckDB is available.
-- Pandera-backed validation helpers work when Pandera is available, and plain-Python checks work when it is missing.
+- Plain-Python and pandas validation checks enforce required fields, types, key uniqueness, nullability and business constraints without an extra validation package.
 - Reconciliation controls catch failures.
 - Report generation writes a valid output file.
 - Generated output can be reopened and required sheets/control rows are present.

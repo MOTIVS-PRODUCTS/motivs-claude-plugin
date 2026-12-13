@@ -1,18 +1,23 @@
 # Anthropic submission and release
 
-Follow-up evidence and the unsubmitted 0.7.10 draft are recorded in
-[the 0.7.9 text-refusal research](development/directory-review-0.7.9.md). Its
-packaging checks are conservative; the directory's exact match remains unknown.
+The 0.7.10 report cleared the previous text finding but added a person-approval
+refusal. The current 0.7.11 candidate corrects contradictory runtime guidance;
+see [the runtime-boundary review](development/directory-review-0.7.10.md).
+The exact behavior matched by the new private check remains unknown.
 
-The expanded 0.7.8 refusal and the narrow 0.7.10 correction are reviewed in
+Earlier text-filter research and the 0.7.10 candidate are recorded in
+[the 0.7.9 text-refusal research](development/directory-review-0.7.9.md).
+
+The expanded 0.7.8 refusal and the narrow 0.7.9 correction are reviewed in
 [the remaining-finding audit](development/directory-review-0.7.8.md). That audit
 distinguishes confirmed package defects, private-scanner hypotheses and checks
 that cannot establish directory acceptance.
 
 ## Status
 
-This repository is prepared for a first submission, not a published directory
-listing. Local checks cover package structure and selected invariants only. They
+This repository has an active first submission and is not a published directory
+listing. Version 0.7.10 passed security scanning but remains refused for person
+approval; 0.7.11 has not been checked by the directory. Local checks cover package structure and selected invariants only. They
 do not establish live workflow success, legal compliance, or Anthropic approval.
 No reviewer account, compliance attestation, or demo evidence is supplied here.
 
@@ -23,7 +28,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.9`; increase it for every shipped package change.
+- Current package version: `0.7.11`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
