@@ -8,13 +8,13 @@ Produce one **Motivs Platform automation version**. Motivs Platform is the runti
 
 The automation version contains:
 
-- One source module: `automation.py`.
+- One self-contained Python automation source module, with the exact source filename defined in the main skill.
 - The platform-rendered UI manifest: `manifest.json`.
 - Hosted runner requirements: `requirements.txt`.
 - Optional permitted profile metadata: `profile.json`.
 - Validation evidence and unresolved checks: `validation_report.json`.
 
-The only source/logic file is `automation.py`, a self-contained Marimo notebook. It is the app, pipeline, validation harness, report generator, and maintainer handoff.
+The only source/logic file is the automation source module, a self-contained Marimo notebook. It is the app, pipeline, validation harness, report generator, and maintainer handoff.
 
 Do not create archives, executable launchers, desktop shortcuts, local output folders as the handoff, project folders, page modules, engine packages, transformation packages, YAML configs, separate test files, or workflow registries.
 

@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.7.10 - 2026-12-13
+
+- Clarify source filename components and authenticated navigation in human-readable prose.
+- Preserve the exact source filename, adapter, manifest examples and all access/privacy rules.
+- Retain external workbook reference checks and temporary authenticated result delivery.
+- This candidate remains subject to Anthropic directory review.
+
 ## 0.7.9 - 2026-12-13
 
 - Address the connected assistant instead of a different AI client.

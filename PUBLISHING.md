@@ -1,6 +1,10 @@
 # Anthropic submission and release
 
-The expanded 0.7.8 refusal and the narrow 0.7.9 correction are reviewed in
+Follow-up evidence and the unsubmitted 0.7.10 draft are recorded in
+[the 0.7.9 text-refusal research](development/directory-review-0.7.9.md). Its
+packaging checks are conservative; the directory's exact match remains unknown.
+
+The expanded 0.7.8 refusal and the narrow 0.7.10 correction are reviewed in
 [the remaining-finding audit](development/directory-review-0.7.8.md). That audit
 distinguishes confirmed package defects, private-scanner hypotheses and checks
 that cannot establish directory acceptance.

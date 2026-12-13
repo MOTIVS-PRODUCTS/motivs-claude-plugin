@@ -12,7 +12,7 @@ Generated reports use temporary delivery storage only. Each file is deleted afte
 
 ## Treat Spreadsheets As Untrusted
 
-Validate file types, reject suspicious paths, avoid arbitrary code execution, avoid evaluating formulas as Python, avoid executing macros automatically, avoid following unapproved external links, avoid importing arbitrary user-provided Python, sanitize filenames, use safe temporary directories, prevent path traversal, limit file sizes through in-notebook settings, and log security-related rejections.
+Validate file types, reject suspicious paths, avoid arbitrary code execution, avoid evaluating formulas as Python, avoid executing macros automatically, avoid following unapproved external references, avoid importing arbitrary user-provided Python, sanitize filenames, use safe temporary directories, prevent path traversal, limit file sizes through in-notebook settings, and log security-related rejections.
 
 ## Logging
 

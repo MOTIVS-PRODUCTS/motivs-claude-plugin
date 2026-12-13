@@ -163,6 +163,13 @@ def check(root):
         body = path.read_text()
         require(not prohibited.search(body),
                 f"unsupported setup, retrieval or address text in guidance: {path.relative_to(root)}")
+        # Additional candidates documented in public reports of the same portal
+        # refusal. These are conservative packaging checks, not its private
+        # matcher. Ordinary words and Python filenames may look like retrieval
+        # instructions or a Paraguay domain; keep the instructions explicit.
+        require(not re.search(r'\b(?:link(?:s|ed|ing)?|fetch(?:es|ed|ing)?)\b'
+                              r'|\b[A-Za-z_][A-Za-z0-9_-]*\.py\b', body, re.IGNORECASE),
+                f"ambiguous retrieval wording or domain-shaped source filename: {path.relative_to(root)}")
         require(not any(name in body for name in (
             'scaffold_studio.py', 'check_platform_adapter.py', 'intelligence_kernels.py',
             'development/helpers',
@@ -185,6 +192,9 @@ def check(root):
     require(not re.search(r'/(?:api|automations|platform)/', skill),
             "use returned navigation and actual output paths, not hard-coded internal address examples")
     normalized = ' '.join(skill.split())
+    source_name = re.search(r'base filename is `([^`]+)` and its file extension is `([^`]+)`', skill)
+    require(source_name is not None and ''.join(source_name.groups()) == 'automation.py',
+            'preserve the exact platform-required source filename in explicit prose')
     # Keep this Claude skill addressed to the connected assistant. The portal
     # report mentions instructions starting another AI agent, but does not
     # disclose its exact match. This catches legacy authoring text, not the
