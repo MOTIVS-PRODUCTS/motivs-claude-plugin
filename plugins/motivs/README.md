@@ -1,7 +1,5 @@
 # Motivs
 
-![Motivs](assets/logo.png)
-
 Motivs is the product and company brand of MOTIVS OÜ, the publisher behind
 [motivs.ai](https://motivs.ai).
 
@@ -84,7 +82,7 @@ cell values stay in Motivs throughout execution and report checking.
 
 ## Package version
 
-Package version: **0.7.4**. See the [changelog](CHANGELOG.md).
+Package version: **0.7.5**. See the [changelog](CHANGELOG.md).
 The repository's [submission guide](https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin/blob/main/PUBLISHING.md)
 covers maintainer checks and the separate Anthropic review process.
 Maintainer checks and CI configuration are not installed with this plugin.

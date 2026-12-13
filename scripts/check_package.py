@@ -106,6 +106,21 @@ def check(root):
     }}}, "MCP must contain only the production OAuth endpoint, no embedded credentials")
     require(not any(key in manifest for key in ('hooks', 'commands', 'agents', 'lspServers')),
             "new executable components require an explicit preflight review")
+    require(manifest.get('icon') == './.claude-plugin/icon.png',
+            "listing icon must use ./.claude-plugin/icon.png")
+    require(not (root / 'assets/logo.png').exists(), "legacy listing icon must not be duplicated")
+    for key in ('documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl'):
+        require(isinstance(manifest.get(key), str) and manifest[key].startswith('https://'),
+                f"directory listing needs an HTTPS {key}")
+    # This package uses its image only as listing metadata. Do not reintroduce a
+    # README/code reference that the directory has flagged as an executable asset.
+    for name in names:
+        path = root / name
+        if path.suffix.lower() not in text_types or name == '.claude-plugin/plugin.json' or not path.is_file():
+            continue
+        body = path.read_text(encoding='utf-8')
+        require('icon.png' not in body and 'logo.png' not in body,
+                f"listing image must be referenced only by manifest metadata: {name}")
     for key in ('icon', 'skills', 'mcpServers'):
         path = root / manifest[key]
         require(path.exists() and path.resolve().is_relative_to(root), f"invalid {key} path")
