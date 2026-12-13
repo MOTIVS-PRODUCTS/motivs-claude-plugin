@@ -7,7 +7,7 @@ description: "Build, validate, repair, and maintain one platform-hosted Marimo a
 
 ## Non-Negotiable Output
 
-Create **one platform automation version per automation**. Motivs Platform is the runtime, UI renderer, and system of record. The only source/logic file remains one self-contained Python/Marimo-compatible `automation.py` notebook module.
+Create **one platform automation version per automation**. Motivs Platform is the runtime, UI renderer, and system of record. The only source/logic file remains one self-contained Python/Marimo-compatible notebook module. Its base filename is `automation` and its file extension is `.py`; preserve this exact source filename.
 
 The handoff is the authenticated Motivs automation URL together with the exact
 candidate version, its source/manifest and runner requirements, any permitted
@@ -81,14 +81,14 @@ requirement and must never be claimed as performed when it was not.
 
 Motivs Platform is the default runtime and source of truth. The Motivs plugin has two layers:
 
-- **MCP server**: the agent control surface for finding folders and automations, reading metadata-only contracts, editing metadata, uploading immutable versions, validating against protected examples, reading safe validation feedback, and fetching repair packages.
-- **Skill**: the automation-building methodology for inspecting spreadsheets, designing the pipeline, writing `automation.py`, validating outputs, and deciding when an automation is ready.
+- **MCP server**: the agent control surface for finding folders and automations, reading metadata-only contracts, editing metadata, uploading immutable versions, validating against protected examples, reading safe validation feedback, and creating repair packages.
+- **Skill**: the automation-building methodology for inspecting spreadsheets, designing the pipeline, writing the automation source module, validating outputs, and deciding when an automation is ready.
 
 Use platform mode for every automation. The plugin's Streamable HTTP MCP server is the only control surface for agent operations. The host performs OAuth 2.1 discovery, opens Motivs consent, stores the resulting credentials, and sends short-lived bearer tokens to MCP. Never ask the user for a shared agent token, never embed platform credentials in generated files, and never call internal platform APIs directly.
 
 If Motivs MCP tools are unavailable or report that the connection is missing, stop and ask the user to connect Motivs in the host's plugin/MCP settings. Do not replace the hosted handoff with a local script, raw HTTP request, zip bundle, or desktop launcher.
 
-Read [Platform Agent Bridge](references/platform-agent-bridge.md) when connecting, fetching context, uploading source, validating, or repairing through Motivs MCP.
+Read [Platform Agent Bridge](references/platform-agent-bridge.md) when connecting, reading context, uploading source, validating, or repairing through Motivs MCP.
 Read [Platform UI Contract](references/platform-ui-contract.md) when defining employee-visible inputs, actions, status, results, file delivery, errors, or Show work evidence.
 
 Privacy-first workflow:
@@ -279,7 +279,7 @@ Use this internal notebook layout:
 9. Add lightweight self-tests inside the notebook. Prefer focused synthetic checks over broad generated test suites. Protected historical reproduction and expected-workbook comparison run inside Motivs after upload.
 10. Review the source for a top-level callable `run_automation(input_paths, output_dir, parameters)` adapter before upload. This is a source review, not an execution result. Use the exact candidate's platform validation in step 14 to establish whether import, adapter, static, and protected execution checks pass; repair any reported defect as a new immutable version.
 11. Keep execution inside Motivs. Do not launch the generated notebook or add its dependencies to the assistant host. If platform validation is unavailable, report the blocker and leave the candidate unverified.
-12. Create platform upload artifacts: `automation.py`, `requirements.txt`, `manifest.json`, `profile.json` where available, and `validation_report.json`.
+12. Create platform upload artifacts: the automation source module, `requirements.txt`, `manifest.json`, `profile.json` where available, and `validation_report.json`.
 13. Upload to the existing automation with the current `contract_revision_id`. In collaboration workspaces, also pass the selected exact `parent_version_id` and `change_summary`; never infer the parent from the newest version number.
 14. Queue protected isolated validation with `validate_automation`; poll `get_run` until it completes. The run carries `certificate`: the version measured against its own declaration on the protected examples, with counts and column names only, cell values stay inside Motivs. Read every entry whose outcome is `failed` or `questioned` as a defect list: fix the code, upload a new immutable version, validate again, and repeat until no failed or questioned entry is attributable to the code. A doubt that is a property of the data itself may stand; name it in your report. Never edit the `verification` declaration to make a check agree: it is the norm the code is measured against, and reshaping it to fit the output would check the code against itself. Change it only when the meaning of the result genuinely changed, and say so explicitly. Use `create_repair_package`, always with the `run_id` of the run you are repairing, when a correction needs the full evidence: it answers with your own source, the manifest and the contract beside that run's feedback. An omitted run ID is not a reliable repair target; always identify the failed run explicitly. The loop has a budget: when the third validation round still ends failed or questioned for the same reason, stop repairing and surface it. Tell the user in their language what stands in the way — which check disagrees, on which columns, and what would resolve it: an answer to a concrete question, a deliberate declaration change, or data the file does not carry. Ask that one concrete question instead of attempting a fourth guess; a silent endless repair loop wastes the user's time and hides the real blocker.
 14a. The same run carries `validation.issues`: how the produced outputs compare with the protected finished-report examples. Every issue names its contract and sheet and carries counts and column names, never a cell value. `csv_fields_mismatch` names `expected_columns`, `missing_columns` and `unexpected_columns`. `csv_content_mismatch` lists, per shared column, `differing_rows` out of `rows_compared` and a coarse `difference` band: `rounding` means the two sides agree to within half a percent, so a dtype or rounding fix is enough; `close` means the shape is right and a term is missing; `different` means the formula or the grouping is wrong; `not_numeric` means the column is text. For a workbook, `workbook_dimensions_mismatch` gives `expected_dimensions` and `produced_dimensions` as rows by columns, and `workbook_content_mismatch` and `workbook_format_mismatch` stay separate on purpose: values and layout are different defects, and a formatting gap alone never means the numbers are wrong. Both carry `cells_differing`, `cells_missing`, `cells_unexpected` and per-column counts labelled by the contract layout's name for the column, falling back to your own workbook's heading only where the layout names none. A content column whose value pairs differ also carries `difference`, with the same meaning as the csv bands: `rounding` says the two sides agree to within half a percent, so fix the dtype or the rounding rule rather than the formula; `close` means a term is missing; `different` means the formula or grouping is wrong; `not_numeric` means text differs. Missing cells name their coordinates in `missing_cells` (up to five): each is a cell the example occupies and your workbook does not — write that cell, with your own wording when it sits in a described preamble row. A format mismatch also carries `properties`: which formatting property differs and in how many cells, so repair the named property rather than guessing through fonts. When one property accounts for every differing cell it is listed under `systematic_properties` — that is a difference between the two writers, not a defect you introduced cell by cell, so change that one setting instead of editing cells. Before repairing again, compare these counts with the previous round: a count that fell proves the last fix worked and shows what is left, a count that did not move means the guess was wrong and repeating it spends a round of the budget for nothing. Repair the column with the largest count first, and when the counts stop moving, that is the moment to ask the one concrete question rather than guess a fourth time.
@@ -287,7 +287,7 @@ Use this internal notebook layout:
 
 ## Guardrails
 
-- Never silently map fields, merge duplicates, refresh links, execute macros, overwrite outputs, or bypass failed controls.
+- Never silently map fields, merge duplicates, refresh workbook references or connections, execute macros, overwrite outputs, or bypass failed controls.
 - Never mark a report successful when a required input, mapping, rule, transformation, validation, reconciliation, or workbook dependency is unresolved.
 - Never expose raw tracebacks to the employee. Show plain-language errors and keep technical details in a maintainer section.
 - Never modify original input or template files. Work on copies.
@@ -315,8 +315,8 @@ assistant host or add dependencies there. Never hide clipping or sampling.
 The automation is ready only when:
 
 - The final deliverable is one Motivs Platform automation URL and a validated automation version.
-- The automation contains exactly one source/logic file: the `automation.py` module.
-- Platform mode includes `automation.py`, `requirements.txt`, `manifest.json`, profile/validation artifacts where available, version metadata, and the platform validation status.
+- The automation contains exactly one source/logic file: the Python automation module with the base filename and extension specified above.
+- Platform mode includes the automation source module, `requirements.txt`, `manifest.json`, profile/validation artifacts where available, version metadata, and the platform validation status.
 - The manifest uses `ui.mode = "platform-rendered"` and the notebook exposes `run_automation(input_paths, output_dir, parameters)`.
 - Historical examples or supplied sample data have been inspected.
 - Material business rules are confirmed or clearly marked as unresolved.
@@ -333,7 +333,7 @@ The automation is ready only when:
 When reporting the outcome, use the creator's language and the actual returned
 metadata. State the automation name, whether its checks passed or what remains
 unresolved, the exact authenticated Motivs URL, candidate version, contract
-revision, validation run/verdict and current working pin. Never invent a link,
+revision, validation run/verdict and current working pin. Never invent a navigation address,
 version identifier, readiness status or artifact path.
 
 For use of a validated automation, explain these steps in plain language:
@@ -346,7 +346,7 @@ For use of a validated automation, explain these steps in plain language:
 4. Access the authenticated results through the platform's Results panel.
 
 Keep source and result navigation inside Motivs. Do not substitute local staging
-paths or generic link placeholders for the real authenticated handoff.
+paths or generic navigation placeholders for the real authenticated handoff.
 
 
 If checks fail, do not show a success message. Show what matched, what failed, affected rows/cells/totals/steps, likely reasons, missing decisions, unsupported features, and the exact next fix needed.

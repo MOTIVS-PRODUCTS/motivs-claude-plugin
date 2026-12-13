@@ -40,7 +40,7 @@ Archiving a folder also archives its active automations without changing their I
 
 If discovery fails because an automation or folder is archived, explain the explicit restore action in Motivs. Never restore, recreate, select a different automation/version, or change folder placement to bypass an archive or access refusal. Source version IDs and parent relationships remain unchanged after restore.
 
-A revoked grant or suspended membership stops affected queued/running jobs. `stopped` is terminal for that run, even if access is later restored. Do not treat it as validation failure to repair around, reuse an old token/link, retry execution without current authority, or retrieve the output by another route. Ask for the relevant access or a fresh connection when required. Other authorized resources and independently accepted delegations are not automatically revoked.
+A revoked grant or suspended membership stops affected queued/running jobs. `stopped` is terminal for that run, even if access is later restored. Do not treat it as validation failure to repair around, reuse an old token or navigation address, retry execution without current authority, or retrieve the output by another route. Ask for the relevant access or a fresh connection when required. Other authorized resources and independently accepted delegations are not automatically revoked.
 
 ## Data boundary
 

@@ -6,7 +6,7 @@ Use this reference when reading, writing, comparing, or preserving workbooks and
 
 Never modify original input or template files. Work on copies.
 
-Use Motivs' normalized Parquet regions for data transformation when available. Use the raw workbook path only for structural inspection or an explicitly required structure-preserving copy. `python-calamine` is a read-only fallback; never use a fallback read as evidence that charts, macros, links, pivots, styles, or other workbook features can be safely written back.
+Use Motivs' normalized Parquet regions for data transformation when available. Use the raw workbook path only for structural inspection or an explicitly required structure-preserving copy. `python-calamine` is a read-only fallback; never use a fallback read as evidence that charts, macros, external workbook references, pivots, styles, or other workbook features can be safely written back.
 
 Do not open and save a customer workbook merely to normalize it. `openpyxl` does not preserve every Excel feature. When unsupported or preservation-sensitive features are detected, generate a separate output workbook or block the output with a clear limitation unless the confirmed specification defines a verified preservation path.
 
@@ -26,7 +26,7 @@ Do not introduce new styles, sheets, formulas, decorative formatting, or AI-styl
 
 ## Output Template Changes
 
-When a template changes, compare workbook type, sheet names/order, named ranges, Excel tables, headers, formulas, merged cells, hidden rows/sheets/columns, row heights, column widths, number formats, print areas, page setup, charts, pivots, conditional formatting, data validation, frozen panes, external links, formulas referring to other sheets, macros, workbook protection, inserted objects, output cells, protected cells, and cells that must never change.
+When a template changes, compare workbook type, sheet names/order, named ranges, Excel tables, headers, formulas, merged cells, hidden rows/sheets/columns, row heights, column widths, number formats, print areas, page setup, charts, pivots, conditional formatting, data validation, frozen panes, external workbook references, formulas referring to other sheets, macros, workbook protection, inserted objects, output cells, protected cells, and cells that must never change.
 
 Create a new template version, preserve the previous mapping, run historical reproduction tests, and block release if the new template cannot be populated safely.
 
@@ -49,9 +49,9 @@ Detect macros in XLSM files. Default behavior is to preserve macros where techni
 
 Execute a macro only in Excel-assisted mode when the macro is specifically identified, trusted, approved, logged, and required for safe completion.
 
-## External Links And Queries
+## External Workbook References And Queries
 
-Detect external workbook links, data connections, Power Query, linked pivot sources, and linked charts. Do not refresh external connections silently. Explain whether the workflow preserves, refreshes, replaces, or cannot safely support the connection.
+Detect external workbook references, data connections, Power Query, pivot sources that reference other data, and charts connected to other data sources. Do not refresh external connections silently. Explain whether the workflow preserves, refreshes, replaces, or cannot safely support the connection.
 
 ## Output Validation
 

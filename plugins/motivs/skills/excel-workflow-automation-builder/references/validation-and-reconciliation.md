@@ -4,7 +4,7 @@ Use this reference when defining in-notebook checks, issue severity, audit recor
 
 ## File Validation
 
-Before processing, check required inputs, optional inputs, supported formats, openability, non-empty files, required sheets/tables/named ranges, required columns or mappings, header rows, duplicate uploads, correct template, password protection, macros, external links, and file hashes.
+Before processing, check required inputs, optional inputs, supported formats, openability, non-empty files, required sheets/tables/named ranges, required columns or mappings, header rows, duplicate uploads, correct template, password protection, macros, external workbook references, and file hashes.
 
 ## Schema And Data-Type Validation
 

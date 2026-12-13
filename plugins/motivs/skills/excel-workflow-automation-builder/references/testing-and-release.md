@@ -47,7 +47,7 @@ as not verified. Protected outputs must remain in Motivs; never retrieve them in
 
 Before release:
 
-- Create `automation.py`.
+- Create the automation source module with the exact base filename and Python file extension defined in the main skill.
 - Create `manifest.json`.
 - Create `requirements.txt`.
 - Create `profile.json` only for agent-owned synthetic or deliberately shared inputs; never reconstruct protected platform profiles.

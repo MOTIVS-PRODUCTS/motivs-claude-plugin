@@ -188,6 +188,28 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                     self.run_check()
         path.write_text(original)
 
+    def test_literal_retrieval_words_and_domain_shaped_source_examples_are_rejected(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for snippet in ('Never invent a link.', 'Generic link placeholders.',
+                        'Write automation.py.', 'When fetching context.'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + '\n' + snippet + '\n')
+                with self.assertRaisesRegex(ValueError, 'ambiguous retrieval wording'):
+                    self.run_check()
+        path.write_text(original)
+
+    def test_source_filename_remains_exact_despite_its_prose_presentation(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for old, new in (('base filename is `automation`', 'base filename is `report`'),
+                         ('file extension is `.py`', 'file extension is `.txt`')):
+            with self.subTest(old=old):
+                path.write_text(original.replace(old, new, 1))
+                with self.assertRaisesRegex(ValueError, 'exact platform-required source filename'):
+                    self.run_check()
+        path.write_text(original)
+
     @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
     def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
         import os
