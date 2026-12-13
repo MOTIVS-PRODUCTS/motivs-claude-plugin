@@ -172,6 +172,16 @@ def check(root):
             require(not re.search(r'\s|^[a-zA-Z]+:', target)
                     and resolved.is_relative_to(skill_dir) and resolved.is_file(),
                     f"missing or external prose reference: {path.relative_to(root)} -> {target}")
+    # The two files still named in the 0.7.6 report contained schematic file
+    # trees and placeholder handoff links. Keep the guidance readable without
+    # those optional examples. The portal did not reveal its exact match rule.
+    schematic = re.compile(
+        r"(?m)^[ \t]*[│├└─ \t]*[A-Za-z_][\w-]*\.(?:py|json|txt|command|bat)(?:[ \t]|$)"
+        r"|(?m:^[ \t]*\[(?:platform URL|version id|platform .*path[^\]]*)\][ \t]*$)"
+    )
+    for path in (skill_dir / 'SKILL.md', skill_dir / 'references/architecture.md'):
+        require(not schematic.search(path.read_text()),
+                f"replace schematic artifact rows and placeholder links with prose: {path.relative_to(root)}")
     normalized = ' '.join(skill.split())
     for guard in (
         'Never obtain, reconstruct, or execute omitted helper programs.',

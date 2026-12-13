@@ -14,7 +14,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.6`; increase it for every shipped package change.
+- Current package version: `0.7.7`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
@@ -273,3 +273,37 @@ References for standard discovery and declaration rules:
 - https://code.claude.com/docs/en/plugins/manifest-reference#mcpservers
 - https://code.claude.com/docs/en/plugins/manifest-reference#standard-layout
 - https://claude.com/docs/plugins/pre-submission-checklist
+
+## Focused prose revision, 2026-12-13 (0.7.7)
+
+The owner supplied the fresh refusal for 0.7.6 at exact commit
+`0e8ca3bc9de4ef3c9886d74ee424777a5e593a4e`. Its file finding now names only
+SKILL and the architecture reference; manifest, release notes and change-management
+are no longer named there. Security scanning again passed. Listing-field warnings
+remain, as does the directory-policy refusal. The portal has not exposed a line
+number or exact matched substring; do not claim a proven regex root cause.
+
+Both remaining files contained optional schematic artifact listings. SKILL also
+contained a final-answer template with placeholder link-like lines. Replace those
+examples with clear prose requirements and keep the real artifact names, API
+identifiers, backend adapter, manifest structure and validation obligations.
+Remove named desktop-launcher examples from those two files while preserving the
+explicit prohibition on local bundles and launchers. No text is encoded or hidden,
+no file is disguised as another format and no omitted instruction is fetched.
+
+This revision changes only those two guidance files plus release metadata,
+maintainer checks/tests and this record. The full nine-step privacy-first workflow,
+complete collaboration/versions reference, MCP configuration, product image and
+licenses are unchanged from 0.7.6. Python/JSON adapter and manifest examples are
+unchanged. This is a focused compatibility attempt, not a publication guarantee.
+
+Preflight now rejects a return of the removed schematic rows and placeholder
+handoff lines in those two documents. That regression test does not reproduce
+Anthropic's private matcher. Current native validator and package checks remain
+necessary but cannot establish directory acceptance or live host/OAuth behavior.
+After the owner merges, review the new report for 0.7.7 and the actual merged
+commit. Keep all remaining exact findings. If needed, ask the reviewer to identify
+the offending fragment instead of weakening required privacy/access guidance.
+The supported listing metadata and separate connector registration requirement
+remain unchanged. This work does not send an appeal, publish a version, make an
+authenticated MCP call or modify a hosted platform environment.

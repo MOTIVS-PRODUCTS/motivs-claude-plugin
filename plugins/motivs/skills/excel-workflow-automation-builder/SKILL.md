@@ -9,20 +9,11 @@ description: "Build, validate, repair, and maintain one platform-hosted Marimo a
 
 Create **one platform automation version per automation**. Motivs Platform is the runtime, UI renderer, and system of record. The only source/logic file remains one self-contained Python/Marimo-compatible `automation.py` notebook module.
 
-Default handoff:
+The handoff is the authenticated Motivs automation URL together with the exact
+candidate version, its source/manifest and runner requirements, any permitted
+supporting evidence, the validation run and the platform-owned run/result view.
 
-```text
-Motivs Platform automation URL
-├── automation.py
-├── manifest.json
-├── requirements.txt
-├── profile.json / validation_report.json when available
-├── generated validation artifacts when useful
-├── run records
-└── platform-rendered run screen and current-run output delivery
-```
-
-Do **not** create `[Automation Name].zip`, `Run.command`, `Run.bat`, desktop launchers, or local-only automation bundles. If Motivs Platform cannot be reached, stop with the exact OAuth/MCP connection blocker. Do not substitute a local zip.
+Do **not** create local archives, executable launchers, desktop shortcuts, or local-only automation bundles. If Motivs Platform cannot be reached, stop with the exact OAuth/MCP connection blocker. Do not substitute a local zip.
 
 The notebook must contain:
 
@@ -339,31 +330,23 @@ The automation is ready only when:
 - Original files are not modified.
 - The employee can open the platform URL, use the Motivs-rendered run page, and access outputs/run logs there.
 
-When successful, report:
+When reporting the outcome, use the creator's language and the actual returned
+metadata. State the automation name, whether its checks passed or what remains
+unresolved, the exact authenticated Motivs URL, candidate version, contract
+revision, validation run/verdict and current working pin. Never invent a link,
+version identifier, readiness status or artifact path.
 
-```text
-**[Automation name] is ready.**
+For use of a validated automation, explain these steps in plain language:
 
-Motivs Platform:
-[platform URL]
+1. Open the authenticated automation page returned by Motivs.
+2. Review the version and validation status. In a collaboration workspace, only
+   a user with current `access.can_pin` (the automation owner or workspace Owner)
+   may explicitly select the working version; otherwise the existing pin stays.
+3. Add the required files in Motivs and use the configured primary run action.
+4. Access the authenticated results through the platform's Results panel.
 
-Version:
-[version id]
-
-To use it:
-1. Open the Motivs Platform URL.
-2. Review the delivered version and validation status. In a collaboration workspace, a user with current `access.can_pin` (the automation owner or workspace Owner) explicitly chooses the validated version for runs; otherwise the existing pin stays active.
-3. Open the automation.
-4. Upload the requested files.
-5. Click **[Configured run-button label]**.
-6. Get the generated outputs from the Results panel in Motivs.
-
-Notebook:
-[platform artifact path or local staging path]
-
-Outputs:
-[platform outputs/runs page]
-```
+Keep source and result navigation inside Motivs. Do not substitute local staging
+paths or generic link placeholders for the real authenticated handoff.
 
 
 If checks fail, do not show a success message. Show what matched, what failed, affected rows/cells/totals/steps, likely reasons, missing decisions, unsupported features, and the exact next fix needed.

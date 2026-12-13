@@ -8,17 +8,15 @@ Produce one **Motivs Platform automation version**. Motivs Platform is the runti
 
 The automation version contains:
 
-```text
-automation.py
-manifest.json
-requirements.txt
-profile.json              optional but preferred
-validation_report.json    required when checks were run
-```
+- One source module: `automation.py`.
+- The platform-rendered UI manifest: `manifest.json`.
+- Hosted runner requirements: `requirements.txt`.
+- Optional permitted profile metadata: `profile.json`.
+- Validation evidence and unresolved checks: `validation_report.json`.
 
 The only source/logic file is `automation.py`, a self-contained Marimo notebook. It is the app, pipeline, validation harness, report generator, and maintainer handoff.
 
-Do not create zip files, `Run.command`, `Run.bat`, desktop launchers, local output folders as the handoff, project folders, page modules, engine packages, transformation packages, YAML configs, separate test files, or workflow registries.
+Do not create archives, executable launchers, desktop shortcuts, local output folders as the handoff, project folders, page modules, engine packages, transformation packages, YAML configs, separate test files, or workflow registries.
 
 If Motivs Platform cannot be reached, stop and report the blocker. Do not substitute a local bundle.
 
