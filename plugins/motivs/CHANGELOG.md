@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.7.7 - 2026-12-13
+
+- Present artifact roles and final handoff requirements as prose instead of
+  schematic file trees or placeholder response templates.
+- Preserve source filenames, supported adapters, manifest fields, permissions,
+  validation rules and the authenticated service connection.
+- This package remains subject to Anthropic directory review.
+
 ## 0.7.6 - 2026-12-13
 
 - Clarify that source checks, protected execution and result verification take

@@ -138,6 +138,17 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                     self.run_check()
         path.write_text(original)
 
+    def test_schematic_artifact_rows_and_placeholder_handoff_are_rejected(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for snippet in ('\n```text\nautomation.py\nmanifest.json\n```\n',
+                        '\n[platform URL]\n'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + snippet)
+                with self.assertRaisesRegex(ValueError, 'schematic artifact rows and placeholder links'):
+                    self.run_check()
+        path.write_text(original)
+
     @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
     def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
         import os
