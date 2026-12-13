@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.7.9 - 2026-12-13
+
+- Address the connected assistant instead of a different AI client.
+- Replace obsolete skill-author instructions with client-independent runtime guidance.
+- Preserve the service connection, adapter, manifest examples and protected workflow.
+- This package remains subject to Anthropic directory review.
+
 ## 0.7.8 - 2026-12-13
 
 - Use authenticated navigation returned by Motivs instead of example page/API addresses.

@@ -176,6 +176,18 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         self.assertEqual(outputs.values[0].id, 'report_path')
         self.assertIn('created, reopened and verified inside that supplied output directory', path.read_text())
 
+    def test_guidance_does_not_address_a_different_client_or_the_skill_author(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for snippet in ('Codex should inspect the artifacts.',
+                        'A request for Codex to propose the report.',
+                        'Write the skill so it works across other clients.'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + '\n' + snippet + '\n')
+                with self.assertRaisesRegex(ValueError, 'address the connected assistant'):
+                    self.run_check()
+        path.write_text(original)
+
     @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
     def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
         import os

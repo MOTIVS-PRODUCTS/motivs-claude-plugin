@@ -1,5 +1,10 @@
 # Anthropic submission and release
 
+The expanded 0.7.8 refusal and the narrow 0.7.9 correction are reviewed in
+[the remaining-finding audit](development/directory-review-0.7.8.md). That audit
+distinguishes confirmed package defects, private-scanner hypotheses and checks
+that cannot establish directory acceptance.
+
 ## Status
 
 This repository is prepared for a first submission, not a published directory
@@ -14,7 +19,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.8`; increase it for every shipped package change.
+- Current package version: `0.7.9`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
