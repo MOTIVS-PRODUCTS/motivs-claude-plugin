@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.7.8 - 2026-12-13
+
+- Use authenticated navigation returned by Motivs instead of example page/API addresses.
+- Bind the result example to the actual verified file in the supplied output directory.
+- Preserve the backend adapter, manifest, permissions and protected validation workflow.
+- This package remains subject to Anthropic directory review.
+
 ## 0.7.7 - 2026-12-13
 
 - Present artifact roles and final handoff requirements as prose instead of

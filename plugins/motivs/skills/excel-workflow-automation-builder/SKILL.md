@@ -115,7 +115,7 @@ Follow [Collaboration, source versions, and working pins](references/collaborati
 
 The generated automation must not own the employee-facing frontend. Motivs Platform renders the final UI from `manifest.json` so every user gets the same branded product shell regardless of which AI agent generated the workflow.
 
-The AI-generated notebook supplies backend logic and metadata only. It may include a minimal Marimo maintainer view for inspection inside Motivs, but routine employees should run the automation from the platform-rendered page at `/automations/{automation_id}`.
+The AI-generated notebook supplies backend logic and metadata only. It may include a minimal Marimo maintainer view for inspection inside Motivs, but routine employees should run the automation from the authenticated automation page returned by Motivs.
 
 Every generated automation must keep the employee path clean:
 
@@ -171,7 +171,7 @@ def run_automation(
     ...
 ```
 
-The function must write all deliverable files inside `output_dir` and return a JSON-serializable result such as:
+The function must write all deliverable files inside `output_dir` and return a JSON-serializable result such as the example below. Here `report_path` is a string containing the actual path of the file the notebook has created, reopened and verified inside that supplied output directory; its basename must match the returned filename. It is not a fabricated storage or delivery address.
 
 ```python
 {
@@ -180,7 +180,7 @@ The function must write all deliverable files inside `output_dir` and return a J
     "rows": 1204,
     "checks_passed": 12,
     "warnings": [],
-    "outputs": {"excel_report": "/platform/run/outputs/monthly_sales_report_20260714.xlsx"},
+    "outputs": {"excel_report": report_path},
 }
 ```
 
@@ -320,7 +320,7 @@ The automation is ready only when:
 - The manifest uses `ui.mode = "platform-rendered"` and the notebook exposes `run_automation(input_paths, output_dir, parameters)`.
 - Historical examples or supplied sample data have been inspected.
 - Material business rules are confirmed or clearly marked as unresolved.
-- Platform-rendered execution passes through `/api/automations/{automation_id}/platform-runs`.
+- The generated automation supports the platform-rendered run workflow. Use the authenticated automation page returned by Motivs; never construct or call an internal HTTP endpoint.
 - The exact uploaded candidate passes the platform's source/adapter checks and protected isolated validation. A source review or an unrun local check never stands in for that result.
 - In-notebook self-tests pass.
 - Generated outputs open successfully.

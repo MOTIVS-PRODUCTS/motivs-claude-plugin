@@ -24,7 +24,7 @@ For directory validation, set **Plugin path** to `plugins/motivs`.
 
 ## Repository layout
 
-- `plugins/motivs/`: the complete installable plugin, version **0.7.7**.
+- `plugins/motivs/`: the complete installable plugin, version **0.7.8**.
 - `.claude-plugin/marketplace.json`: repository marketplace manifest.
 - `scripts/check_package.py`: maintainer-only package checks, never installed.
 - `.github/workflows/package.yml`: read-only CI, never installed.
