@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.5 - 2026-12-13
+
+- Use the directory-recommended listing icon location and keep the image reference
+  only in plugin metadata. Remove the bundled image from the README.
+- Preserve the original icon bytes and listing policy/support/documentation links.
+- Add maintainer preflight regression checks for icon placement and image use.
+- This is a package-only correction; hosted execution, MCP endpoint, permissions
+  and skill instructions are unchanged. Portal revalidation is still required.
+
 ## 0.7.4 - 2026-11-09
 
 - Remove the three local executable helpers from the installable directory package

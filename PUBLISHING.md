@@ -14,7 +14,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.4`; increase it for every shipped package change.
+- Current package version: `0.7.5`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
@@ -152,3 +152,52 @@ migrations, users, automations, or reports; those have a separate release proces
 
 Requirements and portal results can change; check these references again when
 submitting. This checklist does not promise acceptance or a review deadline.
+
+## Directory-policy correction, 2026-12-13
+
+The supplied portal report refused version 0.7.4 at commit
+`0a2cae0e61909292f0283cc89ae40a9cecc5e066` after its security scan passed. It
+flagged the listing image path, an image reference in README, and four listing
+URL fields. This is a directory-policy decision, not a reported failed security
+scan or evidence that the image contains executable code.
+
+Source inspection found only the manifest icon and a normal Markdown image in
+README referring to the original logo. There are no installed executable helpers,
+hooks or local server commands. Claude Code 2.1.304 accepts the old manifest with
+`--strict`. The public manifest reference now explicitly supports the icon and all
+four listing URLs (older validators can warn about them). Keep those URLs.
+
+Version 0.7.5 moves the unchanged icon to `.claude-plugin/icon.png`, the location
+recommended in this portal report, and declares `./.claude-plugin/icon.png` in the
+manifest. README no longer embeds or names the image. No binary is renamed to text,
+no code is hidden in the image, and no omitted helper is downloaded. The preflight
+checks this package's metadata-only image usage and required HTTPS listing URLs.
+The skill and `.mcp.json` remain byte-identical to 0.7.4. Nothing is deployed to
+the hosted service by this package correction.
+
+### Recheck the existing submission after merge
+
+1. Keep repository `MOTIVS-PRODUCTS/motivs-claude-plugin`, plugin folder
+   `plugins/motivs`, tracked branch `main`, and the same publisher/submission.
+2. Select **Check for new commits** or **Submit latest version**, as offered by
+   the existing portal. Confirm the new version is **0.7.5** and record its actual
+   merged commit. The old 0.7.4 report will not change retrospectively.
+3. Run **Re-validate** if offered and inspect the new version's findings. A local
+   validator pass is not the directory scan or a publication guarantee.
+4. If the submission itself is rejected and offers **Resubmit for review**, use
+   that path. Do not withdraw or create another listing as the first step.
+5. If the corrected, never-published version is still refused, preserve its full
+   report and exact commit. Use the existing appeal/help path, or follow the
+   portal's explicit withdraw-and-resubmit advice only after reviewing its effect
+   on any open appeal. Withdrawal closes an open appeal; it is not done by this PR.
+
+The separate MCP connector visible as in review in the supplied screenshot is a
+separate submission for `mcp.dev.motivs.ai`. This package declares
+`mcp.motivs.ai`. Verify the connector submission for that exact declared endpoint
+before a public release; do not silently swap an endpoint or assume approval of
+DEV covers production. No connector or production environment is modified here.
+
+Official references rechecked on 2026-12-13:
+- https://claude.com/docs/plugins/pre-submission-checklist
+- https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields
+- https://claude.com/docs/plugins/submit

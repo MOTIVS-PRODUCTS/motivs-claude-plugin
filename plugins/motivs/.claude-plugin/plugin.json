@@ -1,7 +1,7 @@
 {
   "name": "motivs",
   "displayName": "Motivs",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Build and validate spreadsheet automations without sending source rows or cell values to the AI tool.",
   "author": {
     "name": "MOTIVS OÜ"
@@ -9,7 +9,7 @@
   "homepage": "https://motivs.ai",
   "repository": "https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin",
   "license": "LicenseRef-Motivs-Plugin",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://motivs.ai/support",
   "privacyPolicyUrl": "https://motivs.ai/privacy",
   "termsOfServiceUrl": "https://motivs.ai/terms",
