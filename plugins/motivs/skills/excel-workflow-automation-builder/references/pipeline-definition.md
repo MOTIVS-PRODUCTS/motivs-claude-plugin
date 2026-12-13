@@ -23,7 +23,7 @@ At the top of the notebook, detect and display runtime capabilities:
 - Preferred optional: `duckdb`, `pandera`, `pyarrow`.
 - Workflow-specific optional: `xlsxwriter`, Microsoft Excel, LibreOffice. `python-calamine` belongs to the platform's read-only fallback and should not be added to automation runner requirements.
 
-The notebook should continue with deterministic fallbacks when possible. If a missing optional dependency materially reduces validation or scalability, show a warning in the UI and record it in the audit log. Ask before installing dependencies.
+The notebook should continue with deterministic fallbacks when possible. If a missing optional dependency materially reduces validation or scalability, show a warning in the UI and record it in the audit log. Use only the hosted runner's supported dependencies; report unsupported requirements as blockers.
 
 ## Data Contracts
 
@@ -40,7 +40,7 @@ For each input dataset, define in the notebook:
 
 Never force ambiguous data into a role without confirmation.
 
-Use Pandera schemas when available for serious DataFrame contracts. Keep a plain-Python fallback for required columns, key uniqueness, nullable behavior, and type parsing so the notebook remains runnable without extra installation.
+Use Pandera schemas when available for serious DataFrame contracts. Keep a plain-Python fallback for required columns, key uniqueness, nullable behavior, and type parsing so the notebook remains runnable with the supported runtime.
 
 ## Pipeline Shape
 
@@ -60,7 +60,7 @@ Use local helper functions for:
 
 Prefer obvious, boring functions over generic engines. A single clear function is better than a framework.
 
-Use DuckDB when installed for:
+Use DuckDB when available for:
 
 - Large CSV scans and row counts.
 - Multi-file unions and reconciliations.
@@ -71,4 +71,4 @@ Keep DuckDB usage inside notebook helper functions. Use explicit local connectio
 
 ## Large Data
 
-For large CSVs, prefer DuckDB when installed, then `pandas.read_csv(..., chunksize=...)` when needed. Read only required columns where safe. For large Excel files, inspect workbook structure first and load only relevant sheets/ranges. Prefer local path/file-browser inputs over browser uploads for very large files. If local memory is insufficient, fail clearly and propose a bounded local strategy before adding dependencies.
+For large CSVs, prefer DuckDB when available, then `pandas.read_csv(..., chunksize=...)` when needed. Read only required columns where safe. For large Excel files, inspect workbook structure first and load only relevant sheets/ranges. Use only the protected source paths supplied by Motivs. If runner memory is insufficient, fail clearly and agree a bounded platform-side strategy; do not move sources into the assistant host or extend its environment.

@@ -62,13 +62,13 @@ Default runtime libraries inside the notebook:
 
 Preferred optional libraries:
 
-- `duckdb`: use when installed for large CSVs, multi-file reconciliation, SQL-like joins, row-count/control checks, and transformations that would otherwise create fragile pandas loops.
+- `duckdb`: use when available for large CSVs, multi-file reconciliation, SQL-like joins, row-count/control checks, and transformations that would otherwise create fragile pandas loops.
 - `pyarrow`: use through pandas or DuckDB when already available and helpful for large CSV/Parquet data.
 
 Optional only when the workflow explicitly needs them:
 
 - `python-calamine`: Motivs Platform may use this as a read-only fallback when `openpyxl` cannot parse an uploaded workbook. Automation notebooks should consume platform-normalized regions instead of adding it to runner requirements.
-- `xlsxwriter`: new styled workbook creation only when installed or approved.
+- `xlsxwriter`: new styled workbook creation only when available or approved.
 - Microsoft Excel or LibreOffice: formula recalculation verification, macro-assisted workflows, or workbook features Python cannot safely calculate.
 
 Do not add Streamlit, Prefect, Great Expectations, cloud services, databases, package layouts, or orchestration frameworks inside an automation. The Motivs runner already supplies Marimo, pandas, openpyxl, DuckDB, PyArrow, XlsxWriter, and NumPy; requirements outside that allowlist are rejected.
@@ -80,8 +80,8 @@ Author the self-contained automation source and manifest from the confirmed
 metadata-only contract. Use the bundled prose references for architecture,
 methods, checks, and platform requirements.
 
-Do not download, reconstruct, or execute omitted helper scripts, install local
-dependencies, or run the generated automation in the assistant host. Source and
+Never obtain, reconstruct, or execute omitted helper programs. Never add
+dependencies to the assistant host or run generated automation there. Source and
 adapter checks, protected-example execution, and result verification run inside
 Motivs through the authenticated MCP workflow. Local execution is not a readiness
 requirement and must never be claimed as performed when it was not.
@@ -97,8 +97,8 @@ Use platform mode for every automation. The plugin's Streamable HTTP MCP server 
 
 If Motivs MCP tools are unavailable or report that the connection is missing, stop and ask the user to connect Motivs in the host's plugin/MCP settings. Do not replace the hosted handoff with a local script, raw HTTP request, zip bundle, or desktop launcher.
 
-Read `references/platform-agent-bridge.md` when connecting, fetching context, uploading source, validating, or repairing through Motivs MCP.
-Read `references/platform-ui-contract.md` when defining employee-visible inputs, actions, status, results, downloads, errors, or Show work evidence.
+Read [Platform Agent Bridge](references/platform-agent-bridge.md) when connecting, fetching context, uploading source, validating, or repairing through Motivs MCP.
+Read [Platform UI Contract](references/platform-ui-contract.md) when defining employee-visible inputs, actions, status, results, file delivery, errors, or Show work evidence.
 
 Privacy-first workflow:
 
@@ -118,13 +118,13 @@ If the platform upload fails, do not silently fall back as if the work is comple
 
 ## Workspace Access and Source Versions
 
-Follow `references/collaboration-and-versions.md` for workspace roles, optional folders, exact source selection, current permissions, pin/archive states, and stopped runs. OAuth scopes do not replace resource permissions. Member creation in a folder, use of an automation, and management of that automation are independent.
+Follow [Collaboration, source versions, and working pins](references/collaboration-and-versions.md) for workspace roles, optional folders, exact source selection, current permissions, pin/archive states, and stopped runs. OAuth scopes do not replace resource permissions. Member creation in a folder, use of an automation, and management of that automation are independent.
 
 ## Platform-Rendered UI Contract
 
 The generated automation must not own the employee-facing frontend. Motivs Platform renders the final UI from `manifest.json` so every user gets the same branded product shell regardless of which AI agent generated the workflow.
 
-The AI-generated notebook supplies backend logic and metadata only. It may include a minimal Marimo developer/debug view for local repair, but routine employees should run the automation from the platform-rendered page at `/automations/{automation_id}`.
+The AI-generated notebook supplies backend logic and metadata only. It may include a minimal Marimo maintainer view for inspection inside Motivs, but routine employees should run the automation from the platform-rendered page at `/automations/{automation_id}`.
 
 Every generated automation must keep the employee path clean:
 
@@ -132,7 +132,7 @@ Every generated automation must keep the employee path clean:
 - Default to one required, multiple-file source input so employees can add every file for the current run in one place. Add separate file inputs only when the workflow must distinguish roles such as source data, lookup data, and a report template.
 - Do not add employee-visible report day, date, week, month, quarter, year, or period controls unless the user explicitly requires employees to choose that value for every run. Prefer deriving periods from source data, the run date, the provided template, or confirmed business rules.
 - Keep the primary employee path to `Add files` then `Create report`. Put truly optional non-file parameters under secondary options rather than beside required file intake.
-- Keep platform filesystem paths out of the employee-facing result. Return filenames, facts, validation status, and output metadata; the platform creates download buttons.
+- Keep platform filesystem paths out of the employee-facing result. Return filenames, facts, validation status, and output metadata; the platform creates result delivery controls.
 - Put capability details, tracebacks, JSON, and maintainer notes in returned diagnostics or validation artifacts for platform Show work logs.
 - Do not generate custom CSS, decorative notebooks, landing pages, dashboards, raw Markdown app layouts, or workflow-specific frontend shells.
 
@@ -148,8 +148,8 @@ Every upload must include a manifest section like this:
   "ui": {
     "mode": "platform-rendered",
     "title": "Monthly Sales Report",
-    "purpose": "Upload the source exports and download the validated Excel report.",
-    "steps": ["Add files", "Run checks", "Create output", "Download results"],
+    "purpose": "Upload the source exports and receive the validated Excel report.",
+    "steps": ["Add files", "Run checks", "Create output", "Get results"],
     "inputs": [
       {
         "id": "source_files",
@@ -180,7 +180,7 @@ def run_automation(
     ...
 ```
 
-The function must write all downloadable files inside `output_dir` and return a JSON-serializable result such as:
+The function must write all deliverable files inside `output_dir` and return a JSON-serializable result such as:
 
 ```python
 {
@@ -195,9 +195,9 @@ The function must write all downloadable files inside `output_dir` and return a 
 
 If a required rule, input, validation, or workbook check fails, return `status = "failed"` or raise a plain-language exception. Never mark the run passed when output verification failed.
 
-The normal handoff artifact is a Motivs Platform URL. The platform renders the run screen, executes `run_automation`, exposes each generated file as a one-time download for a short delivery window, then deletes the file while retaining only the operational run record. It also provides metadata-safe repair packages. Do not design a permanent latest-report or report-library surface.
+The normal handoff artifact is a Motivs Platform URL. The platform renders the run screen, executes `run_automation`, exposes each generated file as a one-time authenticated retrieval for a short delivery window, then deletes the file while retaining only the operational run record. It also provides metadata-safe repair packages. Do not design a permanent latest-report or report-library surface.
 
-The notebook must not recreate the old employee-facing Marimo Studio. Preserve the useful UX requirements through the manifest and backend result contract described in `references/platform-ui-contract.md`.
+The notebook must not recreate the old employee-facing Marimo Studio. Preserve the useful UX requirements through the manifest and backend result contract described in [Platform UI Contract](references/platform-ui-contract.md).
 
 Do **not** create folders full of app files, engines, pages, YAML configs, separate tests, package layouts, or workflow registries. Do **not** split logic into many files for neatness. Keep the automation logic in one notebook unless the user explicitly asks for a larger software project.
 
@@ -228,12 +228,12 @@ Keep capability selection and technical method names out of the primary employee
 
 Load only the references required by the selected capabilities:
 
-- Read `references/outcome-routing.md` for every new build or material redesign. It defines the shadow classification, ambiguity rules, and escalation gates.
-- Read `references/rule-based-planning.md` only for `calculate` or `allocate` work involving targets, schedules, capacity, budgets, inventory, cash flow, or feasibility.
-- Read `references/prediction.md` only when an unknown future quantity must be estimated from historical evidence.
-- Read `references/scenario-analysis.md` only when uncertainty or interacting assumptions could materially change the action.
-- Read `references/decision-support.md` only when alternatives, thresholds, or recommendations must be compared.
-- Read `references/privacy-safe-diagnostics.md` whenever `predict`, `simulate`, or `compare` is selected, or when protected validation must return data-suitability feedback to the agent.
+- Read [Minimum-Outcome Routing](references/outcome-routing.md) for every new build or material redesign. It defines the shadow classification, ambiguity rules, and escalation gates.
+- Read [Rule-Based Planning And Allocation](references/rule-based-planning.md) only for `calculate` or `allocate` work involving targets, schedules, capacity, budgets, inventory, cash flow, or feasibility.
+- Read [Privacy-First Prediction](references/prediction.md) only when an unknown future quantity must be estimated from historical evidence.
+- Read [Scenario And Sensitivity Analysis](references/scenario-analysis.md) only when uncertainty or interacting assumptions could materially change the action.
+- Read [Decision Support](references/decision-support.md) only when alternatives, thresholds, or recommendations must be compared.
+- Read [Privacy-Safe Analysis Diagnostics](references/privacy-safe-diagnostics.md) whenever `predict`, `simulate`, or `compare` is selected, or when protected validation must return data-suitability feedback to the agent.
 
 Honor `implementation_contract.minimum_intelligence.mode` from the current platform contract. Treat a missing mode as `shadow` for backward compatibility:
 
@@ -252,8 +252,8 @@ Write the skill so it works across Codex, ChatGPT, Claude, Claude Code, ChatGPT 
 - If the platform is browser-only, still upload to Motivs Platform because the user's browser does not provide a durable Python runtime.
 - If direct filesystem access exists, create local artifacts only as a temporary staging area before upload.
 - If Motivs Platform access is unavailable, stop and ask the user to connect or reconnect the Motivs plugin. Do not ask for API URLs or tokens and do not create local zip/bundle output.
-- If dependencies cannot be installed or verified locally, include `requirements.txt`, upload anyway when static checks can run, and mark local verification as incomplete in `validation_report.json`.
-- If local launch cannot be tested, still run static checks where possible and clearly label launch verification as incomplete.
+- Declare only dependencies supported by the hosted runner in `requirements.txt`. Dependency resolution and verification belong to Motivs; report missing capabilities from its actual feedback.
+- Review source structure before upload, then validate the exact candidate through Motivs. If that protected validation cannot run, report the blocker and leave the candidate unverified. Local execution is not a readiness requirement.
 - Avoid assumptions about a specific AI host in generated notebook text and metadata.
 
 ## One-Notebook Architecture
@@ -276,18 +276,18 @@ Use this internal notebook layout:
 
 1. Read the current automation contract before implementation. Treat its revision ID as immutable build input and inspect its three additive quality sections when present.
 2. Use `workbook_interpretation` to select logical regions rather than assuming row 1 is the header or the active sheet is the only table. Classify each source as raw input, lookup/reference, template, expected output, or unknown. Ask the user to correct only material uncertainty without requesting source values.
-3. Use `business_meaning` and `automation_spec` to confirm the outcome, material rules, exceptions, output blueprint, and acceptance checks. Apply `references/outcome-routing.md` and preserve the ordinary reporting path unless the outcome requires more.
+3. Use `business_meaning` and `automation_spec` to confirm the outcome, material rules, exceptions, output blueprint, and acceptance checks. Apply [Minimum-Outcome Routing](references/outcome-routing.md) and preserve the ordinary reporting path unless the outcome requires more.
 4. Ask business-language questions only for material ambiguity. Label inferred rules as `Proposed rule - needs confirmation`, then call `commit_build_brief` before implementation.
 5. Define the smallest reliable set of in-notebook contracts and rules. Avoid premature abstractions. Prefer private normalized regions from `parameters["_motivs"]`, and process only the source/region selections committed in the spec—never concatenate every discovered region blindly. Use raw paths only where workbook structure must be inspected or safely copied.
 6. Check dependency capabilities inside the notebook. Use DuckDB for large-data and reconciliation patterns when it materially improves reliability.
 7. Author one notebook module with the required `run_automation` backend adapter and a platform-rendered `manifest.json` directly from the confirmed contract and bundled architecture/UI references. Keep repeated logic as functions inside the notebook, not separate modules.
-7a. Declare `verification` in the manifest before writing the automation code, per `references/platform-ui-contract.md`: a `grain` for a single-table result, or a grain per sheet under `verification.sheets` for a workbook. State it from the task description, never from a finished output. Omit it only when duplicate rows are genuinely legitimate, and say so in your report. A manifest without it caps every result check at yellow: the standard frame still traces identifiers and coverage, but duplicates and arithmetic stay unchecked, green and red are out of reach, and the upload response will carry a warning; do not ship that silently.
+7a. Declare `verification` in the manifest before writing the automation code, per [Platform UI Contract](references/platform-ui-contract.md): a `grain` for a single-table result, or a grain per sheet under `verification.sheets` for a workbook. State it from the task description, never from a finished output. Omit it only when duplicate rows are genuinely legitimate, and say so in your report. A manifest without it caps every result check at yellow: the standard frame still traces identifiers and coverage, but duplicates and arithmetic stay unchecked, green and red are out of reach, and the upload response will carry a warning; do not ship that silently.
 
-7b. Declare the arithmetic too. A grain alone caps the result check at `Shape only`, because shape says nothing about whether the numbers add up. Match the task against `references/verification-catalogue.md`, which lists the recognisable report forms, the check each one owes, the tolerance to use and what that form cannot prove. Declare the summary sheet too: it is a card of totals rather than a table, and the totals printed at the top of a report are the numbers a reader actually acts on. Write values rather than formulas into any column a check measures: a formula written by a library carries no computed value, so the check stands down. If no form fits, declare none and name the unchecked arithmetic in your report.
+7b. Declare the arithmetic too. A grain alone caps the result check at `Shape only`, because shape says nothing about whether the numbers add up. Match the task against [Verification Catalogue](references/verification-catalogue.md), which lists the recognisable report forms, the check each one owes, the tolerance to use and what that form cannot prove. Declare the summary sheet too: it is a card of totals rather than a table, and the totals printed at the top of a report are the numbers a reader actually acts on. Write values rather than formulas into any column a check measures: a formula written by a library carries no computed value, so the check stands down. If no form fits, declare none and name the unchecked arithmetic in your report.
 8. Implement validations before final output generation. Fail clearly rather than guess. For advanced capabilities, apply their reference-specific baselines, feasibility, sensitivity, uncertainty, and fallback gates.
 9. Add lightweight self-tests inside the notebook. Prefer focused synthetic checks over broad generated test suites. Protected historical reproduction and expected-workbook comparison run inside Motivs after upload.
 10. Review the source for a top-level callable `run_automation(input_paths, output_dir, parameters)` adapter before upload. This is a source review, not an execution result. Use the exact candidate's platform validation in step 14 to establish whether import, adapter, static, and protected execution checks pass; repair any reported defect as a new immutable version.
-11. Keep execution inside Motivs. Do not launch the generated notebook or install its dependencies in the assistant host. If platform validation is unavailable, report the blocker and leave the candidate unverified.
+11. Keep execution inside Motivs. Do not launch the generated notebook or add its dependencies to the assistant host. If platform validation is unavailable, report the blocker and leave the candidate unverified.
 12. Create platform upload artifacts: `automation.py`, `requirements.txt`, `manifest.json`, `profile.json` where available, and `validation_report.json`.
 13. Upload to the existing automation with the current `contract_revision_id`. In collaboration workspaces, also pass the selected exact `parent_version_id` and `change_summary`; never infer the parent from the newest version number.
 14. Queue protected isolated validation with `validate_automation`; poll `get_run` until it completes. The run carries `certificate`: the version measured against its own declaration on the protected examples, with counts and column names only, cell values stay inside Motivs. Read every entry whose outcome is `failed` or `questioned` as a defect list: fix the code, upload a new immutable version, validate again, and repeat until no failed or questioned entry is attributable to the code. A doubt that is a property of the data itself may stand; name it in your report. Never edit the `verification` declaration to make a check agree: it is the norm the code is measured against, and reshaping it to fit the output would check the code against itself. Change it only when the meaning of the result genuinely changed, and say so explicitly. Use `create_repair_package`, always with the `run_id` of the run you are repairing, when a correction needs the full evidence: it answers with your own source, the manifest and the contract beside that run's feedback. An omitted run ID is not a reliable repair target; always identify the failed run explicitly. The loop has a budget: when the third validation round still ends failed or questioned for the same reason, stop repairing and surface it. Tell the user in their language what stands in the way — which check disagrees, on which columns, and what would resolve it: an answer to a concrete question, a deliberate declaration change, or data the file does not carry. Ask that one concrete question instead of attempting a fourth guess; a silent endless repair loop wastes the user's time and hides the real blocker.
@@ -311,7 +311,13 @@ Use this internal notebook layout:
 
 ## Large Data Guidance
 
-For large files, profile before loading everything. Prefer local file-path/file-browser inputs over browser upload for very large files. Use DuckDB when installed for large CSV scans, SQL joins, and reconciliation controls. Use chunked CSV reads, selected columns, targeted sheet reads, and memory-conscious transforms when pandas is the right tool. If a workbook or CSV is too large for local memory, explain that plainly and propose a bounded approach such as DuckDB, chunking, filtering, splitting, or an explicitly approved local dependency. Do not hide slow or memory-heavy behavior behind a fancy app shell.
+For large files, profile inside the Motivs runtime before loading everything.
+Use only platform-provided source paths. Prefer DuckDB when available for CSV
+scans, joins and reconciliation, or bounded pandas chunks, selected columns and
+relevant workbook regions. If runner memory is insufficient, report the limit
+and agree a bounded approach with the user. Do not move protected files into the
+assistant host or add dependencies there. Never hide clipping or sampling.
+
 
 ## Completion Standards
 
@@ -350,7 +356,7 @@ To use it:
 3. Open the automation.
 4. Upload the requested files.
 5. Click **[Configured run-button label]**.
-6. Download the generated outputs from the Results panel.
+6. Get the generated outputs from the Results panel in Motivs.
 
 Notebook:
 [platform artifact path or local staging path]

@@ -13,8 +13,8 @@ When inputs, templates, or rules change:
 3. Show the evidence in business language.
 4. Update the smallest relevant in-notebook contract, rule, function, or UI element.
 5. Add or update an in-notebook self-check for the failure.
-6. Run `marimo check --strict`.
-7. Run the notebook or affected self-checks.
+6. Submit the exact candidate for protected validation through Motivs.
+7. Poll that validation to completion and review its source, execution and self-check evidence.
 8. Record the change in the notebook maintenance notes.
 
 ## Report To User
@@ -23,4 +23,4 @@ Explain exactly what changed, what was retested, whether historical outputs stil
 
 ## Immutable platform versions
 
-Use `collaboration-and-versions.md` to select the exact parent, preserve its source identity, and record a factual change summary. Upload a new immutable candidate rather than editing an existing platform version. Validation and the working pin are separate in collaboration workspaces; archive restoration and pin changes are explicit actions in Motivs.
+Use [Collaboration, source versions, and working pins](collaboration-and-versions.md) to select the exact parent, preserve its source identity, and record a factual change summary. Upload a new immutable candidate rather than editing an existing platform version. Validation and the working pin are separate in collaboration workspaces; archive restoration and pin changes are explicit actions in Motivs.

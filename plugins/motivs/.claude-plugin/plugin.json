@@ -1,7 +1,7 @@
 {
   "name": "motivs",
   "displayName": "Motivs",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "description": "Build and validate spreadsheet automations without sending source rows or cell values to the AI tool.",
   "author": {
     "name": "MOTIVS OÜ"
@@ -14,7 +14,6 @@
   "privacyPolicyUrl": "https://motivs.ai/privacy",
   "termsOfServiceUrl": "https://motivs.ai/terms",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "keywords": [
     "excel",
     "automation",

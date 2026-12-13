@@ -72,7 +72,7 @@ Fall back to the simplest valid method when:
 - Cadence or target quality cannot be repaired safely.
 - A structural change makes historical extrapolation misleading.
 
-Do not hide fallback. Return a plain-language reason and a privacy-safe `analysis_summary` following `references/privacy-safe-diagnostics.md`.
+Do not hide fallback. Return a plain-language reason and a privacy-safe `analysis_summary` following [Privacy-Safe Analysis Diagnostics](privacy-safe-diagnostics.md).
 
 ## Output Rules
 
