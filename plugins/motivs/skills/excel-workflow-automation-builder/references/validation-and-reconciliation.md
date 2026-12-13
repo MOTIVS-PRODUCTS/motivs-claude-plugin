@@ -12,7 +12,7 @@ Detect required fields, optional fields, unexpected fields, renamed fields, remo
 
 Check that numbers, dates, datetimes, currencies, percentages, booleans, and identifiers parse safely. Preserve leading zeros where required. Apply configured blank-value and locale rules.
 
-Prefer Pandera when installed for formal DataFrame schema validation, lazy error reports, range/category checks, and reusable contract checks. If Pandera is missing, implement explicit plain-Python/pandas checks for the same critical rules and show a runtime capability warning.
+Prefer Pandera when available for formal DataFrame schema validation, lazy error reports, range/category checks, and reusable contract checks. If Pandera is missing, implement explicit plain-Python/pandas checks for the same critical rules and show a runtime capability warning.
 
 ## Business Rules, Duplicates, And Joins
 
@@ -22,7 +22,7 @@ Do not remove uncertain duplicates automatically. Show them for review.
 
 For every join or lookup, report rows before and after, matched rows, unmatched left rows, unmatched right rows, duplicate keys, one-to-many expansions, many-to-many joins, and unexpected row multiplication. Block unexpected multiplication unless approved by workflow governance.
 
-Use DuckDB when installed for join/reconciliation checks that are clearer or safer in SQL. Keep counts explicit and compare DuckDB outputs against expected pandas row/control totals when the workflow is high-risk.
+Use DuckDB when available for join/reconciliation checks that are clearer or safer in SQL. Keep counts explicit and compare DuckDB outputs against expected pandas row/control totals when the workflow is high-risk.
 
 ## Reconciliation Controls
 

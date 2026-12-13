@@ -37,7 +37,7 @@ Many Python Excel libraries do not calculate formulas. For each workflow, define
 - Preserved only.
 - Written but not recalculated.
 - Calculated in Python.
-- Recalculated using installed Microsoft Excel.
+- Recalculated using available Microsoft Excel.
 - Replaced with values.
 - Validated against known control cells.
 

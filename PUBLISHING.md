@@ -14,7 +14,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.5`; increase it for every shipped package change.
+- Current package version: `0.7.6`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The skill baseline is the production 0.7.1 integration, with the pin-authority
@@ -201,3 +201,75 @@ Official references rechecked on 2026-12-13:
 - https://claude.com/docs/plugins/pre-submission-checklist
 - https://code.claude.com/docs/en/plugins/manifest-reference#directory-listing-fields
 - https://claude.com/docs/plugins/submit
+
+## Instruction-text adaptation, 2026-12-13 (0.7.6)
+
+The owner supplied the fresh refusal for 0.7.5 at commit
+`5b8b30d3a738c8adbbbcd6da3b4c5a6185b9492b`. The previous executable/image findings
+were absent; the security scan passed. The new refusal concerns commands or web
+addresses in plugin text. Its message explicitly says the match can flag harmless
+words. This section describes a compatibility attempt, not directory clearance.
+
+### Changes
+
+- Remove user setup commands and cross-references to configuration/release files
+  from the delivered page. Keep service/support/privacy/terms links only in the
+  allowed top-level user page, unchanged license and supported listing metadata.
+- Express privacy restrictions and result delivery in clear prose. No encoding,
+  hidden instructions, generated instructions or runtime fetch of omitted text.
+- Replace old local Marimo command/smoke-runner advice with source/adapter checks
+  and protected execution of the exact candidate through Motivs. This resolves
+  contradictions with the already established instruction-only execution rule.
+- Remove only the redundant `mcpServers` path from the plugin manifest. The same
+  `.mcp.json` remains at the standard plugin root, which Claude discovers without
+  that override. The endpoint and complete file bytes are unchanged. Keep the
+  explicit `skills` path, the same skill identity and all references.
+- Use plain relative Markdown links for bundled references, verified to remain
+  inside the skill. No external address occurs in that guidance. Keep technical
+  API identifiers, generated artifact names, adapters and manifest schemas intact.
+- Keep concise release notes inside the package and preserve the full previous
+  history at `development/package-history-through-0.7.5.md`, outside the plugin.
+  The skill does not reference or retrieve that maintainer record.
+
+### Compatibility evidence
+
+- The entire nine-step privacy-first workflow is byte-identical to 0.7.5.
+- The complete collaboration/versions reference is byte-identical, including
+  current permissions, workspace Owner pin authority, revocation and stop rules.
+- MCP configuration, product image and both licenses are byte-identical.
+- Python adapter and result examples have identical parsed syntax trees. The
+  manifest example changes only purpose/step wording, retaining every field,
+  source binding, output ID and action. This does not change Flow's frontend.
+- Claude Code 2.1.304 accepts the root marketplace and delivered plugin with
+  `--strict`. It gives a non-verdict advisory about the deliberately omitted
+  user setup command. Native negative validation proves that a malformed server URL in the standard
+  MCP configuration is rejected, so discovery is not silently omitted.
+- Twelve positive/negative policy tests pass locally. The native CLI check may be
+  skipped in CI if the binary is absent; the CI report must retain that skip.
+- Preflight retains all earlier checks and adds the 500 KiB total text budget,
+  relative reference checks, hosted-execution/privacy invariants and targeted
+  checks for the supplied text findings. It is not Anthropic's private scanner.
+
+No ordinary automation run, authenticated MCP request, platform deployment,
+connector registration, publication, appeal or review submission was performed.
+Native host/OAuth end-to-end acceptance and the new portal result remain pending.
+
+### Recheck this candidate
+
+After the owner merges the reviewed PR, use the same existing submission, plugin
+folder `plugins/motivs` and tracked branch. Confirm the new report says **0.7.6**
+and records the actual merged commit. Do not equate older 0.7.5 findings with the
+new version. Preserve all remaining findings, including notes, separately from
+whether the directory accepts the version. Do not remove supported policy links
+or weaken privacy/access rules merely to suppress a keyword match.
+
+A new version may affect an existing appeal. Review the portal's notice before
+sending it; no appeal is automatically cancelled by this PR before merge. If the
+new scan still refuses required, documented functionality, use its exact report
+for a targeted appeal rather than promising approval or silently dropping it.
+The separate declared-server registration requirement remains unchanged.
+
+References for standard discovery and declaration rules:
+- https://code.claude.com/docs/en/plugins/manifest-reference#mcpservers
+- https://code.claude.com/docs/en/plugins/manifest-reference#standard-layout
+- https://claude.com/docs/plugins/pre-submission-checklist

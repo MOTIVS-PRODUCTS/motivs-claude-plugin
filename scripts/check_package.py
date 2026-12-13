@@ -33,6 +33,7 @@ def check(root):
     require(len(names) <= 512, "source package exceeds 512 files")
     seen = set()
     total_size = 0
+    text_size = 0
     reserved = {"con", "prn", "aux", "nul"}
     reserved.update(f"{prefix}{number}" for prefix in ("com", "lpt") for number in range(1, 10))
     images = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico'}
@@ -80,6 +81,7 @@ def check(root):
             }
             require(signatures[suffix], f"image content does not match type: {name}")
         else:
+            text_size += size
             require(b'\0' not in raw, f"NUL bytes in text: {name}")
             try:
                 raw.decode('utf-8')
@@ -88,6 +90,7 @@ def check(root):
             require(not raw.startswith((b'\x7fELF', b'MZ', b'\xcf\xfa\xed\xfe')),
                     f"program signature in text file: {name}")
     require(total_size < 50 * 1024 * 1024, "source package exceeds 50 MiB")
+    require(text_size < 500 * 1024, "installed text exceeds the directory 500 KiB budget")
 
     manifest = json.loads((root / '.claude-plugin/plugin.json').read_text())
     marketplace = json.loads((repository / '.claude-plugin/marketplace.json').read_text())
@@ -99,8 +102,8 @@ def check(root):
     require(manifest['author']['name'] == marketplace['owner']['name'] == 'MOTIVS OÜ',
             "publisher identity changed")
     require(re.fullmatch(r'\d+\.\d+\.\d+', manifest['version']), "invalid release version")
-    require(manifest['skills'] == './skills/' and manifest['mcpServers'] == './.mcp.json',
-            "unexpected component paths")
+    require(manifest['skills'] == './skills/' and 'mcpServers' not in manifest,
+            "use standard remote MCP discovery without a duplicate component path")
     require(mcp == {'mcpServers': {'motivs': {
         'type': 'http', 'url': 'https://mcp.motivs.ai/mcp',
     }}}, "MCP must contain only the production OAuth endpoint, no embedded credentials")
@@ -121,7 +124,7 @@ def check(root):
         body = path.read_text(encoding='utf-8')
         require('icon.png' not in body and 'logo.png' not in body,
                 f"listing image must be referenced only by manifest metadata: {name}")
-    for key in ('icon', 'skills', 'mcpServers'):
+    for key in ('icon', 'skills'):
         path = root / manifest[key]
         require(path.exists() and path.resolve().is_relative_to(root), f"invalid {key} path")
     icon = (root / manifest['icon']).read_bytes()
@@ -148,16 +151,36 @@ def check(root):
     skill = (skill_dir / 'SKILL.md').read_text()
     require(skill.startswith('---\nname: excel-workflow-automation-builder\n'),
             "unexpected skill identity or frontmatter")
-    for rel in set(re.findall(r'`((?:references|scripts)/[^`\s]+\.(?:md|py))`', skill)):
-        require((skill_dir / rel).is_file(), f"missing skill dependency: {rel}")
+    # These are targeted checks for the supplied directory findings, not a
+    # reimplementation of Anthropic's private policy scanner.
+    prohibited = re.compile(
+        r"\b(?:download(?:s|able)?|install(?:s|ed|ing|ation)?|npm|npx|pip|uvx|curl|wget)\b"
+        r"|https?://|www\.|\$[A-Za-z_{]|--[a-zA-Z]"
+        r"|(?:\.mcp|\.claude|plugin)\.json|CLAUDE\.md|AGENTS\.md|&#[0-9]+;",
+        re.IGNORECASE,
+    )
     for path in skill_dir.rglob('*.md'):
         body = path.read_text()
+        require(not prohibited.search(body),
+                f"unsupported setup, retrieval or address text in guidance: {path.relative_to(root)}")
         require(not any(name in body for name in (
             'scaffold_studio.py', 'check_platform_adapter.py', 'intelligence_kernels.py',
             'development/helpers',
         )), f"installed skill depends on an omitted helper: {path.relative_to(root)}")
-    require('Do not download, reconstruct, or execute omitted helper scripts' in skill,
-            "instruction-only execution boundary missing")
+        for target in re.findall(r'\[[^\]\n]+\]\(([^)]+)\)', body):
+            resolved = (path.parent / target).resolve()
+            require(not re.search(r'\s|^[a-zA-Z]+:', target)
+                    and resolved.is_relative_to(skill_dir) and resolved.is_file(),
+                    f"missing or external prose reference: {path.relative_to(root)} -> {target}")
+    normalized = ' '.join(skill.split())
+    for guard in (
+        'Never obtain, reconstruct, or execute omitted helper programs.',
+        'Never add dependencies to the assistant host or run generated automation there.',
+        'Never ask for, reconstruct, or expose protected source rows, cell values, exact totals, object-store paths, hashes, or raw validation logs.',
+        'Do not launch the generated notebook or add its dependencies to the assistant host.',
+        'missing or unavailable feedback is a blocker, not evidence of a passing version.',
+    ):
+        require(guard in normalized, f"required hosted execution/privacy guard missing: {guard}")
     collaboration = (skill_dir / 'references/collaboration-and-versions.md').read_text()
     for concept in ('access.can_manage', 'access.can_pin', 'workspace Owner',
                     'parent_version_id', 'contract_revision_id', 'pinned_version_id',

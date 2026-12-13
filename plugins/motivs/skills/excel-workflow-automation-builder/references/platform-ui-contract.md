@@ -16,18 +16,18 @@ The automation must not provide:
 - Custom employee-facing Marimo layouts.
 - Custom CSS or workflow-specific frontend shells.
 - Local upload widgets, local filesystem selectors, or desktop paths.
-- A replacement navigation, tab system, results page, or download experience.
+- A replacement navigation, tab system, results page, or result delivery experience.
 
 ## Default Information Architecture
 
 The platform should render every automation with the same sequence:
 
 1. Automation name, short purpose, version, and current status.
-2. Compact workflow steps such as `Add files`, `Check files`, `Review issues`, `Create output`, and `Download results`.
+2. Compact workflow steps such as `Add files`, `Check files`, `Review issues`, `Create output`, and `Get results`.
 3. Employee inputs and parameters generated from the manifest.
 4. A primary action using business language such as `Generate report` or `Build reconciliation`.
 5. Readiness and validation status with the exact next action.
-6. Results with prominent authenticated downloads.
+6. Results with prominent authenticated file delivery.
 7. Show work with profiles, rules, checks, logs, and maintainer diagnostics.
 
 Do not turn this into a landing page, decorative dashboard, or raw notebook. Routine users need a controlled work surface for repeated execution.
@@ -39,7 +39,7 @@ Do not turn this into a landing page, decorative dashboard, or raw notebook. Rou
 - Declare accepted file extensions, multiplicity, and required state for every file input.
 - Use explicit parameter types and defaults.
 - Expose one clear primary run action unless the workflow genuinely has separate operations.
-- Declare every expected downloadable output with a stable ID, label, and file type.
+- Declare every expected deliverable output with a stable ID, label, and file type.
 - Keep internal paths, object keys, dependency details, and tracebacks out of employee-visible fields.
 
 ## The Layout of the Finished Report
@@ -187,7 +187,7 @@ green: the platform recomputes the measure from the input itself and compares.
 - `phrase` is printed next to the numbers: "*net sales recomputed from the line
   entries*: 17.95, recomputed 17.95, difference 0". English only.
 - `tolerance` is an absolute amount, defaulting to 0.01. Money summed over thousands of
-  rows rounds; see `references/verification-catalogue.md` for what to use per form.
+  rows rounds; see [Verification Catalogue](verification-catalogue.md) for what to use per form.
 
 Both routes have to reach the same number. The first is the sum of `measure` over the
 result; the second is `equals` evaluated over the input by the platform, never by your
@@ -268,7 +268,7 @@ The backend result must let the platform distinguish:
 - Ready to run.
 - Running checks.
 - Creating output.
-- Passed with downloads.
+- Passed with file delivery.
 - Passed with warnings.
 - Failed with a user-correctable issue.
 - Failed with maintainer intervention required.
@@ -279,7 +279,7 @@ Useful facts include files received, rows detected, rows written, issues found, 
 
 For planning, prediction, scenario, or decision workflows, keep analytical methods internal. The main result may add one outcome sentence, feasibility or suitability state, the next action, and material warnings. Never add an employee-facing method selector. Put method family, baseline, sensitivity, and diagnostic bands in Show work.
 
-## Results and Downloads
+## Results and Delivery
 
 After success, the employee-facing result should show:
 
@@ -288,9 +288,9 @@ After success, the employee-facing result should show:
 - Rows or records processed when meaningful.
 - Required checks passed and warnings remaining.
 - Formula recalculation status when Excel formulas exist.
-- One obvious download action per declared output.
+- One obvious result delivery action per declared output.
 
-Return output paths only in the structured `outputs` map used by the platform. The platform must convert them into authenticated downloads. Never present a local path, container path, storage key, or presigned URL as the primary result text.
+Return output paths only in the structured `outputs` map used by the platform. The platform must convert them into authenticated file delivery. Never present a local path, container path, storage key, or presigned URL as the primary result text.
 
 ## Show Work
 
@@ -323,6 +323,6 @@ Keep raw tracebacks and internal exception text in maintainer diagnostics only.
 
 ## Visual and Workflow QA
 
-Platform UI changes must be checked at desktop and mobile widths. Reject a release if controls overlap, labels fragment, result downloads are hard to find, long filenames break layout, developer noise dominates the page, or empty space hides the next action.
+Platform UI changes must be checked at desktop and mobile widths. Reject a release if controls overlap, labels fragment, result delivery controls are hard to find, long filenames break layout, developer noise dominates the page, or empty space hides the next action.
 
 Automation validation must confirm that its manifest renders with the standard platform shell and that every declared input, action, and output maps to real backend behavior.

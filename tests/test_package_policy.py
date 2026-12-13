@@ -84,6 +84,77 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'executable file mode'):
             self.run_check()
 
+    def test_setup_commands_addresses_and_config_names_are_refused_in_guidance(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/architecture.md'
+        original = path.read_text()
+        for snippet in ('npm install something', 'marimo check --strict', 'https://example.test',
+                        '$TOKEN', '.mcp.json', 'Download protected outputs'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + '\n' + snippet + '\n')
+                with self.assertRaisesRegex(ValueError, 'unsupported setup, retrieval or address text'):
+                    self.run_check()
+        path.write_text(original)
+
+    def test_privacy_and_host_execution_boundaries_cannot_be_removed(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for guard in (
+            'Never obtain, reconstruct, or execute omitted helper programs.',
+            'Never add\ndependencies to the assistant host or run generated automation there.',
+            'Never ask for, reconstruct, or expose protected source rows, cell values, exact totals, object-store paths, hashes, or raw validation logs.',
+        ):
+            with self.subTest(guard=guard):
+                self.assertIn(guard, original)
+                path.write_text(original.replace(guard, ''))
+                with self.assertRaisesRegex(ValueError, 'hosted execution/privacy guard missing'):
+                    self.run_check()
+        path.write_text(original)
+
+    def test_missing_or_external_reference_is_rejected(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        original = path.read_text()
+        for target in ('references/missing.md', '../../README.md'):
+            with self.subTest(target=target):
+                path.write_text(original + f'\n[Missing reference]({target})\n')
+                with self.assertRaisesRegex(ValueError, 'missing or external prose reference'):
+                    self.run_check()
+        path.write_text(original)
+
+    def test_total_text_budget_is_enforced(self):
+        for i in range(3):
+            (self.package / f'notes-{i}.md').write_text('A' * 190_000)
+        with self.assertRaisesRegex(ValueError, '500 KiB budget'):
+            self.run_check()
+
+    def test_mcp_endpoint_or_embedded_secrets_cannot_change(self):
+        path = self.package / '.mcp.json'
+        original = path.read_text()
+        for config in ({'url': 'https://example.test/mcp'}, {'headers': {'Authorization': 'example'}}):
+            with self.subTest(config=config):
+                data = json.loads(original)
+                data['mcpServers']['motivs'].update(config)
+                path.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, 'production OAuth endpoint'):
+                    self.run_check()
+        path.write_text(original)
+
+    @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
+    def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
+        import os
+        manifest = json.loads(self.manifest.read_text())
+        self.assertNotIn('mcpServers', manifest)
+        env = {**os.environ, 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC': '1'}
+        command = [shutil.which('claude'), 'plugin', 'validate', str(self.package), '--strict']
+        valid = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(valid.returncode, 0, valid.stdout + valid.stderr)
+        # A malformed server URL in valid JSON must fail too. This proves the
+        # standard remote definition is validated, not just its JSON syntax.
+        # No live MCP call runs.
+        path = self.package / '.mcp.json'
+        path.write_text(json.dumps({'mcpServers': {'motivs': {'type': 'http', 'url': 'not-a-url'}}}))
+        invalid = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(invalid.returncode, 0, invalid.stdout + invalid.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

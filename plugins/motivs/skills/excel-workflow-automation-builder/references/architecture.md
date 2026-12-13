@@ -34,7 +34,7 @@ Keep these sections in the same notebook:
 - Transformations as local functions.
 - Optional DuckDB helper functions for large data and reconciliation.
 - Validation and reconciliation functions.
-- Optional Pandera schemas for serious validation when installed.
+- Optional Pandera schemas for serious validation when available.
 - Excel/template handling.
 - Output generation.
 - Output-file reopening and verification.
@@ -58,14 +58,14 @@ The platform stores:
 
 The agent reads only the current automation contract through MCP. Motivs maps contract source IDs to protected object-store files during build validation, runs the notebook in the isolated runner, compares expected outputs inside the platform, and returns structured metadata-safe feedback.
 
-The notebook should write outputs and logs relative to the runtime workspace provided by Motivs Platform. Do not assume a user-owned desktop folder, local launcher, or local Python installation.
+The notebook should write outputs and logs relative to the runtime workspace provided by Motivs Platform. Do not assume a user-owned desktop folder, local launcher, or Python environment in the assistant host.
 
 ## Release Gate
 
 Do not call the automation ready until:
 
-- `marimo check --strict` passes.
-- The notebook can launch through Motivs Platform runtime or the local platform smoke runner.
+- Motivs source and backend-adapter checks pass for the exact candidate.
+- Protected execution of the exact candidate passes inside the Motivs runtime.
 - Runtime capabilities are reported honestly.
 - Ordinary reporting preserves the existing deterministic path; every advanced capability passes its routing and method-specific gate.
 - Advanced protected validation returns only allowlisted categorical analysis diagnostics to the connected AI tool.

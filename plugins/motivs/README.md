@@ -8,17 +8,11 @@ Describe the business outcome, confirm its rules, and validate an automation ver
 against protected examples uploaded directly to Motivs. Run it and receive its
 reports in the platform.
 
-## Install
+## Availability
 
-In a current Claude Code session:
-
-```text
-/plugin install motivs --marketplace MOTIVS-PRODUCTS/motivs-claude-plugin
-```
-
-This repository is being prepared for its first Anthropic directory submission.
-It is not yet an approved directory listing. Availability in claude.ai and Cowork
-through the directory depends on Anthropic review and publication.
+Add Motivs through Claude's normal plugin controls. This package is being prepared
+for directory review and is not yet an approved public listing. Availability in
+Claude chat and Cowork depends on Anthropic review and publication.
 
 ## Connect and build
 
@@ -41,7 +35,7 @@ through the directory depends on Anthropic review and publication.
 ## Access and data handling
 
 The single remote MCP server uses Streamable HTTP at
-`https://mcp.motivs.ai/mcp`. No development or drill endpoint is configured. OAuth
+[the declared Motivs endpoint](https://mcp.motivs.ai/mcp). No development or drill endpoint is configured. OAuth
 scopes limit the connection; current workspace membership and per-resource
 capabilities decide which actions are allowed. Shared automations may be available
 when the current user has the required rights. A missing result does not prove
@@ -71,7 +65,7 @@ passwords or tokens into chat.
 - JSON metadata and the production remote MCP configuration.
 
 There are no bundled executable files, Python helpers, hooks, slash commands,
-agents, local MCP servers, dependency installers, or background processes.
+agents, local MCP servers, host setup utilities, or background processes.
 The skill authors one self-contained automation source and manifest, uploads them
 through Motivs MCP, then uses protected isolated validation inside Motivs. It does
 not fetch omitted helpers or execute automation code in the assistant host.
@@ -82,10 +76,8 @@ cell values stay in Motivs throughout execution and report checking.
 
 ## Package version
 
-Package version: **0.7.5**. See the [changelog](CHANGELOG.md).
-The repository's [submission guide](https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin/blob/main/PUBLISHING.md)
-covers maintainer checks and the separate Anthropic review process.
-Maintainer checks and CI configuration are not installed with this plugin.
+Package version: **0.7.6**. Release notes are included with the package.
+Maintainer checks and the directory-review process are separate from routine use.
 
 ## Links and license
 
@@ -93,4 +85,4 @@ Maintainer checks and CI configuration are not installed with this plugin.
 - [Support](https://motivs.ai/support)
 - [Privacy](https://motivs.ai/privacy)
 - [Terms](https://motivs.ai/terms)
-- [License](LICENSE): proprietary Motivs plugin license, not an open-source license.
+- The package includes the proprietary Motivs plugin license; it is not an open-source license.

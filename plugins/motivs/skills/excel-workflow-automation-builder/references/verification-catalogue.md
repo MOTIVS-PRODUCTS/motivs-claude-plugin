@@ -2,7 +2,7 @@
 
 Recognisable report shapes and the arithmetic each one owes. Read this when
 declaring `verification` in the manifest, after picking the grain and before
-writing any code. The syntax lives in `references/platform-ui-contract.md`;
+writing any code. The syntax lives in [Platform UI Contract](platform-ui-contract.md);
 this file is about which check a given task actually calls for.
 
 Pick a form by what the task describes, the way you pick a grain. If the task

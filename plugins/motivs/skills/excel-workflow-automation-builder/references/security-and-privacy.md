@@ -8,7 +8,7 @@ Protected source examples and finished-report examples stay inside the authentic
 
 Generated automation code runs in the isolated Motivs runner with networking disabled, a read-only container filesystem, bounded resources, and temporary workspace storage. Any future network capability must be disabled by default, explicitly approved, scoped, documented, and audited.
 
-Generated reports use temporary delivery storage only. Each file is deleted after its first successful download, and abandoned files expire after the configured short delivery window. Run status and metadata may remain, but report contents must not become a report library or durable run artifact.
+Generated reports use temporary delivery storage only. Each file is deleted after its first successful authenticated retrieval, and abandoned files expire after the configured short delivery window. Run status and metadata may remain, but report contents must not become a report library or durable run artifact.
 
 ## Treat Spreadsheets As Untrusted
 

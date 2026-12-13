@@ -13,8 +13,8 @@ Include a `run_self_checks()` function that verifies:
 - Required fields and aliases work.
 - Type parsers preserve identifiers, dates, currency, percentages, and leading zeros.
 - Duplicate and join controls behave as expected.
-- DuckDB-backed reconciliation helpers work when DuckDB is installed.
-- Pandera-backed validation helpers work when Pandera is installed, and plain-Python checks work when it is missing.
+- DuckDB-backed reconciliation helpers work when DuckDB is available.
+- Pandera-backed validation helpers work when Pandera is available, and plain-Python checks work when it is missing.
 - Reconciliation controls catch failures.
 - Report generation writes a valid output file.
 - Generated output can be reopened and required sheets/control rows are present.
@@ -41,7 +41,7 @@ the assistant host to replace platform validation.
 Reopen and inspect generated workbooks inside the automation's own platform-side
 self-checks. For formula-dependent reports, report whether a supported calculation
 engine actually recalculated formulas; without that evidence, mark recalculation
-as not verified. Do not download protected outputs into the assistant for checking.
+as not verified. Protected outputs must remain in Motivs; never retrieve them into the assistant for checking.
 
 ## Platform Upload Checks
 
