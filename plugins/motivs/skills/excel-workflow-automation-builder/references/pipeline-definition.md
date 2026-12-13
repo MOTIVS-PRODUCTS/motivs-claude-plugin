@@ -7,7 +7,7 @@ Use this reference when defining data contracts, rules, and transformations.
 Represent workflow behavior with Python objects inside the notebook:
 
 - Constants for automation name, version, output folder, and supported file types.
-- Dictionaries/dataclasses/Pydantic models for input contracts.
+- Python dictionaries and standard-library dataclasses for input contracts.
 - Alias maps for column names.
 - Lists of validation and reconciliation controls.
 - Plain-language rule descriptions near the functions that implement them.
@@ -20,8 +20,9 @@ Do not create separate YAML, JSON, TOML, or config folders by default.
 At the top of the notebook, detect and display runtime capabilities:
 
 - Required: `marimo`, `pandas`, `openpyxl`.
-- Preferred optional: `duckdb`, `pandera`, `pyarrow`.
-- Workflow-specific optional: `xlsxwriter`, Microsoft Excel, LibreOffice. `python-calamine` belongs to the platform's read-only fallback and should not be added to automation runner requirements.
+- Preferred optional from the documented hosted runner: `duckdb`, `pyarrow`.
+- Workflow-specific optional from that runner: `xlsxwriter`, `numpy`. `python-calamine` belongs to the platform's read-only fallback and should not be added to automation runner requirements.
+- Formula recalculation or macro execution requires an explicitly supported platform capability confirmed by actual validation feedback. Do not start applications on the assistant host or the employee's device; report unavailable capabilities as blockers when required by the workflow.
 
 The notebook should continue with deterministic fallbacks when possible. If a missing optional dependency materially reduces validation or scalability, show a warning in the UI and record it in the audit log. Use only the hosted runner's supported dependencies; report unsupported requirements as blockers.
 
@@ -40,7 +41,7 @@ For each input dataset, define in the notebook:
 
 Never force ambiguous data into a role without confirmation.
 
-Use Pandera schemas when available for serious DataFrame contracts. Keep a plain-Python fallback for required columns, key uniqueness, nullable behavior, and type parsing so the notebook remains runnable with the supported runtime.
+Implement explicit plain-Python and pandas checks for required columns, key uniqueness, nullable behavior, type parsing and business constraints. Use only the documented hosted runner libraries; do not add a separate validation engine or helper package.
 
 ## Pipeline Shape
 
@@ -67,7 +68,7 @@ Use DuckDB when available for:
 - SQL-style joins/lookups that need explicit matched/unmatched counts.
 - Aggregations and control totals that can be expressed more clearly in SQL than pandas.
 
-Keep DuckDB usage inside notebook helper functions. Use explicit local connections, register DataFrames or query local files, close connections, and avoid hidden persistent databases unless the user explicitly asks for one.
+Keep DuckDB usage inside notebook helper functions. Use explicit connections within the isolated Motivs runtime, register DataFrames or query its supplied files, close connections, and avoid hidden persistent databases unless the user explicitly asks for one.
 
 ## Large Data
 

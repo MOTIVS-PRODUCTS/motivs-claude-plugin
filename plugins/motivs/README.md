@@ -32,6 +32,17 @@ Claude chat and Cowork depends on Anthropic review and publication.
    Owner) must explicitly select it in Motivs. Ordinary editing access is not enough.
 6. Open the returned Motivs URL to run the automation and receive the report.
 
+## Example requests
+
+Create the named draft and add its examples in Motivs before using a build request.
+For repair, provide the exact failed run and selected source version through the
+normal workflow. These prompts illustrate supported tasks; live acceptance for a
+reviewer account must be recorded separately.
+
+- "Build the draft named Monthly sales demo. Summarize net sales by category and day, keep refunds with their original signs, and create the Excel report using the protected layout. Report the checks and any verification gaps."
+- "Build the draft named Inventory reconciliation demo. Reconcile the location template, inventory master and receiving log already added in Motivs. Create the summary, location detail and exception report; ask about unresolved matching rules."
+- "Repair the selected source version of Monthly sales demo using the exact failed validation run I provide. Preserve the confirmed business rules and current working pin. Validate a new candidate and explain what changed."
+
 ## Access and data handling
 
 The single remote MCP server uses Streamable HTTP at
@@ -76,7 +87,7 @@ cell values stay in Motivs throughout execution and report checking.
 
 ## Package version
 
-Package version: **0.7.10**. Release notes are included with the package.
+Package version: **0.7.11**. Release notes are included with the package.
 Maintainer checks and the directory-review process are separate from routine use.
 
 ## Links and license

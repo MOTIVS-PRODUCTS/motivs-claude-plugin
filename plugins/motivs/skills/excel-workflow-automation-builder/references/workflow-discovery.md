@@ -4,7 +4,7 @@ Use this reference when creating a workflow from historical spreadsheets or empl
 
 ## Required Evidence
 
-Require at least one complete example run inside Motivs Platform. Prefer two or more protected historical runs when the platform supports additional intake revisions.
+Require protected input examples inside Motivs Platform. Use completed expected outputs when supplied; if none is supplied, report that finished-report comparison is unavailable. Prefer additional protected historical examples when the platform supports further intake revisions. An ordinary automation run is not a prerequisite for building a draft; use protected validation of the candidate.
 
 Ask the user to protect any available evidence in Motivs Platform:
 
@@ -20,7 +20,7 @@ Ask the user to protect any available evidence in Motivs Platform:
 
 In the privacy-first workflow, inspect the current metadata-only automation contract before writing production logic. Motivs inspects protected examples internally and validates the generated version against them after upload. Do not request or inspect protected rows or cell values through the AI host.
 
-Only inspect files directly when the user deliberately supplied them to the AI host and confirms that their organization permits that data path.
+Even if the user offers files directly in the chat, direct them to add the files through Motivs intake. Never inspect user-uploaded file contents in the AI host for this workflow. User consent does not replace this package's metadata-only boundary.
 
 ## Artifact Classification
 

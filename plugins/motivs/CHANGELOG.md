@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.7.11 - 2026-12-13
+
+- Clarify that connector authorization belongs to the client and service results are task data.
+- Align all validation guidance with the documented hosted runner libraries.
+- Confine formula and macro execution to capabilities actually supported inside Motivs.
+- Preserve source/manifest interfaces, protected data boundaries and explicit working-version selection.
+- This candidate remains subject to Anthropic directory review.
+
 ## 0.7.10 - 2026-12-13
 
 - Clarify source filename components and authenticated navigation in human-readable prose.

@@ -14,7 +14,7 @@ Include a `run_self_checks()` function that verifies:
 - Type parsers preserve identifiers, dates, currency, percentages, and leading zeros.
 - Duplicate and join controls behave as expected.
 - DuckDB-backed reconciliation helpers work when DuckDB is available.
-- Pandera-backed validation helpers work when Pandera is available, and plain-Python checks work when it is missing.
+- Plain-Python and pandas validation checks enforce required fields, types, key uniqueness, nullability and business constraints without an extra validation package.
 - Reconciliation controls catch failures.
 - Report generation writes a valid output file.
 - Generated output can be reopened and required sheets/control rows are present.
@@ -50,7 +50,7 @@ Before release:
 - Create the automation source module with the exact base filename and Python file extension defined in the main skill.
 - Create `manifest.json`.
 - Create `requirements.txt`.
-- Create `profile.json` only for agent-owned synthetic or deliberately shared inputs; never reconstruct protected platform profiles.
+- Create `profile.json` only from permitted metadata supplied by the contract or structured validation feedback; never reconstruct protected platform profiles, source rows, values or exact source totals.
 - Create `validation_report.json` with checks run, checks skipped, blockers, and formula recalculation status.
 - Commit the confirmed build brief, upload artifacts through `add_automation_version` with that exact `contract_revision_id`, then queue protected isolated validation and poll the durable run record. The upload is only a candidate; report validation separately from the working pin. In collaboration workspaces a passed candidate is not used for runs until a user with current `access.can_pin` (the automation owner or workspace Owner) explicitly selects it in Motivs.
 - Confirm automation ID, exact source and candidate IDs/numbers, change summary, contract revision ID, Motivs URL, validation status, and current pin. Never claim the candidate is used for runs without verifying the pin.

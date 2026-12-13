@@ -37,17 +37,17 @@ Many Python Excel libraries do not calculate formulas. For each workflow, define
 - Preserved only.
 - Written but not recalculated.
 - Calculated in Python.
-- Recalculated using available Microsoft Excel.
+- Recalculated using a supported calculation capability inside Motivs, confirmed by its validation feedback.
 - Replaced with values.
 - Validated against known control cells.
 
-Never assume that writing a formula means the displayed value has been recalculated. `openpyxl` can inspect formula text and cached values saved by Excel, but it does not guarantee live Excel calculation. When recalculation is required, test the selected method on the target Mac using Microsoft Excel, LibreOffice, or another verified calculation engine. If no verified recalculation path exists, mark formula recalculation as `not verified` and block success when the workflow depends on it.
+Never assume that writing a formula means the displayed value has been recalculated. `openpyxl` can inspect formula text and cached values saved by Excel, but it does not guarantee live Excel calculation. When recalculation is required, verify that the selected calculation capability is supported inside Motivs and actually ran there. Do not start Microsoft Excel, LibreOffice or another application on the assistant host or the employee's device. If no verified platform recalculation path exists, mark formula recalculation as `not verified` and block success when the workflow depends on it.
 
 ## Macro Handling
 
 Detect macros in XLSM files. Default behavior is to preserve macros where technically possible, not execute them, warn the user, verify the output remains XLSM, and compare macro-presence metadata before and after processing.
 
-Execute a macro only in Excel-assisted mode when the macro is specifically identified, trusted, approved, logged, and required for safe completion.
+Macro execution requires an explicitly supported Motivs capability confirmed by actual validation feedback. The macro must also be specifically identified, trusted, approved, logged and required for safe completion. Never execute it on the assistant host or the employee's device. Without that supported platform capability, report the limitation and block success when macro execution is required.
 
 ## External Workbook References And Queries
 

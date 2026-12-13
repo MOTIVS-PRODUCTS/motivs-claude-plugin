@@ -44,3 +44,5 @@ Use `unknown` or `not_applicable` rather than inventing a classification. Use `i
 ## Privacy Tests
 
 Before release, attempt to place protected-looking text, field names, numbers, nested objects, unknown enum values, long arrays, and path-like strings in `analysis_summary`. Confirm the platform drops them and returns only allowlisted enum values. Confirm ordinary reporting automations that omit `analysis_summary` retain the exact existing validation response shape.
+
+Use only synthetic sentinel values for those probes, inside Motivs validation. Never put actual protected source data into diagnostics or bring it to the assistant for the test.
