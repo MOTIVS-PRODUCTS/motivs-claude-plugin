@@ -185,6 +185,14 @@ def check(root):
     require(not re.search(r'/(?:api|automations|platform)/', skill),
             "use returned navigation and actual output paths, not hard-coded internal address examples")
     normalized = ' '.join(skill.split())
+    # Keep this Claude skill addressed to the connected assistant. The portal
+    # report mentions instructions starting another AI agent, but does not
+    # disclose its exact match. This catches legacy authoring text, not the
+    # private directory scanner's complete policy.
+    for legacy in ('Codex should', 'request for Codex',
+                   'Write the skill so it works across'):
+        require(legacy not in normalized,
+                'address the connected assistant, not a different AI client or the skill author')
     for guard in (
         'Never obtain, reconstruct, or execute omitted helper programs.',
         'Never add dependencies to the assistant host or run generated automation there.',

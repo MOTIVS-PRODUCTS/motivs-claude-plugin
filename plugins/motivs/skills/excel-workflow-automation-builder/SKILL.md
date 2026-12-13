@@ -200,9 +200,9 @@ Users may provide:
 - A final Excel report template.
 - A manually completed expected output.
 - A plain-language report description.
-- A request for Codex to propose the report.
+- A request for the connected assistant to propose the report.
 
-Codex should inspect the artifacts, interview only where needed, build the notebook, test it against the supplied examples, and upload it to Motivs Platform. Routine execution must not require Codex, Terminal, notebook cells, local Python, local launchers, or code editing.
+The connected assistant should inspect the artifacts, interview only where needed, build the notebook, test it against the supplied examples, and upload it to Motivs Platform. Routine execution must not require an AI assistant, Terminal, notebook cells, local Python, local launchers, or code editing.
 
 ## Minimum Sufficient Intelligence
 
@@ -237,7 +237,7 @@ For advanced workflows, record the selected capabilities and plain-language reas
 
 ## Platform-Neutral Handoff
 
-Write the skill so it works across Codex, ChatGPT, Claude, Claude Code, ChatGPT Work, Claude Work, browser file-generation environments, and local desktop agents.
+Keep generated automation source and metadata independent of the AI client. Build and validate through the authenticated Motivs connection.
 
 - Always upload the validated notebook version and return the platform URL.
 - If the platform is browser-only, still upload to Motivs Platform because the user's browser does not provide a durable Python runtime.
