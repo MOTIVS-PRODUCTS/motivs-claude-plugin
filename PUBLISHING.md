@@ -65,6 +65,18 @@ and privacy rules. It does not perform a security audit or the portal's full sca
 
 ## Live acceptance checklist
 
+Publisher evidence required before publication:
+
+- [ ] Provide the reviewer testing account and sample data through the portal's
+      private process; never store the credentials in this repository.
+- [ ] Demonstrate the three README request scenarios against suitable reviewer
+      resources and record results. Example prompt text is not live acceptance.
+- [ ] Verify the directory status for the exact declared remote connector;
+      a DEV connector listing does not establish approval for the public host.
+- [ ] Verify live OAuth/TLS and tool annotations, including titles and read-only/
+      destructive hints, through an authorized review process. Static package
+      validation does not establish these server properties.
+
 These are required manual checks for this release, not claims of tests already
 performed. Use isolated test resources and synthetic examples in Motivs. Record
 host version, package version, exact source commit, expected result, actual result,

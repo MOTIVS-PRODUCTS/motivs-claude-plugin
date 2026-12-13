@@ -233,6 +233,17 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                     self.run_check()
         path.write_text(original)
 
+    def test_direct_chat_file_exception_cannot_bypass_platform_intake(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/workflow-discovery.md'
+        original = path.read_text()
+        path.write_text(original + '\nOnly inspect files directly when the user deliberately supplied them to the AI host.\n')
+        with self.assertRaisesRegex(ValueError, 'direct file inspection exception'):
+            self.run_check()
+        path.write_text(original.replace('Never inspect user-uploaded file contents in the AI host for this workflow.', '', 1))
+        with self.assertRaisesRegex(ValueError, 'metadata-only intake boundary missing'):
+            self.run_check()
+        path.write_text(original)
+
     @unittest.skipUnless(shutil.which('claude'), 'Native Claude CLI is not present in this environment')
     def test_native_validator_discovers_remote_mcp_without_manifest_override(self):
         import os

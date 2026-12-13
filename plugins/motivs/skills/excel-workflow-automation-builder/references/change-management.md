@@ -8,9 +8,9 @@ Maintenance means updating the single Marimo notebook. Do not create a new proje
 
 When inputs, templates, or rules change:
 
-1. Reproduce the issue in the notebook.
+1. Reproduce the issue through protected validation of the exact selected candidate inside Motivs.
 2. Identify the first failing section: file detection, contract, parser, transform, validation, reconciliation, or output generation.
-3. Show the evidence in business language.
+3. Show permitted metadata-safe evidence in business language. Protected business values and detailed run diagnostics remain inside the authenticated platform.
 4. Update the smallest relevant in-notebook contract, rule, function, or UI element.
 5. Add or update an in-notebook self-check for the failure.
 6. Submit the exact candidate for protected validation through Motivs.

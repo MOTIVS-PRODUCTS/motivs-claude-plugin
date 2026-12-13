@@ -309,6 +309,8 @@ Code snippets may be shown when they help an engineer repair the workflow, but t
 
 ## Error Contract
 
+The error examples below describe authenticated employee-facing output inside Motivs. Detailed business values and protected rows must stay in that channel. Feedback returned to the assistant uses only permitted counts, issue codes and disclosed field/sheet names; never reuse an employee error containing values as MCP feedback.
+
 Return plain-language errors with a stable error code and structured details. Explain what the user can do next.
 
 Examples:

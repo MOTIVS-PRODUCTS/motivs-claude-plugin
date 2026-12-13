@@ -15,6 +15,8 @@ supporting evidence, the validation run and the platform-owned run/result view.
 
 Do **not** create local archives, executable launchers, desktop shortcuts, or local-only automation bundles. If Motivs Platform cannot be reached, stop with the exact OAuth/MCP connection blocker. Do not substitute a local zip.
 
+All profiling, row/cell inspection, transformations and file checks described below run only in the generated notebook inside Motivs. The assistant examines the metadata-only contract and permitted structured feedback, never the protected files or values.
+
 The notebook must contain:
 
 - A required top-level backend adapter: `run_automation(input_paths: dict[str, list[str]], output_dir: str, parameters: dict | None = None) -> dict`.
@@ -192,11 +194,11 @@ The normal handoff artifact is a Motivs Platform URL. The platform renders the r
 
 The notebook must not recreate the old employee-facing Marimo Studio. Preserve the useful UX requirements through the manifest and backend result contract described in [Platform UI Contract](references/platform-ui-contract.md).
 
-Do **not** create folders full of app files, engines, pages, YAML configs, separate tests, package layouts, or workflow registries. Do **not** split logic into many files for neatness. Keep the automation logic in one notebook unless the user explicitly asks for a larger software project.
+Do **not** create folders full of app files, engines, pages, YAML configs, separate tests, package layouts, or workflow registries. Do **not** split logic into many files for neatness. Keep this platform automation in one notebook. A larger software project is a separate task and does not expand this automation's artifact layout or runtime.
 
 ## Use Case Shape
 
-Users may provide:
+Creators may add the following protected examples in Motivs:
 
 - One or many CSV/Excel files, from tiny files to hundreds of thousands or millions of rows.
 - A final Excel report template.
@@ -204,7 +206,7 @@ Users may provide:
 - A plain-language report description.
 - A request for the connected assistant to propose the report.
 
-The connected assistant should inspect the artifacts, interview only where needed, build the notebook, test it against the supplied examples, and upload it to Motivs Platform. Routine execution must not require an AI assistant, Terminal, notebook cells, local Python, local launchers, or code editing.
+The connected assistant should inspect only permitted contract metadata, interview only where needed, build and upload the notebook, then validate the exact candidate against protected examples inside Motivs. Routine execution must not require an AI assistant, Terminal, notebook cells, local Python, local launchers, or code editing.
 
 ## Minimum Sufficient Intelligence
 
@@ -351,4 +353,4 @@ Keep source and result navigation inside Motivs. Do not substitute local staging
 paths or generic navigation placeholders for the real authenticated handoff.
 
 
-If checks fail, do not show a success message. Show what matched, what failed, affected rows/cells/totals/steps, likely reasons, missing decisions, unsupported features, and the exact next fix needed.
+If checks fail, do not show a success message. In the assistant report, use only permitted mismatch counts, issue codes, disclosed field/sheet names, likely reasons, missing decisions, unsupported features and the exact next fix needed. Protected rows, cell values, exact source totals and raw diagnostics remain inside Motivs; authorized employee outputs may show their own business values.

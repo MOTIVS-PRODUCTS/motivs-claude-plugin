@@ -218,6 +218,11 @@ def check(root):
     ):
         require(guard in normalized, f"required hosted execution/privacy guard missing: {guard}")
     collaboration = (skill_dir / 'references/collaboration-and-versions.md').read_text()
+    discovery = ' '.join((skill_dir / 'references/workflow-discovery.md').read_text().split())
+    require('Only inspect files directly when the user deliberately supplied' not in discovery,
+            'direct file inspection exception bypasses Motivs intake')
+    require('Never inspect user-uploaded file contents in the AI host for this workflow.' in discovery,
+            'metadata-only intake boundary missing from workflow discovery')
     for concept in ('access.can_manage', 'access.can_pin', 'workspace Owner',
                     'parent_version_id', 'contract_revision_id', 'pinned_version_id',
                     'protected inputs or outputs', '`stopped` is terminal'):
