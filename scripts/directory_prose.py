@@ -25,15 +25,22 @@ PYTHON_PROSE = {
     ),
 }
 
+DASHBOARD_PROSE = (
+    ('prepares one trusted **`dashboard.html`** and',
+     'prepares one trusted **Dashboard HTML artifact** and'),
+    ('Place this declaration under `ui.outputs`,',
+     'Place this declaration in `outputs` within `ui`,'),
+)
+
 
 def properties(value, path=''):
     """List literal leaf settings with explicit object paths and array order."""
     if isinstance(value, dict) and value:
         for key, child in value.items():
-            yield from properties(child, f'{path}.{key}' if path else key)
+            yield from properties(child, f'{path} → {key}' if path else key)
     elif isinstance(value, list) and value:
         for index, child in enumerate(value):
-            yield from properties(child, f'{path}[{index}]')
+            yield from properties(child, f'{path} → entry {index + 1}')
     else:
         yield path, value
 
@@ -54,6 +61,13 @@ def contract_table(value):
 
 
 def present_contracts(name, text):
+    if name == 'references/dashboard-output-contract.md':
+        for before, after in DASHBOARD_PROSE:
+            if text.count(before) == 1:
+                text = text.replace(before, after, 1)
+            elif text.count(after) != 1:
+                raise ValueError('Dashboard artifact guidance changed; review its presentation')
+
     def replace(match):
         language, body = match.groups()
         if language == 'json':

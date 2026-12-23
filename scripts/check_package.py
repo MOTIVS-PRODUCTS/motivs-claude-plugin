@@ -7,6 +7,16 @@ import struct
 import subprocess
 import sys
 
+PUBLIC_URLS = {
+    'https://motivs.ai',
+    'https://motivs.ai/support',
+    'https://motivs.ai/privacy',
+    'https://motivs.ai/terms',
+    'https://mcp.motivs.ai/mcp',
+    'https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin',
+    'https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin/blob/main/plugins/motivs/README.md',
+}
+
 
 def check(root):
     repository = root.resolve()
@@ -137,6 +147,13 @@ def check(root):
         errors.append("truncated icon")
 
     readme = (root / 'README.md').read_text()
+    public_urls = set()
+    for name in names:
+        path = root / name
+        if path.suffix.lower() in text_types and path.is_file():
+            public_urls.update(re.findall(r'https?://[^\s"<>`)]+', path.read_text()))
+    require(public_urls == PUBLIC_URLS,
+            'public URLs must match the existing production connection and listing; review new destinations explicitly')
     prose = re.sub(r'```.*?```', '', readme, flags=re.S)
     require(len(prose.split()) >= 40, "README needs at least 40 words outside code blocks")
     require(f"**{manifest['version']}**" in readme, "README release version is stale")
@@ -237,6 +254,8 @@ def check(root):
             'Dashboard contract must exist and be routed from the single skill')
     if dashboard.is_file():
         contract = dashboard.read_text()
+        require('dashboard.html' not in contract and '`ui.outputs`' not in contract,
+                'use Dashboard artifact and output-container prose, not address-shaped examples')
         for boundary in ('workflow-build-v1', 'automation.feature_kind', 'dashboard-v1',
                          'Set `filters: []`', 'no global filters or click-to-filter actions'):
             require(boundary in contract, f'current Dashboard capability/viewer boundary missing: {boundary}')

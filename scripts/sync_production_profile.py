@@ -134,7 +134,7 @@ def sync(candidate):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
         path.chmod(0o644)
-    record = {'version': '0.11.1', 'methodology': 'hosted-workflow-v1',
+    record = {'version': '0.11.2', 'methodology': 'hosted-workflow-v1',
               'canonical_profile_version': manifest['version'],
               'flow_source_commit': build['source']['revision'],
               'flow_source_input_sha256': build['source']['sha256'],
@@ -146,7 +146,7 @@ def sync(candidate):
               'candidate_skill_sha256': {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in sorted(canonical_names)},
               'published_source_skill_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in texts.items()},
               'prose_adapted_files': sorted(CHANGES), 'host_acceptance': 'not-run', 'directory_acceptance': 'not-run'}
-    (ROOT / 'development/production-profile-0.11.1.json').write_text(json.dumps(record, indent=2) + '\n')
+    (ROOT / 'development/production-profile-0.11.2.json').write_text(json.dumps(record, indent=2) + '\n')
 
 
 if __name__ == '__main__':

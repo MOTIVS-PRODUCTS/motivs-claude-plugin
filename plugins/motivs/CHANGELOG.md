@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.11.2 - 2026-12-23
+
+- Show nested contract properties as readable navigation breadcrumbs rather than hostname-shaped dotted examples.
+- Describe the platform-owned Dashboard HTML artifact without adding a filename-shaped address to the guidance.
+- Preserve every contract setting, array order, runtime output binding and permission/privacy boundary.
+- Retain the same production connection and public URLs; directory acceptance remains pending.
+
 ## 0.11.1 - 2026-12-23
 
 - Present contract examples as property tables and plain-language adapter instructions.

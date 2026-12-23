@@ -31,7 +31,7 @@ where the result column and the input column mean the same thing.
 | --- | --- |
 | `measure` | `"Net Sales"` |
 | `equals` | `"net_sales"` |
-| `columns.net_sales` | `"Net Sales"` |
+| `columns → net_sales` | `"Net Sales"` |
 | `phrase` | `"net sales recomputed from the line entries"` |
 | `tolerance` | `0.05` |
 
@@ -49,10 +49,10 @@ every time:
 | Property | Setting in this structural illustration |
 | --- | --- |
 | `measure` | `"Net Sales"` |
-| `measure_parts[0]` | `"Net Sales"` |
-| `measure_parts[1]` | `"Refund Amount"` |
+| `measure_parts → entry 1` | `"Net Sales"` |
+| `measure_parts → entry 2` | `"Refund Amount"` |
 | `equals` | `"net_sales"` |
-| `columns.net_sales` | `"Net Sales"` |
+| `columns → net_sales` | `"Net Sales"` |
 | `phrase` | `"sales and refunds together check out against the line entries"` |
 | `tolerance` | `0.05` |
 
@@ -84,8 +84,8 @@ result carrying their product.
 | --- | --- |
 | `measure` | `"Revenue"` |
 | `equals` | `"qty * unit_price"` |
-| `columns.qty` | `"Quantity"` |
-| `columns.unit_price` | `"Unit Price"` |
+| `columns → qty` | `"Quantity"` |
+| `columns → unit_price` | `"Unit Price"` |
 | `phrase` | `"revenue recomputed from quantity and unit price"` |
 | `tolerance` | `0.05` |
 
@@ -115,8 +115,8 @@ is reported as a blind spot.
 | --- | --- |
 | `measure` | `"Net Pay"` |
 | `equals` | `"gross - deductions"` |
-| `columns.gross` | `"Gross Pay"` |
-| `columns.deductions` | `"Total Deductions"` |
+| `columns → gross` | `"Gross Pay"` |
+| `columns → deductions` | `"Total Deductions"` |
 | `phrase` | `"net pay recomputed from gross and deductions"` |
 | `tolerance` | `0.01` |
 
@@ -142,9 +142,9 @@ figure.
 | --- | --- |
 | `measure` | `"Closing"` |
 | `equals` | `"opening + received - issued"` |
-| `columns.opening` | `"Opening Balance"` |
-| `columns.received` | `"Received"` |
-| `columns.issued` | `"Issued"` |
+| `columns → opening` | `"Opening Balance"` |
+| `columns → received` | `"Received"` |
+| `columns → issued` | `"Issued"` |
 | `phrase` | `"closing balance recomputed from opening, receipts and issues"` |
 | `tolerance` | `0` |
 
@@ -168,8 +168,8 @@ last month passes cleanly.
 | --- | --- |
 | `measure` | `"Balance"` |
 | `equals` | `"debits - credits"` |
-| `columns.debits` | `"Debe"` |
-| `columns.credits` | `"Haber"` |
+| `columns → debits` | `"Debe"` |
+| `columns → credits` | `"Haber"` |
 | `phrase` | `"balance recomputed from debits and credits"` |
 | `tolerance` | `0.01` |
 
@@ -200,7 +200,7 @@ minus a stated exclusion.
 | --- | --- |
 | `measure` | `"Amount"` |
 | `equals` | `"amount"` |
-| `columns.amount` | `"Importe"` |
+| `columns → amount` | `"Importe"` |
 | `phrase` | `"amounts carried through unchanged"` |
 | `tolerance` | `0` |
 
@@ -224,8 +224,8 @@ subset instead, and say in your report what was excluded and why.
 | --- | --- |
 | `measure` | `"Commission"` |
 | `equals` | `"base * rate"` |
-| `columns.base` | `"Sale Amount"` |
-| `columns.rate` | `"Commission Rate"` |
+| `columns → base` | `"Sale Amount"` |
+| `columns → rate` | `"Commission Rate"` |
 | `phrase` | `"commission recomputed from the sale amount and the rate"` |
 | `tolerance` | `0.05` |
 
@@ -254,8 +254,8 @@ valuation of the difference.
 | --- | --- |
 | `measure` | `"Total Cost"` |
 | `equals` | `"adjustment_quantity * unit_cost"` |
-| `columns.adjustment_quantity` | `"Adjustment Quantity"` |
-| `columns.unit_cost` | `"Unit Cost"` |
+| `columns → adjustment_quantity` | `"Adjustment Quantity"` |
+| `columns → unit_cost` | `"Unit Cost"` |
 | `phrase` | `"adjustment value recomputed from the counted difference and unit cost"` |
 | `tolerance` | `0.05` |
 
@@ -288,13 +288,13 @@ the parts when the card reports them separately.
 | --- | --- |
 | `name` | `"Summary"` |
 | `shape` | `"card"` |
-| `reconciliations[0].measure` | `"Net Sales"` |
-| `reconciliations[0].measure_parts[0]` | `"Net Sales"` |
-| `reconciliations[0].measure_parts[1]` | `"Refund amount"` |
-| `reconciliations[0].equals` | `"net_sales"` |
-| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
-| `reconciliations[0].phrase` | `"the reported totals together match every line entry"` |
-| `reconciliations[0].tolerance` | `0.05` |
+| `reconciliations → entry 1 → measure` | `"Net Sales"` |
+| `reconciliations → entry 1 → measure_parts → entry 1` | `"Net Sales"` |
+| `reconciliations → entry 1 → measure_parts → entry 2` | `"Refund amount"` |
+| `reconciliations → entry 1 → equals` | `"net_sales"` |
+| `reconciliations → entry 1 → columns → net_sales` | `"Net Sales"` |
+| `reconciliations → entry 1 → phrase` | `"the reported totals together match every line entry"` |
+| `reconciliations → entry 1 → tolerance` | `0.05` |
 
 **Cannot prove** anything about rows sitting below the card. A ranking table
 under the metrics is a different thing entirely and is reported as unchecked.

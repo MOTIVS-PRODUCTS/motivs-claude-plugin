@@ -90,6 +90,12 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                         self.run_check()
         self.manifest.write_text(original)
 
+    def test_new_public_destination_cannot_enter_the_installed_package(self):
+        path = self.package / 'README.md'
+        path.write_text(path.read_text() + '\n[Other service](https://unexpected.example)\n')
+        with self.assertRaisesRegex(ValueError, 'public URLs must match'):
+            self.run_check()
+
     def test_corrupt_image_is_rejected(self):
         (self.package / '.claude-plugin/icon.png').write_bytes(b'not a PNG')
         with self.assertRaisesRegex(ValueError, 'image content does not match type'):
