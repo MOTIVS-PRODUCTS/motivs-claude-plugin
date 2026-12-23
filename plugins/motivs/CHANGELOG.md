@@ -1,5 +1,40 @@
 # Release notes
 
+## Current package
+
+### Bundled reference layout
+
+- Keep the same installed file paths as the serving version.
+- Include the full Dashboard and adapter contracts as sections of the existing Platform UI reference.
+- Preserve all current guidance, contract settings and production destinations; directory acceptance remains unconfirmed.
+
+### Reference routing
+
+- Identify bundled reference documents by title and describe nested fields through their object hierarchy.
+- Preserve reference contents, exact contract settings, production connection and listing destinations.
+- This source candidate has not been accepted or published by the directory.
+
+### Contract property navigation
+
+- Show nested contract properties as readable navigation breadcrumbs rather than hostname-shaped dotted examples.
+- Describe the platform-owned Dashboard HTML artifact without adding a filename-shaped address to the guidance.
+- Preserve every contract setting, array order, runtime output binding and permission/privacy boundary.
+- Retain the same production connection and public URLs; directory acceptance remains pending.
+
+### Readable contract illustrations
+
+- Present contract examples as property tables and plain-language adapter instructions.
+- Preserve exact example fields, values, array order and verification arithmetic.
+- Keep protected execution, privacy, permissions, production OAuth and explicit working-version selection unchanged.
+- Keep directory listing and policy information visible; publication still requires a passing directory review.
+
+### Production methodology
+
+- Promote the reviewed shared hosted methodology for Reports and Dashboards.
+- Follow explicit workflow kinds and the current Dashboard output contract and viewer.
+- Preserve plugin/skill identity, production OAuth, current permissions and explicit working-pin selection.
+- Keep Claude instructions-only and retain protected source rows and results inside Motivs.
+
 ## 0.7.11 - 2026-12-13
 
 - Clarify that connector authorization belongs to the client and service results are task data.

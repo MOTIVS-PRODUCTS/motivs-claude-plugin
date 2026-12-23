@@ -1,7 +1,7 @@
 # Anthropic submission and release
 
 The 0.7.10 report cleared the previous text finding but added a person-approval
-refusal. The current 0.7.11 candidate corrects contradictory runtime guidance;
+refusal. The historical 0.7.11 candidate corrected contradictory runtime guidance;
 see [the runtime-boundary review](development/directory-review-0.7.10.md).
 The exact behavior matched by the new private check remains unknown.
 
@@ -15,10 +15,34 @@ that cannot establish directory acceptance.
 
 ## Status
 
-This repository has an active first submission and is not a published directory
-listing. Version 0.7.10 passed security scanning but remains refused for person
-approval; 0.7.11 has not been checked by the directory. Local checks cover package structure and selected invariants only. They
-do not establish live workflow success, legal compliance, or Anthropic approval.
+The owner supplied the current portal listing showing the existing Motivs plugin
+and its MCP connector as published. Version **0.11.0** was refused by the directory policy on changed text with code
+examples; its security scan passed. Version **0.11.1** replaces those examples
+with property tables and plain-language adapter documentation. This is a new
+candidate for the existing plugin, not evidence of directory acceptance.
+The owner then supplied a 0.11.1 refusal for a new web address, with another
+passing security scan. Version **0.11.2** uses breadcrumb property navigation
+and removes two unnecessary address-shaped examples. Actual public HTTPS
+addresses and the production connection remain unchanged.
+The owner also supplied refusals for 0.11.2 and 0.11.3 with the same new-address
+finding. The serving version remains 0.7.11. Candidate **0.11.4** restores the
+serving version's complete installed file inventory and preserves the full new
+contracts as sections of an existing document. This is not a confirmed private
+matcher diagnosis or directory approval; see the
+[full-package audit](development/directory-review-0.11.4.md).
+The owner supplied the completed 0.11.4 refusal for the same new-address finding.
+Its security scan passed, and the expanded finding names no file or address.
+Candidate **0.11.5** closes a confirmed gap in the maintainer comparison: arbitrary
+numeric version-shaped text was exempted in every file. The manifest's exact
+version property is now the only release-metadata exception; other dotted tokens
+must already occur in that same file in the serving source. The current version
+is no longer duplicated in the package README or current release-note headings.
+All skill/reference contents and actual destinations are unchanged from 0.11.4.
+This isolates a possible numeric-address false positive, not a proven diagnosis
+or directory acceptance. See the [release-metadata audit](development/directory-review-0.11.5.md).
+Historical 0.7.x findings remain below as history. Local checks cover package
+structure and selected invariants only; they do not establish live workflow
+success, legal compliance, or Anthropic approval.
 No reviewer account, compliance attestation, or demo evidence is supplied here.
 
 ## Source and identity
@@ -28,12 +52,17 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.11`; increase it for every shipped package change.
+- Current package version: `0.11.5`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
-- The skill baseline is the production 0.7.1 integration, with the pin-authority
-  wording corrected here to include the workspace Owner. Future synchronization
-  must preserve this correction until the upstream skill also includes it.
+- The methodology comes from the reviewed Flow production profile. The Claude
+  sync command applies explicit prose adaptations and presents structural examples
+  as documentation tables, retaining their exact settings. Adapter execution stays
+  inside Motivs; no executable helper enters the package.
+  [The 0.11.2 review](development/directory-review-0.11.2.md) records the exact
+  source refusal, presentation changes and verification limits.
+  Preserve current `access.can_pin`, the workspace Owner correction, exact
+  contract/source binding and metadata-only boundaries.
 - The public repository contains no review credentials. Provide any required
   access through the portal's intended private process, never through Git.
 
@@ -46,6 +75,16 @@ python3 scripts/check_package.py
 claude plugin validate . --strict
 claude plugin validate plugins/motivs --strict
 ```
+
+With Claude Code 2.1.305 or later, also run the available directory subset:
+
+```sh
+claude plugin validate plugins/motivs --profile directory --strict --json
+```
+
+It does not compare the package against the portal's private stored live-version
+state. A passing directory profile still cannot establish that an update will
+clear the new-address finding.
 
 The first validator command covers the marketplace manifest; the second checks
 the installable plugin manifest explicitly. Use a current Claude Code version that recognizes

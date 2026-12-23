@@ -1,6 +1,6 @@
 # Platform Agent Bridge
 
-Motivs agents use only the tools exposed by the plugin-provided Streamable HTTP MCP connector. OAuth authorization, S256 PKCE and credential storage belong to the Claude client's connector. The assistant uses the resulting connection and must not implement authentication, open a sign-in flow, or handle credentials. If the connection is unavailable, ask the user to reconnect through the client's normal controls and stop until it is available.
+Motivs agents use only the tools exposed by the plugin-provided Streamable HTTP MCP connector. OAuth authorization, S256 PKCE and credential storage belong to the AI client's connector. The assistant uses the resulting connection and must not implement authentication, open a sign-in flow, or handle credentials. If the connection is unavailable, ask the user to reconnect through the client's normal controls and stop until it is available.
 
 ## Authentication Rules
 

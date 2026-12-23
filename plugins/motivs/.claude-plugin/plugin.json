@@ -1,8 +1,8 @@
 {
   "name": "motivs",
   "displayName": "Motivs",
-  "version": "0.11.6",
-  "description": "Build and validate spreadsheet automations without sending source rows or cell values to the AI tool.",
+  "version": "0.11.7",
+  "description": "Build, validate and repair Motivs reports and dashboards while source rows and cell values stay inside Motivs.",
   "author": {
     "name": "MOTIVS OÜ"
   },
@@ -19,7 +19,8 @@
     "automation",
     "csv",
     "reporting",
-    "mcp"
+    "mcp",
+    "dashboards"
   ],
   "documentationUrl": "https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin/blob/main/plugins/motivs/README.md"
 }

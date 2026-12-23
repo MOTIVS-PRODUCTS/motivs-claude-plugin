@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from check_package import check
+from bundled_references import read_reference
 
 SOURCE = Path(__file__).resolve().parents[1]
 
@@ -35,6 +36,24 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
 
     def test_metadata_only_icon_package_is_valid(self):
         self.run_check()
+
+    def test_dashboard_contract_must_be_present_and_routed(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
+        body = path.read_text()
+        path.write_text(body.replace('# Dashboard output: one shared production build workflow', '# Removed contract section'))
+        with self.assertRaisesRegex(ValueError, 'Dashboard contract'):
+            self.run_check()
+        path.write_text(body)
+
+    def test_dashboard_cannot_promise_unsupported_filters_or_infer_its_kind(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
+        original = path.read_text()
+        for boundary in ('`feature_kind` within `automation`', 'Set `filters: []`', 'no global filters or click-to-filter actions'):
+            with self.subTest(boundary=boundary):
+                path.write_text(original.replace(boundary, 'unsupported assumption'))
+                with self.assertRaisesRegex(ValueError, 'Dashboard capability/viewer boundary missing'):
+                    self.run_check()
+        path.write_text(original)
 
     def test_legacy_icon_path_is_rejected(self):
         old = self.package / 'assets/logo.png'
@@ -72,6 +91,30 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
                         self.run_check()
         self.manifest.write_text(original)
 
+    def test_new_public_destination_cannot_enter_the_installed_package(self):
+        path = self.package / 'README.md'
+        path.write_text(path.read_text() + '\n[Other service](https://unexpected.example)\n')
+        with self.assertRaisesRegex(ValueError, 'public URLs must match'):
+            self.run_check()
+
+    def test_numeric_address_text_is_not_automatically_exempted_as_a_version(self):
+        path = self.package / 'README.md'
+        path.write_text(path.read_text() + '\n0.11.99\n')
+        with self.assertRaisesRegex(ValueError, 'new address-shaped text'):
+            self.run_check()
+
+    def test_only_the_manifest_version_property_is_release_metadata(self):
+        manifest = json.loads(self.manifest.read_text())
+        manifest['version'] = '9.19.229'
+        self.manifest.write_text(json.dumps(manifest))
+        self.run_check()
+        # Reusing the exact release value in a different property must still
+        # be inspected. This is not a value-wide or numeric-token whitelist.
+        manifest['description'] += ' 9.19.229'
+        self.manifest.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'new address-shaped text'):
+            self.run_check()
+
     def test_corrupt_image_is_rejected(self):
         (self.package / '.claude-plugin/icon.png').write_bytes(b'not a PNG')
         with self.assertRaisesRegex(ValueError, 'image content does not match type'):
@@ -100,7 +143,7 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         original = path.read_text()
         for guard in (
             'Never obtain, reconstruct, or execute omitted helper programs.',
-            'Never add\ndependencies to the assistant host or run generated automation there.',
+            'Never add dependencies to the assistant host or run generated automation there.',
             'Never ask for, reconstruct, or expose protected source rows, cell values, exact totals, object-store paths, hashes, or raw validation logs.',
         ):
             with self.subTest(guard=guard):
@@ -160,21 +203,29 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         path.write_text(original)
 
     def test_result_example_uses_real_output_binding_with_the_same_contract(self):
-        import ast
-        import re
-        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
-        blocks = re.findall(r'```python\n(.*?)\n```', path.read_text(), re.S)
-        signature = ast.parse(blocks[0]).body[0]
-        self.assertEqual(signature.name, 'run_automation')
-        self.assertEqual([arg.arg for arg in signature.args.args], ['input_paths', 'output_dir', 'parameters'])
-        result = ast.parse(blocks[1], mode='eval').body
-        values = {key.value: value for key, value in zip(result.keys, result.values)}
-        self.assertEqual(values['status'].value, 'passed')
-        outputs = values['outputs']
-        self.assertEqual(outputs.keys[0].value, 'excel_report')
-        self.assertIsInstance(outputs.values[0], ast.Name)
-        self.assertEqual(outputs.values[0].id, 'report_path')
-        self.assertIn('created, reopened and verified inside that supplied output directory', path.read_text())
+        skill_root = self.package / 'skills/excel-workflow-automation-builder'
+        path = skill_root / 'references/platform-ui-contract.md'
+        self.assertIn('**Adapter and result contract**', (skill_root / 'SKILL.md').read_text())
+        body = ' '.join(read_reference(skill_root, 'references/adapter-result-contract.md').split())
+        for boundary in (
+            'top-level function named `run_automation`',
+            'in order, are `input_paths`, `output_dir`, and `parameters`',
+            '`status` set to `passed` only after the required checks succeed',
+            '`outputs` mapping binds the declared `excel_report` ID to the actual verified path held in `report_path`',
+            'not to a literal example filename or the text of that variable name',
+            'created, reopened and verified inside that supplied output directory',
+        ):
+            self.assertIn(boundary, body)
+
+    def test_code_fences_cannot_return_to_installed_guidance(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
+        original = path.read_text()
+        for snippet in ('\n```python\npass\n```\n', '\n~~~json\n{}\n~~~\n'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + snippet)
+                with self.assertRaisesRegex(ValueError, 'prose contract documentation'):
+                    self.run_check()
+        path.write_text(original)
 
     def test_guidance_does_not_address_a_different_client_or_the_skill_author(self):
         path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
