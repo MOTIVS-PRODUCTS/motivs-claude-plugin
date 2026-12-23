@@ -75,9 +75,9 @@ would check the code against itself.
 
 | Property | Setting in this structural illustration |
 | --- | --- |
-| `verification.grain.columns[0]` | `"product"` |
-| `verification.grain.columns[1]` | `"month"` |
-| `verification.grain.phrase` | `"product and month"` |
+| `verification → grain → columns → entry 1` | `"product"` |
+| `verification → grain → columns → entry 2` | `"month"` |
+| `verification → grain → phrase` | `"product and month"` |
 
 - `columns` names the result columns whose combination must not repeat. A join that
   multiplied rows, or an aggregation that lost groups, is caught here and nowhere else.
@@ -108,12 +108,12 @@ grain under `verification.sheets`:
 
 | Property | Setting in this structural illustration |
 | --- | --- |
-| `verification.sheets[0].name` | `"Top 10"` |
-| `verification.sheets[0].grain.columns[0]` | `"item"` |
-| `verification.sheets[0].grain.phrase` | `"product"` |
-| `verification.sheets[1].name` | `"Daily trend"` |
-| `verification.sheets[1].grain.columns[0]` | `"date"` |
-| `verification.sheets[1].grain.phrase` | `"day"` |
+| `verification → sheets → entry 1 → name` | `"Top 10"` |
+| `verification → sheets → entry 1 → grain → columns → entry 1` | `"item"` |
+| `verification → sheets → entry 1 → grain → phrase` | `"product"` |
+| `verification → sheets → entry 2 → name` | `"Daily trend"` |
+| `verification → sheets → entry 2 → grain → columns → entry 1` | `"date"` |
+| `verification → sheets → entry 2 → grain → phrase` | `"day"` |
 
 - `name` must match the worksheet title exactly, including case and spacing.
 - Declare **every** sheet the automation writes. A sheet nobody declared is reported
@@ -134,9 +134,9 @@ speaks the vendor's, so the grain can declare where a renamed identifier comes f
 
 | Property | Setting in this structural illustration |
 | --- | --- |
-| `grain.columns[0]` | `"Позиция"` |
-| `grain.phrase` | `"inventory item"` |
-| `grain.sources.Позиция` | `"Item name"` |
+| `grain → columns → entry 1` | `"Позиция"` |
+| `grain → phrase` | `"inventory item"` |
+| `grain → sources → Позиция` | `"Item name"` |
 
 Each `sources` key must be one of the grain columns; the value is the input column it
 is traced from. Columns without an entry trace by their own name, as before. Declare a
@@ -155,13 +155,13 @@ green: the platform recomputes the measure from the input itself and compares.
 
 | Property | Setting in this structural illustration |
 | --- | --- |
-| `verification.grain.columns[0]` | `"Category"` |
-| `verification.grain.phrase` | `"product category"` |
-| `verification.reconciliations[0].measure` | `"Net Sales"` |
-| `verification.reconciliations[0].equals` | `"net_sales"` |
-| `verification.reconciliations[0].columns.net_sales` | `"Net Sales"` |
-| `verification.reconciliations[0].phrase` | `"net sales recomputed from the line entries"` |
-| `verification.reconciliations[0].tolerance` | `0.05` |
+| `verification → grain → columns → entry 1` | `"Category"` |
+| `verification → grain → phrase` | `"product category"` |
+| `verification → reconciliations → entry 1 → measure` | `"Net Sales"` |
+| `verification → reconciliations → entry 1 → equals` | `"net_sales"` |
+| `verification → reconciliations → entry 1 → columns → net_sales` | `"Net Sales"` |
+| `verification → reconciliations → entry 1 → phrase` | `"net sales recomputed from the line entries"` |
+| `verification → reconciliations → entry 1 → tolerance` | `0.05` |
 
 - `measure` is the **result** column whose values are summed. Write it exactly as the
   result spells it, spaces and all.
@@ -186,12 +186,12 @@ In a workbook, a sheet declares its own checks beside its own grain:
 | Property | Setting in this structural illustration |
 | --- | --- |
 | `name` | `"Summary"` |
-| `grain.columns[0]` | `"Category"` |
-| `grain.phrase` | `"product category"` |
-| `reconciliations[0].measure` | `"Net Sales"` |
-| `reconciliations[0].equals` | `"net_sales"` |
-| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
-| `reconciliations[0].phrase` | `"net sales recomputed from the line entries"` |
+| `grain → columns → entry 1` | `"Category"` |
+| `grain → phrase` | `"product category"` |
+| `reconciliations → entry 1 → measure` | `"Net Sales"` |
+| `reconciliations → entry 1 → equals` | `"net_sales"` |
+| `reconciliations → entry 1 → columns → net_sales` | `"Net Sales"` |
+| `reconciliations → entry 1 → phrase` | `"net sales recomputed from the line entries"` |
 
 ### When the report splits a flow into parts
 
@@ -204,10 +204,10 @@ separated the parts and the check can add them back:
 | Property | Setting in this structural illustration |
 | --- | --- |
 | `measure` | `"Net Sales"` |
-| `measure_parts[0]` | `"Net Sales"` |
-| `measure_parts[1]` | `"Refund Amount"` |
+| `measure_parts → entry 1` | `"Net Sales"` |
+| `measure_parts → entry 2` | `"Refund Amount"` |
 | `equals` | `"net_sales"` |
-| `columns.net_sales` | `"Net Sales"` |
+| `columns → net_sales` | `"Net Sales"` |
 | `phrase` | `"sales and refunds together check out against the line entries"` |
 
 `measure_parts` lists **result** columns that add up to the whole. Not an expression:
@@ -227,18 +227,18 @@ the selected records independently; it does not trust a notebook's excluded tota
 | --- | --- |
 | `measure` | `"Receipts"` |
 | `equals` | `"qty"` |
-| `columns.qty` | `"Quantity"` |
+| `columns → qty` | `"Quantity"` |
 | `phrase` | `"receipts recomputed from accepted receiving records"` |
-| `input_policy.kind` | `"unique_records"` |
-| `input_policy.key` | `"Receipt ID"` |
-| `input_policy.details.SKU` | `"text"` |
-| `input_policy.details.Putaway Location` | `"text"` |
-| `input_policy.details.Quantity` | `"number"` |
-| `input_policy.details.Received At` | `"datetime"` |
-| `input_policy.details.Status` | `"text"` |
-| `input_policy.missing_key` | `"exclude_with_count"` |
-| `input_policy.duplicates` | `"count_once"` |
-| `input_policy.conflicts` | `"stop"` |
+| `input_policy → kind` | `"unique_records"` |
+| `input_policy → key` | `"Receipt ID"` |
+| `input_policy → details → SKU` | `"text"` |
+| `input_policy → details → Putaway Location` | `"text"` |
+| `input_policy → details → Quantity` | `"number"` |
+| `input_policy → details → Received At` | `"datetime"` |
+| `input_policy → details → Status` | `"text"` |
+| `input_policy → missing_key` | `"exclude_with_count"` |
+| `input_policy → duplicates` | `"count_once"` |
+| `input_policy → conflicts` | `"stop"` |
 
 - Declare every business field that makes two transactions different, including
   every source measure column. Never omit a conflicting field to pass a check.
@@ -272,12 +272,12 @@ against nothing. Declare it for what it is:
 | --- | --- |
 | `name` | `"Summary"` |
 | `shape` | `"card"` |
-| `reconciliations[0].measure` | `"Net Sales"` |
-| `reconciliations[0].measure_parts[0]` | `"Net Sales"` |
-| `reconciliations[0].measure_parts[1]` | `"Refund amount"` |
-| `reconciliations[0].equals` | `"net_sales"` |
-| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
-| `reconciliations[0].phrase` | `"the reported totals together match every line entry"` |
+| `reconciliations → entry 1 → measure` | `"Net Sales"` |
+| `reconciliations → entry 1 → measure_parts → entry 1` | `"Net Sales"` |
+| `reconciliations → entry 1 → measure_parts → entry 2` | `"Refund amount"` |
+| `reconciliations → entry 1 → equals` | `"net_sales"` |
+| `reconciliations → entry 1 → columns → net_sales` | `"Net Sales"` |
+| `reconciliations → entry 1 → phrase` | `"the reported totals together match every line entry"` |
 
 - A card declares no `grain`: it holds one row, so uniqueness says nothing.
 - A card must declare at least one check. Without one it is held to nothing, and that

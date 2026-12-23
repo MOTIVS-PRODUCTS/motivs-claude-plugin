@@ -50,39 +50,39 @@ structural example**, not customer data, a full manifest or a business rule:
 | `type` | `"dashboard"` |
 | `schema_version` | `"dashboard-v1"` |
 | `required` | `true` |
-| `structure.schema_version` | `"dashboard-structure-v1"` |
-| `structure.title` | `"Sales overview"` |
-| `structure.description` | `"Approved outcome description"` |
-| `structure.fields[0].id` | `"category"` |
-| `structure.fields[0].label` | `"Category"` |
-| `structure.fields[0].type` | `"text"` |
-| `structure.fields[1].id` | `"net"` |
-| `structure.fields[1].label` | `"Net sales"` |
-| `structure.fields[1].type` | `"money"` |
-| `structure.fields[1].currency` | `"EUR"` |
-| `structure.fields[1].scale` | `2` |
-| `structure.filters` | `[]` |
-| `structure.blocks[0].id` | `"net_total"` |
-| `structure.blocks[0].title` | `"Net sales"` |
-| `structure.blocks[0].type` | `"metric"` |
-| `structure.blocks[0].width` | `4` |
-| `structure.blocks[0].measure.operation` | `"sum"` |
-| `structure.blocks[0].measure.field` | `"net"` |
-| `structure.blocks[1].id` | `"by_category"` |
-| `structure.blocks[1].title` | `"By category"` |
-| `structure.blocks[1].type` | `"columns"` |
-| `structure.blocks[1].width` | `8` |
-| `structure.blocks[1].group_by` | `"category"` |
-| `structure.blocks[1].measure.operation` | `"sum"` |
-| `structure.blocks[1].measure.field` | `"net"` |
-| `structure.blocks[2].id` | `"detail"` |
-| `structure.blocks[2].title` | `"Detail"` |
-| `structure.blocks[2].type` | `"table"` |
-| `structure.blocks[2].width` | `12` |
-| `structure.blocks[2].columns[0]` | `"category"` |
-| `structure.blocks[2].columns[1]` | `"net"` |
+| `structure → schema_version` | `"dashboard-structure-v1"` |
+| `structure → title` | `"Sales overview"` |
+| `structure → description` | `"Approved outcome description"` |
+| `structure → fields → entry 1 → id` | `"category"` |
+| `structure → fields → entry 1 → label` | `"Category"` |
+| `structure → fields → entry 1 → type` | `"text"` |
+| `structure → fields → entry 2 → id` | `"net"` |
+| `structure → fields → entry 2 → label` | `"Net sales"` |
+| `structure → fields → entry 2 → type` | `"money"` |
+| `structure → fields → entry 2 → currency` | `"EUR"` |
+| `structure → fields → entry 2 → scale` | `2` |
+| `structure → filters` | `[]` |
+| `structure → blocks → entry 1 → id` | `"net_total"` |
+| `structure → blocks → entry 1 → title` | `"Net sales"` |
+| `structure → blocks → entry 1 → type` | `"metric"` |
+| `structure → blocks → entry 1 → width` | `4` |
+| `structure → blocks → entry 1 → measure → operation` | `"sum"` |
+| `structure → blocks → entry 1 → measure → field` | `"net"` |
+| `structure → blocks → entry 2 → id` | `"by_category"` |
+| `structure → blocks → entry 2 → title` | `"By category"` |
+| `structure → blocks → entry 2 → type` | `"columns"` |
+| `structure → blocks → entry 2 → width` | `8` |
+| `structure → blocks → entry 2 → group_by` | `"category"` |
+| `structure → blocks → entry 2 → measure → operation` | `"sum"` |
+| `structure → blocks → entry 2 → measure → field` | `"net"` |
+| `structure → blocks → entry 3 → id` | `"detail"` |
+| `structure → blocks → entry 3 → title` | `"Detail"` |
+| `structure → blocks → entry 3 → type` | `"table"` |
+| `structure → blocks → entry 3 → width` | `12` |
+| `structure → blocks → entry 3 → columns → entry 1` | `"category"` |
+| `structure → blocks → entry 3 → columns → entry 2` | `"net"` |
 
-Place this declaration under `ui.outputs`, replacing labels, units and field
+Place this declaration in `outputs` within `ui`, replacing labels, units and field
 mapping with approved metadata. Keep the existing required inputs/actions and
 quality declarations; this example alone is not a runnable workflow. Structure
 has no `rows`, observed filter options, examples or cached result values.
@@ -94,7 +94,7 @@ Its document has the same structure with `schema_version = dashboard-v1` and a
 IDs. Do not publish this JSON or create additional output files. Do not return
 private rows, amounts, categories or series in the adapter's run summary.
 
-The runtime validates/binds it, prepares one trusted **`dashboard.html`** and
+The runtime validates/binds it, prepares one trusted **Dashboard HTML artifact** and
 uses the existing private delivery and verification path. Return `status=passed`
 only after your input/business/self-checks pass; platform preparation/source
 verification may still reject the run. Never report that a file or certificate

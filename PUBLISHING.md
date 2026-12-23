@@ -20,6 +20,10 @@ and its MCP connector as published. Version **0.11.0** was refused by the direct
 examples; its security scan passed. Version **0.11.1** replaces those examples
 with property tables and plain-language adapter documentation. This is a new
 candidate for the existing plugin, not evidence of directory acceptance.
+The owner then supplied a 0.11.1 refusal for a new web address, with another
+passing security scan. Version **0.11.2** uses breadcrumb property navigation
+and removes two unnecessary address-shaped examples. Actual public HTTPS
+addresses and the production connection remain unchanged.
 Historical 0.7.x findings remain below as history. Local checks cover package
 structure and selected invariants only; they do not establish live workflow
 success, legal compliance, or Anthropic approval.
@@ -32,14 +36,14 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.11.1`; increase it for every shipped package change.
+- Current package version: `0.11.2`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The methodology comes from the reviewed Flow production profile. The Claude
   sync command applies explicit prose adaptations and presents structural examples
   as documentation tables, retaining their exact settings. Adapter execution stays
   inside Motivs; no executable helper enters the package.
-  [The 0.11.1 review](development/directory-review-0.11.1.md) records the exact
+  [The 0.11.2 review](development/directory-review-0.11.2.md) records the exact
   source refusal, presentation changes and verification limits.
   Preserve current `access.can_pin`, the workspace Owner correction, exact
   contract/source binding and metadata-only boundaries.

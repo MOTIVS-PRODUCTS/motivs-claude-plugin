@@ -21,10 +21,10 @@ TABLE = re.compile(
 def expected_settings(obj, prefix=''):
     if isinstance(obj, dict) and obj:
         return {key: value for field, child in obj.items()
-                for key, value in expected_settings(child, f'{prefix}.{field}' if prefix else field).items()}
+                for key, value in expected_settings(child, f'{prefix} → {field}' if prefix else field).items()}
     if isinstance(obj, list) and obj:
         return {key: value for index, child in enumerate(obj)
-                for key, value in expected_settings(child, f'{prefix}[{index}]').items()}
+                for key, value in expected_settings(child, f'{prefix} → entry {index + 1}').items()}
     return {prefix: obj}
 
 
@@ -51,6 +51,11 @@ class DirectoryProseTests(unittest.TestCase):
 
     def test_narrative_guards_outside_examples_remain_verbatim_and_in_order(self):
         for name, old in BASELINE.items():
+            if name == 'references/dashboard-output-contract.md':
+                old = old.replace('prepares one trusted **`dashboard.html`** and',
+                                  'prepares one trusted **Dashboard HTML artifact** and')
+                old = old.replace('Place this declaration under `ui.outputs`,',
+                                  'Place this declaration in `outputs` within `ui`,')
             new = (SKILL / name).read_text()
             offset = 0
             previous_end = 0
@@ -61,6 +66,16 @@ class DirectoryProseTests(unittest.TestCase):
                 offset = found + len(paragraph)
                 previous_end = block.end()
             self.assertTrue(new.endswith(old[previous_end:]), name)
+
+    def test_table_property_navigation_cannot_be_mistaken_for_a_hostname(self):
+        for name in BASELINE:
+            for table in TABLE.findall((SKILL / name).read_text()):
+                for line in table.splitlines():
+                    path = re.fullmatch(r'\| `([^`]+)` \| `(.*)` \|', line).group(1)
+                    self.assertNotIn('.', path, name)
+        dashboard = (SKILL / 'references/dashboard-output-contract.md').read_text()
+        self.assertIn('in `outputs` within `ui`', dashboard)
+        self.assertIn('one trusted **Dashboard HTML artifact**', dashboard)
 
     def test_reviewed_presentation_is_reproducible_and_idempotent(self):
         for name, old in BASELINE.items():
