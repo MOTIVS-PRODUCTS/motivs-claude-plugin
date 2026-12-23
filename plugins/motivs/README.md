@@ -96,7 +96,7 @@ cell values stay in Motivs throughout execution and report checking.
 
 ## Package version
 
-Package version: **0.11.4**. Release notes are included with the package.
+The plugin manifest declares the current package version. Release notes are included with the package.
 Maintainer checks and the directory-review process are separate from routine use.
 
 ## Links and license

@@ -119,6 +119,9 @@
       "0.7.8",
       "0.7.9"
     ],
+    "LICENSE": [
+      "motivs.ai"
+    ],
     "README.md": [
       "0.7.11",
       "access.can_pin",
