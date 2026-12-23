@@ -33,6 +33,9 @@ AI client's connector owns OAuth and credential storage. The assistant must not 
 Never substitute internal API calls. If the connection or required
 capability is unavailable, state the exact blocker and stop dependent work.
 
+Named references below are bundled Markdown documents in the `references` directory.
+Read the document with the stated title whenever directed.
+
 ## Result routing
 
 Read `feature_kind` and the current `workflow_build` contract before selecting
@@ -40,13 +43,13 @@ an output. A filename, prior result or user code comment is never a capability.
 
 - For `automation`, retain the declared supported file/workbook path. Read
   [Platform UI and artifact contract](references/platform-ui-contract.md) and
-  [Architecture](references/architecture.md). For Excel/template work also read
-  [Workbook preservation](references/excel-preservation.md) and reproduce the
+  **Platform Notebook Architecture**. For Excel/template work also read
+  **Excel Preservation** and reproduce the
   approved blueprint's layout exactly. Do not convert an existing resource into
   another library by changing its manifest.
-- For `dashboard`, require `workflow_build.schema_version = workflow-build-v1`,
+- For `dashboard`, require `schema_version = workflow-build-v1` within `workflow_build`,
   `available = true` and `dashboard-v1`, then read
-  [Dashboard output contract](references/dashboard-output-contract.md).
+  **Dashboard output: one shared production build workflow**.
   Its data-only private JSON output replaces the workbook-specific generation,
   blueprint reproduction and reopening instructions below. Motivs prepares the
   fixed offline HTML. Never generate application HTML/CSS/JavaScript.
@@ -64,7 +67,7 @@ working pin. Never bypass an archived resource or retry a terminal stopped run.
 
 Before tool handoff read [Platform bridge](references/platform-agent-bridge.md).
 For discovering the business process and material questions read
-[Workflow discovery](references/workflow-discovery.md). Use one logical group of
+**Workflow Discovery**. Use one logical group of
 business questions at a time; do not make employees describe implementation.
 
 1. Call `connection_status`, then use `search_automations` to find the draft or existing automation by the name the user gives. That name is the automation's identity, not a hint: match it exactly, character for character. An automation whose name merely resembles it is different work, usually an earlier session's, and building on it silently discards everything this user asked for. If nothing carries the exact name, report that no authorized active match was found, check the current workspace/archive as below, and stop if unresolved; never widen the search to a shorter prefix, a similar title, or the most recently updated candidate in order to produce one. Use `list_folders` when folder context resolves ambiguity. Never guess between multiple matches. Discovery in collaboration workspaces follows current membership and per-automation rights; it includes an automation assigned to an editor even when a colleague created it. Legacy workspaces may remain owner-scoped. A missing result can mean unavailable access, a different connected workspace, or an archived automation. Check the workspace and collaboration flag returned by `connection_status`; use `list_archived_items` only in a collaboration workspace when an archive check is relevant. Never infer that a hidden draft does not exist, ask for it to be recreated, broaden the exact-name match, or inspect local files for protected examples.
@@ -88,7 +91,7 @@ never call the handoff complete or create an alternative local bundle.
 Use one self-contained source module: its base filename is `automation` and its file extension is `.py`.
 Also supply `manifest.json` and minimal hosted `requirements.txt`. Keep the exact
 callable `run_automation(input_paths, output_dir, parameters)` at top level.
-Read [Adapter and result contract](references/adapter-result-contract.md) for the callable and real output binding.
+Read **Adapter and result contract** for the callable and real output binding.
 Detailed adapter/result schemas and input controls belong to
 [Platform UI contract](references/platform-ui-contract.md); do not invent fields.
 Use `ui.mode = platform-rendered`. Motivs owns the shared design and actions;
@@ -105,7 +108,7 @@ capability confirmed by validation. Preserve macro identification, trust,
 approval, necessity and logging requirements; never execute on the assistant
 host or employee device. Block success if an unavailable capability is required.
 
-For implementation stages read [Pipeline definition](references/pipeline-definition.md).
+For implementation stages read **In-Notebook Pipeline Definition**.
 Generate only confirmed business logic and selected capabilities as functions
 inside the module. Avoid separate packages, orchestration engines and persistent
 stores. Profile and process protected files only in the isolated Motivs runtime.
@@ -137,8 +140,8 @@ never present an unsupported method as verified.
 
 ## Validation and release evidence
 
-Before upload and readiness read [Testing and release](references/testing-and-release.md),
-[Validation and reconciliation](references/validation-and-reconciliation.md) and
+Before upload and readiness read **Testing And Release**,
+**Validation And Reconciliation** and
 [Verification catalogue](references/verification-catalogue.md). Preserve
 `record-identity-v1` and measured checks on the exact candidate. Self-checks,
 representation validity and independently checked business correctness are
@@ -161,12 +164,12 @@ stop and ask the one business question that would resolve the blocker rather
 than attempting a fourth guess. Repair feedback must identify the exact failed
 `run_id`; a stopped/access-denied run must not be repaired around.
 
-For updates read [Change management](references/change-management.md). Preserve
+For updates read **Change Management**. Preserve
 source lineage and unchanged working pin. Report the exact candidate, contract,
 validation run, certificate, measured checks and unresolved gaps. Do not start
 an ordinary run, consume a task or change a pin merely to finish a build.
 
-Read [Security and privacy](references/security-and-privacy.md) before handling
+Read **Security And Privacy** before handling
 sources or results. Read [Privacy-safe diagnostics](references/privacy-safe-diagnostics.md)
 when designing feedback or `analysis_summary`. Ordinary reporting omits that
 optional summary; advanced feedback uses only the documented categorical schema.
