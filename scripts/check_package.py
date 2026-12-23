@@ -9,6 +9,7 @@ import sys
 
 from directory_prose import REFERENCE_GUIDE, REFERENCE_TITLES
 from bundled_references import read_reference
+from directory_addresses import address_additions
 
 PUBLIC_URLS = {
     'https://motivs.ai',
@@ -159,11 +160,12 @@ def check(root):
             'public URLs must match the existing production connection and listing; review new destinations explicitly')
     prose = re.sub(r'```.*?```', '', readme, flags=re.S)
     require(len(prose.split()) >= 40, "README needs at least 40 words outside code blocks")
-    require(f"**{manifest['version']}**" in readme, "README release version is stale")
-    require(f"**{manifest['version']}**" in (repository / 'README.md').read_text(),
-            "repository README release version is stale")
-    require(f"## {manifest['version']} - " in (root / 'CHANGELOG.md').read_text(),
-            "release missing from changelog")
+    require('The plugin manifest declares the current package version.' in readme,
+            "README must identify the authoritative package version")
+    require('version is declared in its plugin manifest' in (repository / 'README.md').read_text(),
+            "repository README must identify the authoritative package version")
+    require('## Current package\n' in (root / 'CHANGELOG.md').read_text(),
+            "current package notes missing from changelog")
     require(bool((root / 'LICENSE').read_text().strip()), "license missing")
     require((root / 'LICENSE').read_bytes() == (repository / 'LICENSE').read_bytes(),
             "installed license differs from repository license")
@@ -274,6 +276,8 @@ def check(root):
         for boundary in ('workflow-build-v1', '`feature_kind` within `automation`', 'dashboard-v1',
                          'Set `filters: []`', 'no global filters or click-to-filter actions'):
             require(boundary in contract, f'current Dashboard capability/viewer boundary missing: {boundary}')
+    for name, additions in address_additions(root, names).items():
+        require(False, f'new address-shaped text compared with the serving source: {name}: {additions}')
     if errors:
         raise ValueError('\n'.join(errors))
     print(f"package checks passed: {manifest['version']}, {len(names)} files, {total_size} bytes")

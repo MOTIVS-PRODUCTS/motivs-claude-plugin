@@ -97,6 +97,24 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'public URLs must match'):
             self.run_check()
 
+    def test_numeric_address_text_is_not_automatically_exempted_as_a_version(self):
+        path = self.package / 'README.md'
+        path.write_text(path.read_text() + '\n0.11.99\n')
+        with self.assertRaisesRegex(ValueError, 'new address-shaped text'):
+            self.run_check()
+
+    def test_only_the_manifest_version_property_is_release_metadata(self):
+        manifest = json.loads(self.manifest.read_text())
+        manifest['version'] = '9.19.229'
+        self.manifest.write_text(json.dumps(manifest))
+        self.run_check()
+        # Reusing the exact release value in a different property must still
+        # be inspected. This is not a value-wide or numeric-token whitelist.
+        manifest['description'] += ' 9.19.229'
+        self.manifest.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'new address-shaped text'):
+            self.run_check()
+
     def test_corrupt_image_is_rejected(self):
         (self.package / '.claude-plugin/icon.png').write_bytes(b'not a PNG')
         with self.assertRaisesRegex(ValueError, 'image content does not match type'):

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from directory_prose import present_contracts, REFERENCE_GUIDE, REFERENCE_TITLES
 from bundled_references import CONSOLIDATED, assemble, read_reference
+from directory_addresses import address_additions, address_tokens
 
 BASELINE = json.loads((ROOT / 'tests/fixtures/contract-illustrations-0.11.0.json').read_text())
 SKILL = ROOT / 'plugins/motivs/skills/excel-workflow-automation-builder'
@@ -109,10 +110,7 @@ class DirectoryProseTests(unittest.TestCase):
     def test_address_shaped_tokens_are_unchanged_in_each_existing_file(self):
         baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())
         package = ROOT / 'plugins/motivs'
-        pattern = r'(?<![\w.-])[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+'
-        for name, old in baseline['per_file_tokens'].items():
-            added = set(re.findall(pattern, (package / name).read_text())) - set(old)
-            self.assertEqual({value for value in added if not re.fullmatch(r'\d+\.\d+\.\d+', value)}, set(), name)
+        self.assertEqual(address_additions(package, baseline['files'], baseline), {})
 
     def test_consolidation_keeps_each_contract_body_in_full(self):
         logical = {name: read_reference(SKILL, name) for name in BASELINE}
@@ -127,10 +125,10 @@ class DirectoryProseTests(unittest.TestCase):
         for path in (ROOT / 'plugins/motivs').rglob('*'):
             if path.is_file() and path.suffix in {'.md', '.json'}:
                 text = path.read_text()
-                tokens.update(re.findall(r'(?<![\w.-])[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+', text))
+                tokens.update(address_tokens(path.relative_to(ROOT / 'plugins/motivs').as_posix(), text))
                 targets.update(re.findall(r'!?\[[^\]\n]+\]\(([^)]+)\)', text))
         new = tokens - set(baseline['tokens'])
-        self.assertEqual({value for value in new if not re.fullmatch(r'\d+\.\d+\.\d+', value)}, set())
+        self.assertEqual(new, set())
         self.assertEqual(targets - set(baseline['markdown_targets']), set())
 
     def test_unknown_programs_or_changed_adapter_require_review(self):
