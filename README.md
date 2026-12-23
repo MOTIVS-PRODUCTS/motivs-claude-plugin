@@ -6,11 +6,10 @@ The plugin identifier remains `motivs`; its display name remains **Motivs**.
 
 The installable package is [plugins/motivs](plugins/motivs). Its
 [README](plugins/motivs/README.md) describes the production MCP connection, OAuth,
-report and dashboard workflows and data boundary. The installed package contains no local
+automation workflow and data boundary. The installed package contains no local
 executable helpers; execution and validation happen inside Motivs through MCP.
-Update the existing Motivs listing in the Anthropic developer portal. This repository
-contains versioned source; the version available to customers follows the version
-actually approved and published in that portal.
+This repository is being prepared for its first Anthropic directory submission; it is not yet an
+approved listing.
 
 ## Install
 
@@ -25,7 +24,7 @@ For directory validation, set **Plugin path** to `plugins/motivs`.
 
 ## Repository layout
 
-- `plugins/motivs/`: the complete installable plugin; its version is declared in its plugin manifest.
+- `plugins/motivs/`: the complete installable plugin, version **0.7.11**.
 - `.claude-plugin/marketplace.json`: repository marketplace manifest.
 - `scripts/check_package.py`: maintainer-only package checks, never installed.
 - `.github/workflows/package.yml`: read-only CI, never installed.

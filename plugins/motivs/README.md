@@ -3,16 +3,16 @@
 Motivs is the product and company brand of MOTIVS OÜ, the publisher behind
 [motivs.ai](https://motivs.ai).
 
-Motivs builds and validates recurring Excel and CSV reports and offline dashboards in Motivs Platform.
+Motivs builds and validates recurring Excel and CSV automations in Motivs Platform.
 Describe the business outcome, confirm its rules, and validate an automation version
 against protected examples uploaded directly to Motivs. Run it and receive its
 reports in the platform.
 
 ## Availability
 
-Add Motivs through Claude's normal plugin controls. Each package version follows Anthropic review and publication.
-Availability in Claude chat and Cowork follows the version currently published
-for the existing Motivs listing.
+Add Motivs through Claude's normal plugin controls. This package is being prepared
+for directory review and is not yet an approved public listing. Availability in
+Claude chat and Cowork depends on Anthropic review and publication.
 
 ## Connect and build
 
@@ -32,14 +32,6 @@ for the existing Motivs listing.
    Owner) must explicitly select it in Motivs. Ordinary editing access is not enough.
 6. Open the returned Motivs URL to run the automation and receive the report.
 
-## Reports and dashboards
-
-Existing automations appear as Reports and keep their identities, folders,
-permissions and working versions. A Dashboard is a separately classified workflow.
-The same skill builds, validates and repairs both kinds using the current server
-contract. Dashboard output uses the current all-exported-rows viewer; a new
-Dashboard does not promise interactive filter controls.
-
 ## Example requests
 
 Create the named draft and add its examples in Motivs before using a build request.
@@ -49,7 +41,6 @@ reviewer account must be recorded separately.
 
 - "Build the draft named Monthly sales demo. Summarize net sales by category and day, keep refunds with their original signs, and create the Excel report using the protected layout. Report the checks and any verification gaps."
 - "Build the draft named Inventory reconciliation demo. Reconcile the location template, inventory master and receiving log already added in Motivs. Create the summary, location detail and exception report; ask about unresolved matching rules."
-- "Build the Dashboard draft named Sales overview from its prepared contract. Use only its supported current charts and preserve the protected-data boundary."
 - "Repair the selected source version of Monthly sales demo using the exact failed validation run I provide. Preserve the confirmed business rules and current working pin. Validate a new candidate and explain what changed."
 
 ## Access and data handling
@@ -96,7 +87,7 @@ cell values stay in Motivs throughout execution and report checking.
 
 ## Package version
 
-The plugin manifest declares the current package version. Release notes are included with the package.
+Package version: **0.7.11**. Release notes are included with the package.
 Maintainer checks and the directory-review process are separate from routine use.
 
 ## Links and license

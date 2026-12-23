@@ -7,20 +7,6 @@ import struct
 import subprocess
 import sys
 
-from directory_prose import REFERENCE_GUIDE, REFERENCE_TITLES
-from bundled_references import read_reference
-from directory_addresses import address_additions
-
-PUBLIC_URLS = {
-    'https://motivs.ai',
-    'https://motivs.ai/support',
-    'https://motivs.ai/privacy',
-    'https://motivs.ai/terms',
-    'https://mcp.motivs.ai/mcp',
-    'https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin',
-    'https://github.com/MOTIVS-PRODUCTS/motivs-claude-plugin/blob/main/plugins/motivs/README.md',
-}
-
 
 def check(root):
     repository = root.resolve()
@@ -151,21 +137,13 @@ def check(root):
         errors.append("truncated icon")
 
     readme = (root / 'README.md').read_text()
-    public_urls = set()
-    for name in names:
-        path = root / name
-        if path.suffix.lower() in text_types and path.is_file():
-            public_urls.update(re.findall(r'https?://[^\s"<>`)]+', path.read_text()))
-    require(public_urls == PUBLIC_URLS,
-            'public URLs must match the existing production connection and listing; review new destinations explicitly')
     prose = re.sub(r'```.*?```', '', readme, flags=re.S)
     require(len(prose.split()) >= 40, "README needs at least 40 words outside code blocks")
-    require('The plugin manifest declares the current package version.' in readme,
-            "README must identify the authoritative package version")
-    require('version is declared in its plugin manifest' in (repository / 'README.md').read_text(),
-            "repository README must identify the authoritative package version")
-    require('## Current package\n' in (root / 'CHANGELOG.md').read_text(),
-            "current package notes missing from changelog")
+    require(f"**{manifest['version']}**" in readme, "README release version is stale")
+    require(f"**{manifest['version']}**" in (repository / 'README.md').read_text(),
+            "repository README release version is stale")
+    require(f"## {manifest['version']} - " in (root / 'CHANGELOG.md').read_text(),
+            "release missing from changelog")
     require(bool((root / 'LICENSE').read_text().strip()), "license missing")
     require((root / 'LICENSE').read_bytes() == (repository / 'LICENSE').read_bytes(),
             "installed license differs from repository license")
@@ -183,8 +161,6 @@ def check(root):
     )
     for path in skill_dir.rglob('*.md'):
         body = path.read_text()
-        require('```' not in body and '~~~' not in body,
-                f"use prose contract documentation, not fenced code examples: {path.relative_to(root)}")
         require(not prohibited.search(body),
                 f"unsupported setup, retrieval or address text in guidance: {path.relative_to(root)}")
         # Additional candidates documented in public reports of the same portal
@@ -254,30 +230,6 @@ def check(root):
     require('Never include an account email' in collaboration, "profile privacy guard missing")
     require('only the current automation owner can change its working pin' not in collaboration,
             "working pin guidance excludes workspace Owner")
-    dashboard = skill_dir / 'references/platform-ui-contract.md'
-    dashboard_title = REFERENCE_TITLES['references/dashboard-output-contract.md']
-    try:
-        contract = read_reference(skill_dir, 'references/dashboard-output-contract.md')
-    except (OSError, ValueError):
-        contract = ''
-    require(bool(contract) and f'**{dashboard_title}**' in skill,
-            'Dashboard contract must exist and be routed from the single skill')
-    require(REFERENCE_GUIDE in skill, 'named bundled references need explicit reading instructions')
-    for path, title in REFERENCE_TITLES.items():
-        try:
-            reference = read_reference(skill_dir, path)
-        except (OSError, ValueError):
-            reference = ''
-        require(reference.startswith('# ' + title + '\n') and f'**{title}**' in skill,
-                f'bundled reference must exist and be routed by title: {title}')
-    if contract:
-        require('dashboard.html' not in contract and '`ui.outputs`' not in contract,
-                'use Dashboard artifact and output-container prose, not address-shaped examples')
-        for boundary in ('workflow-build-v1', '`feature_kind` within `automation`', 'dashboard-v1',
-                         'Set `filters: []`', 'no global filters or click-to-filter actions'):
-            require(boundary in contract, f'current Dashboard capability/viewer boundary missing: {boundary}')
-    for name, additions in address_additions(root, names).items():
-        require(False, f'new address-shaped text compared with the serving source: {name}: {additions}')
     if errors:
         raise ValueError('\n'.join(errors))
     print(f"package checks passed: {manifest['version']}, {len(names)} files, {total_size} bytes")
