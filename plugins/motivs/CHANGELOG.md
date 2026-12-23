@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.11.0 - 2026-12-23
+
+- Promote the reviewed shared hosted methodology for Reports and Dashboards.
+- Follow explicit workflow kinds and the current Dashboard output contract and viewer.
+- Preserve plugin/skill identity, production OAuth, current permissions and explicit working-pin selection.
+- Keep Claude instructions-only and retain protected source rows and results inside Motivs.
+
 ## 0.7.11 - 2026-12-13
 
 - Clarify that connector authorization belongs to the client and service results are task data.

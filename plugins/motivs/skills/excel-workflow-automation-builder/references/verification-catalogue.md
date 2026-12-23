@@ -2,7 +2,7 @@
 
 Recognisable report shapes and the arithmetic each one owes. Read this when
 declaring `verification` in the manifest, after picking the grain and before
-writing any code. The syntax lives in [Platform UI Contract](platform-ui-contract.md);
+writing any code. The syntax lives in `references/platform-ui-contract.md`;
 this file is about which check a given task actually calls for.
 
 Pick a form by what the task describes, the way you pick a grain. If the task
@@ -54,7 +54,14 @@ every time:
   "tolerance": 0.05 }
 ```
 
-If the report drops the excluded rows entirely rather than reporting them in a
+For customer-confirmed missing identities and exact duplicates, use the explicit
+`record-identity-v1` input policy described in `platform-ui-contract.md`. It
+recomputes accepted records independently and refuses conflicting details; it is
+not a general filtering facility. Never retrofit it to an old immutable version
+or declare it just to make a failed total pass. Check the displayed exceptions
+separately, because the arithmetic policy cannot prove their completeness.
+
+For other filters, if the report drops the excluded rows entirely rather than reporting them in a
 column, there is nothing to add back: declare no check here and say in your
 report which rows were excluded and why.
 

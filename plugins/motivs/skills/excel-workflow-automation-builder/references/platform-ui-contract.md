@@ -16,18 +16,18 @@ The automation must not provide:
 - Custom employee-facing Marimo layouts.
 - Custom CSS or workflow-specific frontend shells.
 - Local upload widgets, local filesystem selectors, or desktop paths.
-- A replacement navigation, tab system, results page, or result delivery experience.
+- A replacement navigation, tab system, results page, or result-retrieval experience.
 
 ## Default Information Architecture
 
 The platform should render every automation with the same sequence:
 
 1. Automation name, short purpose, version, and current status.
-2. Compact workflow steps such as `Add files`, `Check files`, `Review issues`, `Create output`, and `Get results`.
+2. Compact workflow steps such as `Add files`, `Check files`, `Review issues`, `Create output`, and `Receive results`.
 3. Employee inputs and parameters generated from the manifest.
 4. A primary action using business language such as `Generate report` or `Build reconciliation`.
 5. Readiness and validation status with the exact next action.
-6. Results with prominent authenticated file delivery.
+6. Results with prominent authenticated retrieval actions.
 7. Show work with profiles, rules, checks, logs, and maintainer diagnostics.
 
 Do not turn this into a landing page, decorative dashboard, or raw notebook. Routine users need a controlled work surface for repeated execution.
@@ -39,7 +39,7 @@ Do not turn this into a landing page, decorative dashboard, or raw notebook. Rou
 - Declare accepted file extensions, multiplicity, and required state for every file input.
 - Use explicit parameter types and defaults.
 - Expose one clear primary run action unless the workflow genuinely has separate operations.
-- Declare every expected deliverable output with a stable ID, label, and file type.
+- Declare every expected retrievable output with a stable ID, label, and file type.
 - Keep internal paths, object keys, dependency details, and tracebacks out of employee-visible fields.
 
 ## The Layout of the Finished Report
@@ -187,7 +187,7 @@ green: the platform recomputes the measure from the input itself and compares.
 - `phrase` is printed next to the numbers: "*net sales recomputed from the line
   entries*: 17.95, recomputed 17.95, difference 0". English only.
 - `tolerance` is an absolute amount, defaulting to 0.01. Money summed over thousands of
-  rows rounds; see [Verification Catalogue](verification-catalogue.md) for what to use per form.
+  rows rounds; see `references/verification-catalogue.md` for what to use per form.
 
 Both routes have to reach the same number. The first is the sum of `measure` over the
 result; the second is `equals` evaluated over the input by the platform, never by your
@@ -222,6 +222,47 @@ separated the parts and the check can add them back:
 `measure_parts` lists **result** columns that add up to the whole. Not an expression:
 you name the columns the report divided the flow into, and the platform builds the sum.
 Leaving a part out still fails, by exactly what was left out.
+
+### Confirmed missing identities and exact duplicates
+
+When the customer confirms that a missing transaction ID must be excluded, an exact
+duplicate counted once, and conflicting details under one ID must stop the run,
+commit those decisions to the build brief before changing verification. Set
+`verification.schema_version` to `record-identity-v1`, then add `input_policy` to
+each affected reconciliation (including the summary card). The platform recomputes
+the selected records independently; it does not trust a notebook's excluded total.
+
+```json
+{ "measure": "Receipts", "equals": "qty", "columns": { "qty": "Quantity" },
+  "phrase": "receipts recomputed from accepted receiving records",
+  "input_policy": {
+    "kind": "unique_records", "key": "Receipt ID",
+    "details": { "SKU": "text", "Putaway Location": "text", "Quantity": "number",
+                 "Received At": "datetime", "Status": "text" },
+    "missing_key": "exclude_with_count", "duplicates": "count_once", "conflicts": "stop"
+  } }
+```
+
+- Declare every business field that makes two transactions different, including
+  every source measure column. Never omit a conflicting field to pass a check.
+- Keys ignore surrounding spaces and case. Text details ignore surrounding spaces
+  but retain case. Numbers compare by value without rounding identity digits.
+  `datetime` retains time and normalizes explicit time zones; it never equates a
+  naive timestamp with a zoned one. `date` accepts an ISO calendar date, not a
+  timestamp whose time would silently be discarded.
+- A source row carrying any measure column must carry all declared policy fields.
+  Partially matching/ambiguous sources or unreadable typed details are questioned,
+  never silently filtered out. Unrelated tables are counted separately.
+- Only these three identity decisions are supported. There is no arbitrary filter,
+  join or keep-first-on-conflict option. A wrong accepted total still fails.
+- Identity verification has a shared work budget across all sheets and output
+  files. An exceeded budget is reported as questioned, never as a partial pass.
+- Counts and outcomes may reach the agent; source IDs, values and exact totals stay
+  inside Motivs. The policy changes the verification identity and requires a new
+  contract-bound immutable candidate. Older declarations keep their old semantics.
+- This verifies arithmetic over accepted records, not whether the report displays
+  every excluded line. Check Exceptions separately. Other exclusions, such as a
+  location lookup, need their own supported check and must not be hidden here.
 
 ### A sheet of totals rather than rows
 
@@ -268,7 +309,7 @@ The backend result must let the platform distinguish:
 - Ready to run.
 - Running checks.
 - Creating output.
-- Passed with file delivery.
+- Passed with retrievable results.
 - Passed with warnings.
 - Failed with a user-correctable issue.
 - Failed with maintainer intervention required.
@@ -279,7 +320,7 @@ Useful facts include files received, rows detected, rows written, issues found, 
 
 For planning, prediction, scenario, or decision workflows, keep analytical methods internal. The main result may add one outcome sentence, feasibility or suitability state, the next action, and material warnings. Never add an employee-facing method selector. Put method family, baseline, sensitivity, and diagnostic bands in Show work.
 
-## Results and Delivery
+## Results and Result Retrieval
 
 After success, the employee-facing result should show:
 
@@ -288,9 +329,9 @@ After success, the employee-facing result should show:
 - Rows or records processed when meaningful.
 - Required checks passed and warnings remaining.
 - Formula recalculation status when Excel formulas exist.
-- One obvious result delivery action per declared output.
+- One obvious retrieval action per declared output.
 
-Return output paths only in the structured `outputs` map used by the platform. The platform must convert them into authenticated file delivery. Never present a local path, container path, storage key, or presigned URL as the primary result text.
+Return output paths only in the structured `outputs` map used by the platform. The platform must convert them into authenticated retrievals. Never present a local path, container path, storage key, or presigned URL as the primary result text.
 
 ## Show Work
 
@@ -309,8 +350,6 @@ Code snippets may be shown when they help an engineer repair the workflow, but t
 
 ## Error Contract
 
-The error examples below describe authenticated employee-facing output inside Motivs. Detailed business values and protected rows must stay in that channel. Feedback returned to the assistant uses only permitted counts, issue codes and disclosed field/sheet names; never reuse an employee error containing values as MCP feedback.
-
 Return plain-language errors with a stable error code and structured details. Explain what the user can do next.
 
 Examples:
@@ -325,6 +364,6 @@ Keep raw tracebacks and internal exception text in maintainer diagnostics only.
 
 ## Visual and Workflow QA
 
-Platform UI changes must be checked at desktop and mobile widths. Reject a release if controls overlap, labels fragment, result delivery controls are hard to find, long filenames break layout, developer noise dominates the page, or empty space hides the next action.
+Platform UI changes must be checked at desktop and mobile widths. Reject a release if controls overlap, labels fragment, result retrieval actions are hard to find, long filenames break layout, developer noise dominates the page, or empty space hides the next action.
 
 Automation validation must confirm that its manifest renders with the standard platform shell and that every declared input, action, and output maps to real backend behavior.

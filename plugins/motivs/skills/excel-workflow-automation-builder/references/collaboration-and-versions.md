@@ -14,7 +14,7 @@ For an unavailable resource (404), say that the automation is unavailable to the
 
 ## Optional folders
 
-Preserve existing folder membership unless the user asks to move the automation. Do not create a default folder or move old unfiled resources. `create_automation` accepts no `folder_id`; a supplied folder must permit creation. `update_automation_metadata(clear_folder=true)` explicitly moves an editable automation to no folder. Never combine it with a destination `folder_id`. Use this only for a requested move.
+Preserve existing folder membership unless the user asks to move the automation. Do not create a default folder or move old unfiled resources. `create_automation` accepts no `folder_id`; a supplied folder must permit creation. When placing a report or dashboard, call `list_folders` with its `feature_kind` and `for_placement=true` to find eligible destinations in the current workspace. `update_automation_metadata(clear_folder=true)` explicitly moves an editable automation to no folder. Never combine it with a destination `folder_id`. Use this only for a requested move.
 
 ## Select the exact source
 
