@@ -36,6 +36,24 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
     def test_metadata_only_icon_package_is_valid(self):
         self.run_check()
 
+    def test_dashboard_contract_must_be_present_and_routed(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/dashboard-output-contract.md'
+        body = path.read_text()
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'Dashboard contract'):
+            self.run_check()
+        path.write_text(body)
+
+    def test_dashboard_cannot_promise_unsupported_filters_or_infer_its_kind(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/dashboard-output-contract.md'
+        original = path.read_text()
+        for boundary in ('automation.feature_kind', 'Set `filters: []`', 'no global filters or click-to-filter actions'):
+            with self.subTest(boundary=boundary):
+                path.write_text(original.replace(boundary, 'unsupported assumption'))
+                with self.assertRaisesRegex(ValueError, 'Dashboard capability/viewer boundary missing'):
+                    self.run_check()
+        path.write_text(original)
+
     def test_legacy_icon_path_is_rejected(self):
         old = self.package / 'assets/logo.png'
         old.parent.mkdir(exist_ok=True)
@@ -100,7 +118,7 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         original = path.read_text()
         for guard in (
             'Never obtain, reconstruct, or execute omitted helper programs.',
-            'Never add\ndependencies to the assistant host or run generated automation there.',
+            'Never add dependencies to the assistant host or run generated automation there.',
             'Never ask for, reconstruct, or expose protected source rows, cell values, exact totals, object-store paths, hashes, or raw validation logs.',
         ):
             with self.subTest(guard=guard):
@@ -162,7 +180,9 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
     def test_result_example_uses_real_output_binding_with_the_same_contract(self):
         import ast
         import re
-        path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'
+        skill_root = self.package / 'skills/excel-workflow-automation-builder'
+        path = skill_root / 'references/adapter-result-contract.md'
+        self.assertIn('references/adapter-result-contract.md', (skill_root / 'SKILL.md').read_text())
         blocks = re.findall(r'```python\n(.*?)\n```', path.read_text(), re.S)
         signature = ast.parse(blocks[0]).body[0]
         self.assertEqual(signature.name, 'run_automation')

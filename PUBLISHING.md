@@ -1,7 +1,7 @@
 # Anthropic submission and release
 
 The 0.7.10 report cleared the previous text finding but added a person-approval
-refusal. The current 0.7.11 candidate corrects contradictory runtime guidance;
+refusal. The historical 0.7.11 candidate corrected contradictory runtime guidance;
 see [the runtime-boundary review](development/directory-review-0.7.10.md).
 The exact behavior matched by the new private check remains unknown.
 
@@ -15,10 +15,12 @@ that cannot establish directory acceptance.
 
 ## Status
 
-This repository has an active first submission and is not a published directory
-listing. Version 0.7.10 passed security scanning but remains refused for person
-approval; 0.7.11 has not been checked by the directory. Local checks cover package structure and selected invariants only. They
-do not establish live workflow success, legal compliance, or Anthropic approval.
+The owner supplied the current portal listing showing the existing Motivs plugin
+and its MCP connector as published. Version **0.11.0** updates that existing
+plugin; it is not yet evidence of review or publication of this new version.
+Historical 0.7.x findings remain below as history. Local checks cover package
+structure and selected invariants only; they do not establish live workflow
+success, legal compliance, or Anthropic approval.
 No reviewer account, compliance attestation, or demo evidence is supplied here.
 
 ## Source and identity
@@ -28,12 +30,14 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.7.11`; increase it for every shipped package change.
+- Current package version: `0.11.0`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
-- The skill baseline is the production 0.7.1 integration, with the pin-authority
-  wording corrected here to include the workspace Owner. Future synchronization
-  must preserve this correction until the upstream skill also includes it.
+- The methodology comes from the reviewed Flow production profile. The Claude
+  sync command applies only explicit directory-safe prose adaptations; fenced
+  code examples remain unchanged and no executable helper enters the package.
+  Preserve current `access.can_pin`, the workspace Owner correction, exact
+  contract/source binding and metadata-only boundaries.
 - The public repository contains no review credentials. Provide any required
   access through the portal's intended private process, never through Git.
 

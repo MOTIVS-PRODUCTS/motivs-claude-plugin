@@ -230,6 +230,14 @@ def check(root):
     require('Never include an account email' in collaboration, "profile privacy guard missing")
     require('only the current automation owner can change its working pin' not in collaboration,
             "working pin guidance excludes workspace Owner")
+    dashboard = skill_dir / 'references/dashboard-output-contract.md'
+    require(dashboard.is_file() and 'references/dashboard-output-contract.md' in skill,
+            'Dashboard contract must exist and be routed from the single skill')
+    if dashboard.is_file():
+        contract = dashboard.read_text()
+        for boundary in ('workflow-build-v1', 'automation.feature_kind', 'dashboard-v1',
+                         'Set `filters: []`', 'no global filters or click-to-filter actions'):
+            require(boundary in contract, f'current Dashboard capability/viewer boundary missing: {boundary}')
     if errors:
         raise ValueError('\n'.join(errors))
     print(f"package checks passed: {manifest['version']}, {len(names)} files, {total_size} bytes")
