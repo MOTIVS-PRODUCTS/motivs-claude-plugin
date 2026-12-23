@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.11.3 - 2026-12-23
+
+- Identify bundled reference documents by title and describe nested fields through their object hierarchy.
+- Preserve reference contents, exact contract settings, production connection and listing destinations.
+- This source candidate has not been accepted or published by the directory.
+
 ## 0.11.2 - 2026-12-23
 
 - Show nested contract properties as readable navigation breadcrumbs rather than hostname-shaped dotted examples.

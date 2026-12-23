@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from directory_prose import present_contracts
+from directory_prose import present_contracts, REFERENCE_GUIDE, REFERENCE_TITLES
 
 BASELINE = json.loads((ROOT / 'tests/fixtures/contract-illustrations-0.11.0.json').read_text())
 SKILL = ROOT / 'plugins/motivs/skills/excel-workflow-automation-builder'
@@ -51,6 +51,10 @@ class DirectoryProseTests(unittest.TestCase):
 
     def test_narrative_guards_outside_examples_remain_verbatim_and_in_order(self):
         for name, old in BASELINE.items():
+            old = old.replace('`workflow_build.schema_version = workflow-build-v1`',
+                              '`schema_version = workflow-build-v1` within `workflow_build`')
+            old = old.replace('`automation.feature_kind`', '`feature_kind` within `automation`')
+            old = old.replace('`verification.schema_version`', '`schema_version` within `verification`')
             if name == 'references/dashboard-output-contract.md':
                 old = old.replace('prepares one trusted **`dashboard.html`** and',
                                   'prepares one trusted **Dashboard HTML artifact** and')
@@ -82,6 +86,27 @@ class DirectoryProseTests(unittest.TestCase):
             expected = (SKILL / name).read_text()
             self.assertEqual(present_contracts(name, old), expected, name)
             self.assertEqual(present_contracts(name, expected), expected, name)
+
+    def test_named_reference_routing_keeps_every_document(self):
+        skill = (SKILL / 'SKILL.md').read_text()
+        self.assertIn(REFERENCE_GUIDE, skill)
+        self.assertEqual(len(REFERENCE_TITLES), 10)
+        for path, title in REFERENCE_TITLES.items():
+            self.assertTrue((SKILL / path).is_file(), path)
+            self.assertIn(f'**{title}**', skill, path)
+            self.assertEqual((SKILL / path).read_text().splitlines()[0], '# ' + title, path)
+
+    def test_new_release_names_no_new_address_shaped_tokens_or_reference_targets(self):
+        baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())
+        tokens, targets = set(), set()
+        for path in (ROOT / 'plugins/motivs').rglob('*'):
+            if path.is_file() and path.suffix in {'.md', '.json'}:
+                text = path.read_text()
+                tokens.update(re.findall(r'(?<![\w.-])[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+', text))
+                targets.update(re.findall(r'!?\[[^\]\n]+\]\(([^)]+)\)', text))
+        new = tokens - set(baseline['tokens'])
+        self.assertEqual({value for value in new if not re.fullmatch(r'\d+\.\d+\.\d+', value)}, set())
+        self.assertEqual(targets - set(baseline['markdown_targets']), set())
 
     def test_unknown_programs_or_changed_adapter_require_review(self):
         cases = [

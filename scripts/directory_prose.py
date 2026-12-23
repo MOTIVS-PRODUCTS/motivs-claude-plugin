@@ -32,6 +32,31 @@ DASHBOARD_PROSE = (
      'Place this declaration in `outputs` within `ui`,'),
 )
 
+# These are bundled documents, not remote destinations. Name them by title in
+# the guide; retain their normal Markdown files for progressive disclosure.
+REFERENCE_TITLES = {
+    'references/adapter-result-contract.md': 'Adapter and result contract',
+    'references/architecture.md': 'Platform Notebook Architecture',
+    'references/change-management.md': 'Change Management',
+    'references/dashboard-output-contract.md': 'Dashboard output: one shared production build workflow',
+    'references/excel-preservation.md': 'Excel Preservation',
+    'references/pipeline-definition.md': 'In-Notebook Pipeline Definition',
+    'references/security-and-privacy.md': 'Security And Privacy',
+    'references/testing-and-release.md': 'Testing And Release',
+    'references/validation-and-reconciliation.md': 'Validation And Reconciliation',
+    'references/workflow-discovery.md': 'Workflow Discovery',
+}
+FIELD_PROSE = (
+    ('`workflow_build.schema_version = workflow-build-v1`',
+     '`schema_version = workflow-build-v1` within `workflow_build`'),
+    ('`automation.feature_kind`', '`feature_kind` within `automation`'),
+    ('`verification.schema_version`', '`schema_version` within `verification`'),
+)
+REFERENCE_GUIDE = (
+    'Named references below are bundled Markdown documents in the `references` directory.\n'
+    'Read the document with the stated title whenever directed.\n\n'
+)
+
 
 def properties(value, path=''):
     """List literal leaf settings with explicit object paths and array order."""
@@ -61,6 +86,16 @@ def contract_table(value):
 
 
 def present_contracts(name, text):
+    for before, after in FIELD_PROSE:
+        text = text.replace(before, after)
+    if name == 'SKILL.md':
+        for path, title in REFERENCE_TITLES.items():
+            text = re.sub(r'\[[^\]\n]+\]\(' + re.escape(path) + r'\)',
+                          '**' + title + '**', text)
+        if REFERENCE_GUIDE not in text:
+            if text.count('## Result routing\n') != 1:
+                raise ValueError('Reference routing section changed; review its presentation')
+            text = text.replace('## Result routing\n', REFERENCE_GUIDE + '## Result routing\n', 1)
     if name == 'references/dashboard-output-contract.md':
         for before, after in DASHBOARD_PROSE:
             if text.count(before) == 1:

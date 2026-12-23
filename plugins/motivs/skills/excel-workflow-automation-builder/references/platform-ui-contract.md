@@ -219,7 +219,7 @@ Leaving a part out still fails, by exactly what was left out.
 When the customer confirms that a missing transaction ID must be excluded, an exact
 duplicate counted once, and conflicting details under one ID must stop the run,
 commit those decisions to the build brief before changing verification. Set
-`verification.schema_version` to `record-identity-v1`, then add `input_policy` to
+`schema_version` within `verification` to `record-identity-v1`, then add `input_policy` to
 each affected reconciliation (including the summary card). The platform recomputes
 the selected records independently; it does not trust a notebook's excluded total.
 

@@ -47,7 +47,7 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
     def test_dashboard_cannot_promise_unsupported_filters_or_infer_its_kind(self):
         path = self.package / 'skills/excel-workflow-automation-builder/references/dashboard-output-contract.md'
         original = path.read_text()
-        for boundary in ('automation.feature_kind', 'Set `filters: []`', 'no global filters or click-to-filter actions'):
+        for boundary in ('`feature_kind` within `automation`', 'Set `filters: []`', 'no global filters or click-to-filter actions'):
             with self.subTest(boundary=boundary):
                 path.write_text(original.replace(boundary, 'unsupported assumption'))
                 with self.assertRaisesRegex(ValueError, 'Dashboard capability/viewer boundary missing'):
@@ -186,7 +186,7 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
     def test_result_example_uses_real_output_binding_with_the_same_contract(self):
         skill_root = self.package / 'skills/excel-workflow-automation-builder'
         path = skill_root / 'references/adapter-result-contract.md'
-        self.assertIn('references/adapter-result-contract.md', (skill_root / 'SKILL.md').read_text())
+        self.assertIn('**Adapter and result contract**', (skill_root / 'SKILL.md').read_text())
         body = ' '.join(path.read_text().split())
         for boundary in (
             'top-level function named `run_automation`',

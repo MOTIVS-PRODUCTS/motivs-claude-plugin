@@ -9,11 +9,11 @@ All privacy, brief, source-version, permission, candidate and pin rules remain.
 ## Read the current server contract first
 
 1. Confirm the configured Motivs connection, workspace and current rights. Find the
-   exact resource by name and check `automation.feature_kind`; optional kind
+   exact resource by name and check `feature_kind` within `automation`; optional kind
    filters help distinguish otherwise identical names. Never infer kind from a
    filename, an old output or a user-supplied code comment.
 2. Read `get_automation_build_context`. Require
-   `workflow_build.schema_version = workflow-build-v1`, `feature_kind = dashboard`,
+   `schema_version = workflow-build-v1` within `workflow_build`, `feature_kind = dashboard`,
    `available = true`, and the current `dashboard-v1` output capability. Missing,
    unknown or unavailable metadata is a blocker for Dashboard builds. Do not
    substitute generic HTML, Excel, another connection or a local application.
