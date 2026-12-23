@@ -1,0 +1,72 @@
+{
+  "version": "0.11.1",
+  "methodology": "hosted-workflow-v1",
+  "canonical_profile_version": "0.11.0",
+  "flow_source_commit": "78f9214b5e1599437ca73b3eda0e348169833e10",
+  "flow_source_input_sha256": "7157084f052ac3ef374432070e16729fdc4b7d79ed92dfe3303691fe71c37ed5",
+  "privacy_and_permissions_retained": true,
+  "contract_examples_presented_as_prose": true,
+  "contract_presentation_files": [
+    "references/adapter-result-contract.md",
+    "references/dashboard-output-contract.md",
+    "references/platform-ui-contract.md",
+    "references/verification-catalogue.md",
+    "references/workflow-discovery.md"
+  ],
+  "retained_adapter_contract": {
+    "reference": "references/adapter-result-contract.md",
+    "baseline_commit": "1366139616d5702d13337ef2ba2cb5de3b3e4748"
+  },
+  "candidate_skill_sha256": {
+    "SKILL.md": "08acd90c3131cb422f144f85e3db3f1c4368bdd6e792005da016300f95bc94a5",
+    "references/architecture.md": "9de48c4135c1de5d0ecb90d1ee51ceb06094b0bf7ddb59ea88fa07aee74e7b52",
+    "references/change-management.md": "a3a21943f44e84dc538efd7f560880dd3dc2477c37e3e39396156d29c54016d9",
+    "references/collaboration-and-versions.md": "0dcd753f3d1b35b1d731e1dcf616a749fa31b310e57038cf98783360c318b796",
+    "references/dashboard-output-contract.md": "6cef1bc3eae80a35b9773f57bcaaa2c71d90abc63363c7ecf092cfdfc0271db4",
+    "references/decision-support.md": "b09c3da2644fa467857187cd4e5299f5d44a54ac221510bc14fb255f8293ca25",
+    "references/excel-preservation.md": "67b92e8c248e3a3c0dc87cda2c83bd87ce374611dca6d76cc566d469b1f63a76",
+    "references/outcome-routing.md": "673c8a585cc43b56109db45dcd8425dcaaf4002813e3dcb11492defa36122d48",
+    "references/pipeline-definition.md": "30dabe835d2d07e46cd042b0df08c68fe1b91b06e0c6d1b57bf6dbd083a686f7",
+    "references/platform-agent-bridge.md": "86cbe287e34e40b909e3bbc0c904b737c047463313b4d95b22c411f52c14185b",
+    "references/platform-ui-contract.md": "ee1c811ab740964db1efee79a76b6ccf56385106175a32555ebb07fd17993a5d",
+    "references/prediction.md": "2b86d480d57ec16fe9ca2436b15fde02625bbcca7ca06ffa7083e3d20816372b",
+    "references/privacy-safe-diagnostics.md": "855660666ba03fe8119f264f817e15a9b6772bb1cfa5dd392e1ad3c876e17160",
+    "references/rule-based-planning.md": "e992e0c0f14da9d951ed213b3cd8024ff4838f81d1f4c834c3a2772c48ca474e",
+    "references/scenario-analysis.md": "13722ab9e4982bfb5d2b1c6b8b438d263822d962b30ccaad1c7474efa7e463db",
+    "references/security-and-privacy.md": "4226b5be7b9b4c9bb798073cf4c0e8b98f3abc9148a2b9c20d2795450fc0ea07",
+    "references/testing-and-release.md": "b8fc89dcd7f28291a9c00beb5a896bed3dfaceaef5c767f2f8b0f4b9a1770306",
+    "references/validation-and-reconciliation.md": "be81aa72a12a415f325816333fb743205fa82f174d222265272188f67e9f8cff",
+    "references/verification-catalogue.md": "abeba479682308b2abe760caba75051a10765ddd79ed9e2aa91e59b33503660b",
+    "references/workflow-discovery.md": "62f63291cca1c4472121d1fa0afbc4173ed65ea322a036b27b0a33f6b828cead"
+  },
+  "published_source_skill_sha256": {
+    "SKILL.md": "8d18cb5e5708d27c6b6d3793e52989f098bfea23b2140f68872d3891bd40ec47",
+    "references/architecture.md": "9de48c4135c1de5d0ecb90d1ee51ceb06094b0bf7ddb59ea88fa07aee74e7b52",
+    "references/change-management.md": "a3a21943f44e84dc538efd7f560880dd3dc2477c37e3e39396156d29c54016d9",
+    "references/collaboration-and-versions.md": "0dcd753f3d1b35b1d731e1dcf616a749fa31b310e57038cf98783360c318b796",
+    "references/dashboard-output-contract.md": "88ece96693defa936da705083289ae198f81632a5774c843aaf0fe04321fef40",
+    "references/decision-support.md": "b09c3da2644fa467857187cd4e5299f5d44a54ac221510bc14fb255f8293ca25",
+    "references/excel-preservation.md": "67b92e8c248e3a3c0dc87cda2c83bd87ce374611dca6d76cc566d469b1f63a76",
+    "references/outcome-routing.md": "673c8a585cc43b56109db45dcd8425dcaaf4002813e3dcb11492defa36122d48",
+    "references/pipeline-definition.md": "30dabe835d2d07e46cd042b0df08c68fe1b91b06e0c6d1b57bf6dbd083a686f7",
+    "references/platform-agent-bridge.md": "86cbe287e34e40b909e3bbc0c904b737c047463313b4d95b22c411f52c14185b",
+    "references/platform-ui-contract.md": "0555a2e9e154a865395db08d2958d76d7e9727caf2485c97382687b3ac2ec8d1",
+    "references/prediction.md": "2b86d480d57ec16fe9ca2436b15fde02625bbcca7ca06ffa7083e3d20816372b",
+    "references/privacy-safe-diagnostics.md": "855660666ba03fe8119f264f817e15a9b6772bb1cfa5dd392e1ad3c876e17160",
+    "references/rule-based-planning.md": "e992e0c0f14da9d951ed213b3cd8024ff4838f81d1f4c834c3a2772c48ca474e",
+    "references/scenario-analysis.md": "13722ab9e4982bfb5d2b1c6b8b438d263822d962b30ccaad1c7474efa7e463db",
+    "references/security-and-privacy.md": "4226b5be7b9b4c9bb798073cf4c0e8b98f3abc9148a2b9c20d2795450fc0ea07",
+    "references/testing-and-release.md": "b8fc89dcd7f28291a9c00beb5a896bed3dfaceaef5c767f2f8b0f4b9a1770306",
+    "references/validation-and-reconciliation.md": "be81aa72a12a415f325816333fb743205fa82f174d222265272188f67e9f8cff",
+    "references/verification-catalogue.md": "e539eb22af82d8cc38ebe0d2ab06eab7a3b615a4084257fdbd235c933f65cc54",
+    "references/workflow-discovery.md": "81af4d24ed09e9e700b4dacd9bb52875cc9e45d84017ec2dd113edfe0bb5dc6e",
+    "references/adapter-result-contract.md": "f46bfcd5b47affc09eb4702c481cdff3c49387c85ce51676bd0cba0b14da79e9"
+  },
+  "prose_adapted_files": [
+    "SKILL.md",
+    "references/dashboard-output-contract.md",
+    "references/platform-ui-contract.md"
+  ],
+  "host_acceptance": "not-run",
+  "directory_acceptance": "not-run"
+}

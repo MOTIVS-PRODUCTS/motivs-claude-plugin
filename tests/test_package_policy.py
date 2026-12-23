@@ -178,23 +178,29 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         path.write_text(original)
 
     def test_result_example_uses_real_output_binding_with_the_same_contract(self):
-        import ast
-        import re
         skill_root = self.package / 'skills/excel-workflow-automation-builder'
         path = skill_root / 'references/adapter-result-contract.md'
         self.assertIn('references/adapter-result-contract.md', (skill_root / 'SKILL.md').read_text())
-        blocks = re.findall(r'```python\n(.*?)\n```', path.read_text(), re.S)
-        signature = ast.parse(blocks[0]).body[0]
-        self.assertEqual(signature.name, 'run_automation')
-        self.assertEqual([arg.arg for arg in signature.args.args], ['input_paths', 'output_dir', 'parameters'])
-        result = ast.parse(blocks[1], mode='eval').body
-        values = {key.value: value for key, value in zip(result.keys, result.values)}
-        self.assertEqual(values['status'].value, 'passed')
-        outputs = values['outputs']
-        self.assertEqual(outputs.keys[0].value, 'excel_report')
-        self.assertIsInstance(outputs.values[0], ast.Name)
-        self.assertEqual(outputs.values[0].id, 'report_path')
-        self.assertIn('created, reopened and verified inside that supplied output directory', path.read_text())
+        body = ' '.join(path.read_text().split())
+        for boundary in (
+            'top-level function named `run_automation`',
+            'in order, are `input_paths`, `output_dir`, and `parameters`',
+            '`status` set to `passed` only after the required checks succeed',
+            '`outputs` mapping binds the declared `excel_report` ID to the actual verified path held in `report_path`',
+            'not to a literal example filename or the text of that variable name',
+            'created, reopened and verified inside that supplied output directory',
+        ):
+            self.assertIn(boundary, body)
+
+    def test_code_fences_cannot_return_to_installed_guidance(self):
+        path = self.package / 'skills/excel-workflow-automation-builder/references/adapter-result-contract.md'
+        original = path.read_text()
+        for snippet in ('\n```python\npass\n```\n', '\n~~~json\n{}\n~~~\n'):
+            with self.subTest(snippet=snippet):
+                path.write_text(original + snippet)
+                with self.assertRaisesRegex(ValueError, 'prose contract documentation'):
+                    self.run_check()
+        path.write_text(original)
 
     def test_guidance_does_not_address_a_different_client_or_the_skill_author(self):
         path = self.package / 'skills/excel-workflow-automation-builder/SKILL.md'

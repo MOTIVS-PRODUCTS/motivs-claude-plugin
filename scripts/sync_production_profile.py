@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import re
 
+from directory_prose import present_contracts
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = Path('skills/excel-workflow-automation-builder')
 ADAPTER_REFERENCE = '''# Adapter and result contract
@@ -87,7 +89,7 @@ def adapt(name, text):
         text = text.replace(before, after, 1)
     if re.findall(r'```[^\n]*\n(.*?)```', text, re.S) != before_blocks:
         raise ValueError(f'Production prose adaptation changed a code example: {name}')
-    return text
+    return present_contracts(name, text)
 
 
 def sync(candidate):
@@ -105,6 +107,7 @@ def sync(candidate):
     source = candidate / SKILL
     files = sorted(source.rglob('*'))
     texts = {}
+    presentation_files = []
     for path in files:
         if path.is_symlink():
             raise ValueError('Symlink in candidate')
@@ -113,11 +116,15 @@ def sync(candidate):
         if path.suffix != '.md' or path.stat().st_mode & 0o111:
             raise ValueError('Claude production instructions must be nonexecutable Markdown')
         name = path.relative_to(source).as_posix()
-        texts[name] = adapt(name, path.read_text())
+        canonical_text = path.read_text()
+        if '```' in canonical_text:
+            presentation_files.append(name)
+        texts[name] = adapt(name, canonical_text)
     if set(CHANGES) - set(texts):
         raise ValueError('Required current contract is missing')
     canonical_names = set(texts)
-    texts['references/adapter-result-contract.md'] = ADAPTER_REFERENCE
+    texts['references/adapter-result-contract.md'] = present_contracts(
+        'references/adapter-result-contract.md', ADAPTER_REFERENCE)
     destination = ROOT / 'plugins/motivs' / SKILL
     existing = {p.relative_to(destination).as_posix() for p in destination.rglob('*') if p.is_file()}
     if existing - texts.keys():
@@ -127,16 +134,19 @@ def sync(candidate):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
         path.chmod(0o644)
-    record = {'version': manifest['version'], 'methodology': 'hosted-workflow-v1',
+    record = {'version': '0.11.1', 'methodology': 'hosted-workflow-v1',
+              'canonical_profile_version': manifest['version'],
               'flow_source_commit': build['source']['revision'],
               'flow_source_input_sha256': build['source']['sha256'],
-              'privacy_and_permissions_retained': True, 'canonical_fenced_code_examples_unchanged': True,
+              'privacy_and_permissions_retained': True,
+              'contract_examples_presented_as_prose': True,
+              'contract_presentation_files': sorted(presentation_files + ['references/adapter-result-contract.md']),
               'retained_adapter_contract': {'reference': 'references/adapter-result-contract.md',
                                             'baseline_commit': '1366139616d5702d13337ef2ba2cb5de3b3e4748'},
               'candidate_skill_sha256': {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in sorted(canonical_names)},
               'published_source_skill_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in texts.items()},
               'prose_adapted_files': sorted(CHANGES), 'host_acceptance': 'not-run', 'directory_acceptance': 'not-run'}
-    (ROOT / 'development/production-profile-0.11.0.json').write_text(json.dumps(record, indent=2) + '\n')
+    (ROOT / 'development/production-profile-0.11.1.json').write_text(json.dumps(record, indent=2) + '\n')
 
 
 if __name__ == '__main__':
