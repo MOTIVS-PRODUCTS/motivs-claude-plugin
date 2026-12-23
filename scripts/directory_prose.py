@@ -9,6 +9,8 @@ This module is maintainer tooling and is never part of the installed plugin.
 import json
 import re
 
+from bundled_references import CONSOLIDATED
+
 FENCE = re.compile(r'^```([^\n]*)\n(.*?)^```[ \t]*$', re.M | re.S)
 
 PYTHON_PROSE = {
@@ -54,7 +56,7 @@ FIELD_PROSE = (
 )
 REFERENCE_GUIDE = (
     'Named references below are bundled Markdown documents in the `references` directory.\n'
-    'Read the document with the stated title whenever directed.\n\n'
+    'Read the document or section with the stated title whenever directed.\n\n'
 )
 
 
@@ -90,8 +92,14 @@ def present_contracts(name, text):
         text = text.replace(before, after)
     if name == 'SKILL.md':
         for path, title in REFERENCE_TITLES.items():
+            label = '**' + title + '**'
+            if path in CONSOLIDATED:
+                physical, section = CONSOLIDATED[path]
+                if section != title:
+                    raise ValueError('Bundled reference heading differs from routing')
+                label += ' section of [Platform UI contract](' + physical + ')'
             text = re.sub(r'\[[^\]\n]+\]\(' + re.escape(path) + r'\)',
-                          '**' + title + '**', text)
+                          label, text)
         if REFERENCE_GUIDE not in text:
             if text.count('## Result routing\n') != 1:
                 raise ValueError('Reference routing section changed; review its presentation')

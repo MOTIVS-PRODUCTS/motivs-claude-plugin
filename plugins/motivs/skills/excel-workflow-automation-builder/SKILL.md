@@ -34,7 +34,7 @@ Never substitute internal API calls. If the connection or required
 capability is unavailable, state the exact blocker and stop dependent work.
 
 Named references below are bundled Markdown documents in the `references` directory.
-Read the document with the stated title whenever directed.
+Read the document or section with the stated title whenever directed.
 
 ## Result routing
 
@@ -49,7 +49,7 @@ an output. A filename, prior result or user code comment is never a capability.
   another library by changing its manifest.
 - For `dashboard`, require `schema_version = workflow-build-v1` within `workflow_build`,
   `available = true` and `dashboard-v1`, then read
-  **Dashboard output: one shared production build workflow**.
+  **Dashboard output: one shared production build workflow** section of [Platform UI contract](references/platform-ui-contract.md).
   Its data-only private JSON output replaces the workbook-specific generation,
   blueprint reproduction and reopening instructions below. Motivs prepares the
   fixed offline HTML. Never generate application HTML/CSS/JavaScript.
@@ -91,7 +91,7 @@ never call the handoff complete or create an alternative local bundle.
 Use one self-contained source module: its base filename is `automation` and its file extension is `.py`.
 Also supply `manifest.json` and minimal hosted `requirements.txt`. Keep the exact
 callable `run_automation(input_paths, output_dir, parameters)` at top level.
-Read **Adapter and result contract** for the callable and real output binding.
+Read **Adapter and result contract** section of [Platform UI contract](references/platform-ui-contract.md) for the callable and real output binding.
 Detailed adapter/result schemas and input controls belong to
 [Platform UI contract](references/platform-ui-contract.md); do not invent fields.
 Use `ui.mode = platform-rendered`. Motivs owns the shared design and actions;
