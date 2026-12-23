@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.11.1 - 2026-12-23
+
+- Present contract examples as property tables and plain-language adapter instructions.
+- Preserve exact example fields, values, array order and verification arithmetic.
+- Keep protected execution, privacy, permissions, production OAuth and explicit working-version selection unchanged.
+- Keep directory listing and policy information visible; publication still requires a passing directory review.
+
 ## 0.11.0 - 2026-12-23
 
 - Promote the reviewed shared hosted methodology for Reports and Dashboards.

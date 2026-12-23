@@ -161,6 +161,8 @@ def check(root):
     )
     for path in skill_dir.rglob('*.md'):
         body = path.read_text()
+        require('```' not in body and '~~~' not in body,
+                f"use prose contract documentation, not fenced code examples: {path.relative_to(root)}")
         require(not prohibited.search(body),
                 f"unsupported setup, retrieval or address text in guidance: {path.relative_to(root)}")
         # Additional candidates documented in public reports of the same portal

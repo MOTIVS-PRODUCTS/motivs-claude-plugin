@@ -43,30 +43,44 @@ remote data sources or arbitrary executable UI through the manifest.
 Declare exactly one required Dashboard output. The following is a **synthetic
 structural example**, not customer data, a full manifest or a business rule:
 
-```json
-{
-  "id": "dashboard",
-  "label": "Dashboard",
-  "type": "dashboard",
-  "schema_version": "dashboard-v1",
-  "required": true,
-  "structure": {
-    "schema_version": "dashboard-structure-v1",
-    "title": "Sales overview",
-    "description": "Approved outcome description",
-    "fields": [
-      {"id": "category", "label": "Category", "type": "text"},
-      {"id": "net", "label": "Net sales", "type": "money", "currency": "EUR", "scale": 2}
-    ],
-    "filters": [],
-    "blocks": [
-      {"id": "net_total", "title": "Net sales", "type": "metric", "width": 4, "measure": {"operation": "sum", "field": "net"}},
-      {"id": "by_category", "title": "By category", "type": "columns", "width": 8, "group_by": "category", "measure": {"operation": "sum", "field": "net"}},
-      {"id": "detail", "title": "Detail", "type": "table", "width": 12, "columns": ["category", "net"]}
-    ]
-  }
-}
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `id` | `"dashboard"` |
+| `label` | `"Dashboard"` |
+| `type` | `"dashboard"` |
+| `schema_version` | `"dashboard-v1"` |
+| `required` | `true` |
+| `structure.schema_version` | `"dashboard-structure-v1"` |
+| `structure.title` | `"Sales overview"` |
+| `structure.description` | `"Approved outcome description"` |
+| `structure.fields[0].id` | `"category"` |
+| `structure.fields[0].label` | `"Category"` |
+| `structure.fields[0].type` | `"text"` |
+| `structure.fields[1].id` | `"net"` |
+| `structure.fields[1].label` | `"Net sales"` |
+| `structure.fields[1].type` | `"money"` |
+| `structure.fields[1].currency` | `"EUR"` |
+| `structure.fields[1].scale` | `2` |
+| `structure.filters` | `[]` |
+| `structure.blocks[0].id` | `"net_total"` |
+| `structure.blocks[0].title` | `"Net sales"` |
+| `structure.blocks[0].type` | `"metric"` |
+| `structure.blocks[0].width` | `4` |
+| `structure.blocks[0].measure.operation` | `"sum"` |
+| `structure.blocks[0].measure.field` | `"net"` |
+| `structure.blocks[1].id` | `"by_category"` |
+| `structure.blocks[1].title` | `"By category"` |
+| `structure.blocks[1].type` | `"columns"` |
+| `structure.blocks[1].width` | `8` |
+| `structure.blocks[1].group_by` | `"category"` |
+| `structure.blocks[1].measure.operation` | `"sum"` |
+| `structure.blocks[1].measure.field` | `"net"` |
+| `structure.blocks[2].id` | `"detail"` |
+| `structure.blocks[2].title` | `"Detail"` |
+| `structure.blocks[2].type` | `"table"` |
+| `structure.blocks[2].width` | `12` |
+| `structure.blocks[2].columns[0]` | `"category"` |
+| `structure.blocks[2].columns[1]` | `"net"` |
 
 Place this declaration under `ui.outputs`, replacing labels, units and field
 mapping with approved metadata. Keep the existing required inputs/actions and

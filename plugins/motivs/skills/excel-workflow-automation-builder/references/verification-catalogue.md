@@ -27,12 +27,13 @@ where the result column and the input column mean the same thing.
 
 **Check** an identity — the total did not change, only its arrangement.
 
-```json
-{ "measure": "Net Sales", "equals": "net_sales",
-  "columns": { "net_sales": "Net Sales" },
-  "phrase": "net sales recomputed from the line entries",
-  "tolerance": 0.05 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Net Sales"` |
+| `equals` | `"net_sales"` |
+| `columns.net_sales` | `"Net Sales"` |
+| `phrase` | `"net sales recomputed from the line entries"` |
+| `tolerance` | `0.05` |
 
 **Tolerance** 0.05 for money, 0 for counts.
 
@@ -45,14 +46,15 @@ column, name the parts.** A summary of sales that keeps refunds apart is short
 by exactly the refunds, and an identity on the sales column alone will fail
 every time:
 
-```json
-{ "measure": "Net Sales",
-  "measure_parts": ["Net Sales", "Refund Amount"],
-  "equals": "net_sales",
-  "columns": { "net_sales": "Net Sales" },
-  "phrase": "sales and refunds together check out against the line entries",
-  "tolerance": 0.05 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Net Sales"` |
+| `measure_parts[0]` | `"Net Sales"` |
+| `measure_parts[1]` | `"Refund Amount"` |
+| `equals` | `"net_sales"` |
+| `columns.net_sales` | `"Net Sales"` |
+| `phrase` | `"sales and refunds together check out against the line entries"` |
+| `tolerance` | `0.05` |
 
 For customer-confirmed missing identities and exact duplicates, use the explicit
 `record-identity-v1` input policy described in `platform-ui-contract.md`. It
@@ -78,12 +80,14 @@ result carrying their product.
 
 **Check** the product, recomputed by the platform.
 
-```json
-{ "measure": "Revenue", "equals": "qty * unit_price",
-  "columns": { "qty": "Quantity", "unit_price": "Unit Price" },
-  "phrase": "revenue recomputed from quantity and unit price",
-  "tolerance": 0.05 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Revenue"` |
+| `equals` | `"qty * unit_price"` |
+| `columns.qty` | `"Quantity"` |
+| `columns.unit_price` | `"Unit Price"` |
+| `phrase` | `"revenue recomputed from quantity and unit price"` |
+| `tolerance` | `0.05` |
 
 **Tolerance** 0.05, or 1.00 over tens of thousands of lines where per-line
 rounding accumulates.
@@ -107,12 +111,14 @@ is reported as a blind spot.
 
 **Check** net equals gross minus deductions.
 
-```json
-{ "measure": "Net Pay", "equals": "gross - deductions",
-  "columns": { "gross": "Gross Pay", "deductions": "Total Deductions" },
-  "phrase": "net pay recomputed from gross and deductions",
-  "tolerance": 0.01 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Net Pay"` |
+| `equals` | `"gross - deductions"` |
+| `columns.gross` | `"Gross Pay"` |
+| `columns.deductions` | `"Total Deductions"` |
+| `phrase` | `"net pay recomputed from gross and deductions"` |
+| `tolerance` | `0.01` |
 
 **Tolerance** 0.01. Payroll is expected to be exact to the cent; a wider
 tolerance here hides the errors this check exists to find.
@@ -132,13 +138,15 @@ figure.
 
 **Check** the balance equation.
 
-```json
-{ "measure": "Closing", "equals": "opening + received - issued",
-  "columns": { "opening": "Opening Balance", "received": "Received",
-               "issued": "Issued" },
-  "phrase": "closing balance recomputed from opening, receipts and issues",
-  "tolerance": 0 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Closing"` |
+| `equals` | `"opening + received - issued"` |
+| `columns.opening` | `"Opening Balance"` |
+| `columns.received` | `"Received"` |
+| `columns.issued` | `"Issued"` |
+| `phrase` | `"closing balance recomputed from opening, receipts and issues"` |
+| `tolerance` | `0` |
 
 **Tolerance** 0 for whole units, 0.001 for weights and volumes.
 
@@ -156,12 +164,14 @@ last month passes cleanly.
 
 **Check** the balance is what the two sides make it.
 
-```json
-{ "measure": "Balance", "equals": "debits - credits",
-  "columns": { "debits": "Debe", "credits": "Haber" },
-  "phrase": "balance recomputed from debits and credits",
-  "tolerance": 0.01 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Balance"` |
+| `equals` | `"debits - credits"` |
+| `columns.debits` | `"Debe"` |
+| `columns.credits` | `"Haber"` |
+| `phrase` | `"balance recomputed from debits and credits"` |
+| `tolerance` | `0.01` |
 
 **Tolerance** 0.01.
 
@@ -186,12 +196,13 @@ minus a stated exclusion.
 
 **Check** an identity on the amount carried through.
 
-```json
-{ "measure": "Amount", "equals": "amount",
-  "columns": { "amount": "Importe" },
-  "phrase": "amounts carried through unchanged",
-  "tolerance": 0 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Amount"` |
+| `equals` | `"amount"` |
+| `columns.amount` | `"Importe"` |
+| `phrase` | `"amounts carried through unchanged"` |
+| `tolerance` | `0` |
 
 **Tolerance** 0. Nothing is being recomputed, so any difference is a loss.
 
@@ -209,12 +220,14 @@ subset instead, and say in your report what was excluded and why.
 
 **Check** the product of base and rate.
 
-```json
-{ "measure": "Commission", "equals": "base * rate",
-  "columns": { "base": "Sale Amount", "rate": "Commission Rate" },
-  "phrase": "commission recomputed from the sale amount and the rate",
-  "tolerance": 0.05 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Commission"` |
+| `equals` | `"base * rate"` |
+| `columns.base` | `"Sale Amount"` |
+| `columns.rate` | `"Commission Rate"` |
+| `phrase` | `"commission recomputed from the sale amount and the rate"` |
+| `tolerance` | `0.05` |
 
 **Tolerance** 0.05.
 
@@ -237,13 +250,14 @@ valuation of the difference.
 
 **Check** the variance, valued.
 
-```json
-{ "measure": "Total Cost", "equals": "adjustment_quantity * unit_cost",
-  "columns": { "adjustment_quantity": "Adjustment Quantity",
-               "unit_cost": "Unit Cost" },
-  "phrase": "adjustment value recomputed from the counted difference and unit cost",
-  "tolerance": 0.05 }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Total Cost"` |
+| `equals` | `"adjustment_quantity * unit_cost"` |
+| `columns.adjustment_quantity` | `"Adjustment Quantity"` |
+| `columns.unit_cost` | `"Unit Cost"` |
+| `phrase` | `"adjustment value recomputed from the counted difference and unit cost"` |
+| `tolerance` | `0.05` |
 
 **Tolerance** 0.05.
 
@@ -270,16 +284,17 @@ value.
 **Check** the totals against the same input the tables were built from, naming
 the parts when the card reports them separately.
 
-```json
-{ "name": "Summary", "shape": "card",
-  "reconciliations": [
-    { "measure": "Net Sales",
-      "measure_parts": ["Net Sales", "Refund amount"],
-      "equals": "net_sales",
-      "columns": { "net_sales": "Net Sales" },
-      "phrase": "the reported totals together match every line entry",
-      "tolerance": 0.05 } ] }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `name` | `"Summary"` |
+| `shape` | `"card"` |
+| `reconciliations[0].measure` | `"Net Sales"` |
+| `reconciliations[0].measure_parts[0]` | `"Net Sales"` |
+| `reconciliations[0].measure_parts[1]` | `"Refund amount"` |
+| `reconciliations[0].equals` | `"net_sales"` |
+| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
+| `reconciliations[0].phrase` | `"the reported totals together match every line entry"` |
+| `reconciliations[0].tolerance` | `0.05` |
 
 **Cannot prove** anything about rows sitting below the card. A ranking table
 under the metrics is a different thing entirely and is reported as unchecked.

@@ -73,16 +73,11 @@ from the task description, **before writing the automation code**. It is what th
 platform checks the finished result against, so deriving it from a finished output
 would check the code against itself.
 
-```json
-{
-  "verification": {
-    "grain": {
-      "columns": ["product", "month"],
-      "phrase": "product and month"
-    }
-  }
-}
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `verification.grain.columns[0]` | `"product"` |
+| `verification.grain.columns[1]` | `"month"` |
+| `verification.grain.phrase` | `"product and month"` |
 
 - `columns` names the result columns whose combination must not repeat. A join that
   multiplied rows, or an aggregation that lost groups, is caught here and nowhere else.
@@ -111,16 +106,14 @@ A bare `grain` describes a result of one table. When the automation writes a wor
 of several sheets, each sheet stands for something different and declares its own
 grain under `verification.sheets`:
 
-```json
-{
-  "verification": {
-    "sheets": [
-      { "name": "Top 10", "grain": { "columns": ["item"], "phrase": "product" } },
-      { "name": "Daily trend", "grain": { "columns": ["date"], "phrase": "day" } }
-    ]
-  }
-}
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `verification.sheets[0].name` | `"Top 10"` |
+| `verification.sheets[0].grain.columns[0]` | `"item"` |
+| `verification.sheets[0].grain.phrase` | `"product"` |
+| `verification.sheets[1].name` | `"Daily trend"` |
+| `verification.sheets[1].grain.columns[0]` | `"date"` |
+| `verification.sheets[1].grain.phrase` | `"day"` |
 
 - `name` must match the worksheet title exactly, including case and spacing.
 - Declare **every** sheet the automation writes. A sheet nobody declared is reported
@@ -139,10 +132,11 @@ Tracing works by column name: the identifier in the result must exist in the inp
 under the same name. A report often speaks the reader's language while the export
 speaks the vendor's, so the grain can declare where a renamed identifier comes from:
 
-```json
-{ "grain": { "columns": ["Позиция"], "phrase": "inventory item",
-             "sources": { "Позиция": "Item name" } } }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `grain.columns[0]` | `"Позиция"` |
+| `grain.phrase` | `"inventory item"` |
+| `grain.sources.Позиция` | `"Item name"` |
 
 Each `sources` key must be one of the grain columns; the value is the input column it
 is traced from. Columns without an entry trace by their own name, as before. Declare a
@@ -159,22 +153,15 @@ in it were added up correctly, which is why a result with only a grain is report
 `Shape only` and never reaches green. A reconciliation is what carries a verdict to
 green: the platform recomputes the measure from the input itself and compares.
 
-```json
-{
-  "verification": {
-    "grain": { "columns": ["Category"], "phrase": "product category" },
-    "reconciliations": [
-      {
-        "measure": "Net Sales",
-        "equals": "net_sales",
-        "columns": { "net_sales": "Net Sales" },
-        "phrase": "net sales recomputed from the line entries",
-        "tolerance": 0.05
-      }
-    ]
-  }
-}
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `verification.grain.columns[0]` | `"Category"` |
+| `verification.grain.phrase` | `"product category"` |
+| `verification.reconciliations[0].measure` | `"Net Sales"` |
+| `verification.reconciliations[0].equals` | `"net_sales"` |
+| `verification.reconciliations[0].columns.net_sales` | `"Net Sales"` |
+| `verification.reconciliations[0].phrase` | `"net sales recomputed from the line entries"` |
+| `verification.reconciliations[0].tolerance` | `0.05` |
 
 - `measure` is the **result** column whose values are summed. Write it exactly as the
   result spells it, spaces and all.
@@ -196,12 +183,15 @@ spot rather than silently skipped.
 
 In a workbook, a sheet declares its own checks beside its own grain:
 
-```json
-{ "name": "Summary", "grain": { "columns": ["Category"], "phrase": "product category" },
-  "reconciliations": [ { "measure": "Net Sales", "equals": "net_sales",
-                         "columns": { "net_sales": "Net Sales" },
-                         "phrase": "net sales recomputed from the line entries" } ] }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `name` | `"Summary"` |
+| `grain.columns[0]` | `"Category"` |
+| `grain.phrase` | `"product category"` |
+| `reconciliations[0].measure` | `"Net Sales"` |
+| `reconciliations[0].equals` | `"net_sales"` |
+| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
+| `reconciliations[0].phrase` | `"net sales recomputed from the line entries"` |
 
 ### When the report splits a flow into parts
 
@@ -211,13 +201,14 @@ automation never made. The expression deliberately has no conditionals, so it ca
 say "rows that are not refunds" — it does not need to, because the report already
 separated the parts and the check can add them back:
 
-```json
-{ "measure": "Net Sales",
-  "measure_parts": ["Net Sales", "Refund Amount"],
-  "equals": "net_sales",
-  "columns": { "net_sales": "Net Sales" },
-  "phrase": "sales and refunds together check out against the line entries" }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Net Sales"` |
+| `measure_parts[0]` | `"Net Sales"` |
+| `measure_parts[1]` | `"Refund Amount"` |
+| `equals` | `"net_sales"` |
+| `columns.net_sales` | `"Net Sales"` |
+| `phrase` | `"sales and refunds together check out against the line entries"` |
 
 `measure_parts` lists **result** columns that add up to the whole. Not an expression:
 you name the columns the report divided the flow into, and the platform builds the sum.
@@ -232,16 +223,22 @@ commit those decisions to the build brief before changing verification. Set
 each affected reconciliation (including the summary card). The platform recomputes
 the selected records independently; it does not trust a notebook's excluded total.
 
-```json
-{ "measure": "Receipts", "equals": "qty", "columns": { "qty": "Quantity" },
-  "phrase": "receipts recomputed from accepted receiving records",
-  "input_policy": {
-    "kind": "unique_records", "key": "Receipt ID",
-    "details": { "SKU": "text", "Putaway Location": "text", "Quantity": "number",
-                 "Received At": "datetime", "Status": "text" },
-    "missing_key": "exclude_with_count", "duplicates": "count_once", "conflicts": "stop"
-  } }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `measure` | `"Receipts"` |
+| `equals` | `"qty"` |
+| `columns.qty` | `"Quantity"` |
+| `phrase` | `"receipts recomputed from accepted receiving records"` |
+| `input_policy.kind` | `"unique_records"` |
+| `input_policy.key` | `"Receipt ID"` |
+| `input_policy.details.SKU` | `"text"` |
+| `input_policy.details.Putaway Location` | `"text"` |
+| `input_policy.details.Quantity` | `"number"` |
+| `input_policy.details.Received At` | `"datetime"` |
+| `input_policy.details.Status` | `"text"` |
+| `input_policy.missing_key` | `"exclude_with_count"` |
+| `input_policy.duplicates` | `"count_once"` |
+| `input_policy.conflicts` | `"stop"` |
 
 - Declare every business field that makes two transactions different, including
   every source measure column. Never omit a conflicting field to pass a check.
@@ -271,15 +268,16 @@ number on the right. It is not a table and has no grain, so read as one it yield
 header made of the first metric and its value — which names nothing and can be checked
 against nothing. Declare it for what it is:
 
-```json
-{ "name": "Summary", "shape": "card",
-  "reconciliations": [
-    { "measure": "Net Sales",
-      "measure_parts": ["Net Sales", "Refund amount"],
-      "equals": "net_sales",
-      "columns": { "net_sales": "Net Sales" },
-      "phrase": "the reported totals together match every line entry" } ] }
-```
+| Property | Setting in this structural illustration |
+| --- | --- |
+| `name` | `"Summary"` |
+| `shape` | `"card"` |
+| `reconciliations[0].measure` | `"Net Sales"` |
+| `reconciliations[0].measure_parts[0]` | `"Net Sales"` |
+| `reconciliations[0].measure_parts[1]` | `"Refund amount"` |
+| `reconciliations[0].equals` | `"net_sales"` |
+| `reconciliations[0].columns.net_sales` | `"Net Sales"` |
+| `reconciliations[0].phrase` | `"the reported totals together match every line entry"` |
 
 - A card declares no `grain`: it holds one row, so uniqueness says nothing.
 - A card must declare at least one check. Without one it is held to nothing, and that

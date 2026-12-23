@@ -47,9 +47,7 @@ Ask one logical group of questions at a time. Use multiple-choice answers when p
 
 Label inferred rules exactly:
 
-```text
-Proposed rule - needs confirmation
-```
+> Proposed rule - needs confirmation
 
 Do not begin final production implementation until material rules have been confirmed.
 
