@@ -9,6 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from directory_prose import present_contracts, REFERENCE_GUIDE, REFERENCE_TITLES
+from bundled_references import CONSOLIDATED, assemble, read_reference
 
 BASELINE = json.loads((ROOT / 'tests/fixtures/contract-illustrations-0.11.0.json').read_text())
 SKILL = ROOT / 'plugins/motivs/skills/excel-workflow-automation-builder'
@@ -33,7 +34,7 @@ class DirectoryProseTests(unittest.TestCase):
         total = 0
         for name, old in BASELINE.items():
             expected = [json.loads(body) for language, body in BLOCK.findall(old) if language == 'json']
-            tables = TABLE.findall((SKILL / name).read_text())
+            tables = TABLE.findall(read_reference(SKILL, name))
             self.assertEqual(len(tables), len(expected), name)
             for table, example in zip(tables, expected):
                 actual = {}
@@ -60,7 +61,7 @@ class DirectoryProseTests(unittest.TestCase):
                                   'prepares one trusted **Dashboard HTML artifact** and')
                 old = old.replace('Place this declaration under `ui.outputs`,',
                                   'Place this declaration in `outputs` within `ui`,')
-            new = (SKILL / name).read_text()
+            new = read_reference(SKILL, name)
             offset = 0
             previous_end = 0
             for block in BLOCK.finditer(old):
@@ -73,17 +74,17 @@ class DirectoryProseTests(unittest.TestCase):
 
     def test_table_property_navigation_cannot_be_mistaken_for_a_hostname(self):
         for name in BASELINE:
-            for table in TABLE.findall((SKILL / name).read_text()):
+            for table in TABLE.findall(read_reference(SKILL, name)):
                 for line in table.splitlines():
                     path = re.fullmatch(r'\| `([^`]+)` \| `(.*)` \|', line).group(1)
                     self.assertNotIn('.', path, name)
-        dashboard = (SKILL / 'references/dashboard-output-contract.md').read_text()
+        dashboard = read_reference(SKILL, 'references/dashboard-output-contract.md')
         self.assertIn('in `outputs` within `ui`', dashboard)
         self.assertIn('one trusted **Dashboard HTML artifact**', dashboard)
 
     def test_reviewed_presentation_is_reproducible_and_idempotent(self):
         for name, old in BASELINE.items():
-            expected = (SKILL / name).read_text()
+            expected = read_reference(SKILL, name)
             self.assertEqual(present_contracts(name, old), expected, name)
             self.assertEqual(present_contracts(name, expected), expected, name)
 
@@ -92,9 +93,33 @@ class DirectoryProseTests(unittest.TestCase):
         self.assertIn(REFERENCE_GUIDE, skill)
         self.assertEqual(len(REFERENCE_TITLES), 10)
         for path, title in REFERENCE_TITLES.items():
-            self.assertTrue((SKILL / path).is_file(), path)
             self.assertIn(f'**{title}**', skill, path)
-            self.assertEqual((SKILL / path).read_text().splitlines()[0], '# ' + title, path)
+            self.assertEqual(read_reference(SKILL, path).splitlines()[0], '# ' + title, path)
+            if path in CONSOLIDATED:
+                physical, _ = CONSOLIDATED[path]
+                self.assertIn('section of [Platform UI contract](' + physical + ')', skill)
+                self.assertFalse((SKILL / path).exists())
+
+    def test_complete_installed_file_inventory_matches_the_serving_version(self):
+        baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())
+        package = ROOT / 'plugins/motivs'
+        actual = sorted(path.relative_to(package).as_posix() for path in package.rglob('*') if path.is_file())
+        self.assertEqual(actual, baseline['files'])
+
+    def test_address_shaped_tokens_are_unchanged_in_each_existing_file(self):
+        baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())
+        package = ROOT / 'plugins/motivs'
+        pattern = r'(?<![\w.-])[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+'
+        for name, old in baseline['per_file_tokens'].items():
+            added = set(re.findall(pattern, (package / name).read_text())) - set(old)
+            self.assertEqual({value for value in added if not re.fullmatch(r'\d+\.\d+\.\d+', value)}, set(), name)
+
+    def test_consolidation_keeps_each_contract_body_in_full(self):
+        logical = {name: read_reference(SKILL, name) for name in BASELINE}
+        logical['references/platform-ui-contract.md'] = read_reference(SKILL, 'references/platform-ui-contract.md')
+        assembled = assemble(logical)
+        self.assertEqual(assembled['references/platform-ui-contract.md'],
+                         (SKILL / 'references/platform-ui-contract.md').read_text())
 
     def test_new_release_names_no_new_address_shaped_tokens_or_reference_targets(self):
         baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())

@@ -69,5 +69,146 @@
     "references/scenario-analysis.md",
     "references/verification-catalogue.md",
     "verification-catalogue.md"
-  ]
+  ],
+  "files": [
+    ".claude-plugin/icon.png",
+    ".claude-plugin/plugin.json",
+    ".mcp.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "skills/excel-workflow-automation-builder/SKILL.md",
+    "skills/excel-workflow-automation-builder/references/architecture.md",
+    "skills/excel-workflow-automation-builder/references/change-management.md",
+    "skills/excel-workflow-automation-builder/references/collaboration-and-versions.md",
+    "skills/excel-workflow-automation-builder/references/decision-support.md",
+    "skills/excel-workflow-automation-builder/references/excel-preservation.md",
+    "skills/excel-workflow-automation-builder/references/outcome-routing.md",
+    "skills/excel-workflow-automation-builder/references/pipeline-definition.md",
+    "skills/excel-workflow-automation-builder/references/platform-agent-bridge.md",
+    "skills/excel-workflow-automation-builder/references/platform-ui-contract.md",
+    "skills/excel-workflow-automation-builder/references/prediction.md",
+    "skills/excel-workflow-automation-builder/references/privacy-safe-diagnostics.md",
+    "skills/excel-workflow-automation-builder/references/rule-based-planning.md",
+    "skills/excel-workflow-automation-builder/references/scenario-analysis.md",
+    "skills/excel-workflow-automation-builder/references/security-and-privacy.md",
+    "skills/excel-workflow-automation-builder/references/testing-and-release.md",
+    "skills/excel-workflow-automation-builder/references/validation-and-reconciliation.md",
+    "skills/excel-workflow-automation-builder/references/verification-catalogue.md",
+    "skills/excel-workflow-automation-builder/references/workflow-discovery.md"
+  ],
+  "per_file_tokens": {
+    ".claude-plugin/plugin.json": [
+      "0.7.11",
+      "README.md",
+      "github.com",
+      "icon.png",
+      "motivs.ai"
+    ],
+    ".mcp.json": [
+      "mcp.motivs.ai"
+    ],
+    "CHANGELOG.md": [
+      "0.7.10",
+      "0.7.11",
+      "0.7.3",
+      "0.7.4",
+      "0.7.5",
+      "0.7.6",
+      "0.7.7",
+      "0.7.8",
+      "0.7.9"
+    ],
+    "README.md": [
+      "0.7.11",
+      "access.can_pin",
+      "mcp.motivs.ai",
+      "motivs.ai"
+    ],
+    "skills/excel-workflow-automation-builder/SKILL.md": [
+      "access.can_pin",
+      "collaboration-and-versions.md",
+      "decision-support.md",
+      "implementation_contract.minimum_intelligence.mode",
+      "manifest.json",
+      "monthly_sales_report_20260714.xlsx",
+      "outcome-routing.md",
+      "platform-agent-bridge.md",
+      "platform-ui-contract.md",
+      "prediction.md",
+      "privacy-safe-diagnostics.md",
+      "profile.json",
+      "requirements.txt",
+      "rule-based-planning.md",
+      "scenario-analysis.md",
+      "ui.mode",
+      "validation.issues",
+      "validation_report.json",
+      "verification-catalogue.md",
+      "verification.sheets"
+    ],
+    "skills/excel-workflow-automation-builder/references/architecture.md": [
+      "manifest.json",
+      "profile.json",
+      "requirements.txt",
+      "validation_report.json"
+    ],
+    "skills/excel-workflow-automation-builder/references/change-management.md": [
+      "collaboration-and-versions.md"
+    ],
+    "skills/excel-workflow-automation-builder/references/collaboration-and-versions.md": [
+      "access.can_create",
+      "access.can_manage",
+      "access.can_pin"
+    ],
+    "skills/excel-workflow-automation-builder/references/decision-support.md": [],
+    "skills/excel-workflow-automation-builder/references/excel-preservation.md": [],
+    "skills/excel-workflow-automation-builder/references/outcome-routing.md": [
+      "implementation_contract.minimum_intelligence.mode"
+    ],
+    "skills/excel-workflow-automation-builder/references/pipeline-definition.md": [
+      "pandas.read_csv"
+    ],
+    "skills/excel-workflow-automation-builder/references/platform-agent-bridge.md": [
+      "access.can_pin",
+      "collaboration-and-versions.md",
+      "confirmation_provenance.source"
+    ],
+    "skills/excel-workflow-automation-builder/references/platform-ui-contract.md": [
+      "0.01",
+      "0.05",
+      "17.95",
+      "manifest.json",
+      "ui.mode",
+      "verification-catalogue.md",
+      "verification.grain",
+      "verification.sheets"
+    ],
+    "skills/excel-workflow-automation-builder/references/prediction.md": [
+      "privacy-safe-diagnostics.md"
+    ],
+    "skills/excel-workflow-automation-builder/references/privacy-safe-diagnostics.md": [],
+    "skills/excel-workflow-automation-builder/references/rule-based-planning.md": [],
+    "skills/excel-workflow-automation-builder/references/scenario-analysis.md": [],
+    "skills/excel-workflow-automation-builder/references/security-and-privacy.md": [],
+    "skills/excel-workflow-automation-builder/references/testing-and-release.md": [
+      "Run.bat",
+      "Run.command",
+      "access.can_pin",
+      "manifest.json",
+      "profile.json",
+      "requirements.txt",
+      "validation_report.json"
+    ],
+    "skills/excel-workflow-automation-builder/references/validation-and-reconciliation.md": [],
+    "skills/excel-workflow-automation-builder/references/verification-catalogue.md": [
+      "0.001",
+      "0.01",
+      "0.05",
+      "1.00",
+      "510.58",
+      "platform-ui-contract.md"
+    ],
+    "skills/excel-workflow-automation-builder/references/workflow-discovery.md": []
+  }
 }

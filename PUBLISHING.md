@@ -24,6 +24,12 @@ The owner then supplied a 0.11.1 refusal for a new web address, with another
 passing security scan. Version **0.11.2** uses breadcrumb property navigation
 and removes two unnecessary address-shaped examples. Actual public HTTPS
 addresses and the production connection remain unchanged.
+The owner also supplied refusals for 0.11.2 and 0.11.3 with the same new-address
+finding. The serving version remains 0.7.11. Candidate **0.11.4** restores the
+serving version's complete installed file inventory and preserves the full new
+contracts as sections of an existing document. This is not a confirmed private
+matcher diagnosis or directory approval; see the
+[full-package audit](development/directory-review-0.11.4.md).
 Historical 0.7.x findings remain below as history. Local checks cover package
 structure and selected invariants only; they do not establish live workflow
 success, legal compliance, or Anthropic approval.
@@ -36,7 +42,7 @@ No reviewer account, compliance attestation, or demo evidence is supplied here.
 - Publisher: **MOTIVS OÜ**, the company behind [motivs.ai](https://motivs.ai).
   Motivs is the product and company brand; keep the identifier and display name.
 - Plugin and marketplace name: `motivs`. Preserve this identity for updates.
-- Current package version: `0.11.2`; increase it for every shipped package change.
+- Current package version: `0.11.4`; increase it for every shipped package change.
 - First source candidate: merge the reviewed release PR, then validate the exact
   resulting commit on `main`. Record that commit and version with the submission.
 - The methodology comes from the reviewed Flow production profile. The Claude

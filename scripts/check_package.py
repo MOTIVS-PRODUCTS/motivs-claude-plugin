@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from directory_prose import REFERENCE_GUIDE, REFERENCE_TITLES
+from bundled_references import read_reference
 
 PUBLIC_URLS = {
     'https://motivs.ai',
@@ -251,16 +252,23 @@ def check(root):
     require('Never include an account email' in collaboration, "profile privacy guard missing")
     require('only the current automation owner can change its working pin' not in collaboration,
             "working pin guidance excludes workspace Owner")
-    dashboard = skill_dir / 'references/dashboard-output-contract.md'
+    dashboard = skill_dir / 'references/platform-ui-contract.md'
     dashboard_title = REFERENCE_TITLES['references/dashboard-output-contract.md']
-    require(dashboard.is_file() and f'**{dashboard_title}**' in skill,
+    try:
+        contract = read_reference(skill_dir, 'references/dashboard-output-contract.md')
+    except (OSError, ValueError):
+        contract = ''
+    require(bool(contract) and f'**{dashboard_title}**' in skill,
             'Dashboard contract must exist and be routed from the single skill')
     require(REFERENCE_GUIDE in skill, 'named bundled references need explicit reading instructions')
     for path, title in REFERENCE_TITLES.items():
-        require((skill_dir / path).is_file() and f'**{title}**' in skill,
+        try:
+            reference = read_reference(skill_dir, path)
+        except (OSError, ValueError):
+            reference = ''
+        require(reference.startswith('# ' + title + '\n') and f'**{title}**' in skill,
                 f'bundled reference must exist and be routed by title: {title}')
-    if dashboard.is_file():
-        contract = dashboard.read_text()
+    if contract:
         require('dashboard.html' not in contract and '`ui.outputs`' not in contract,
                 'use Dashboard artifact and output-container prose, not address-shaped examples')
         for boundary in ('workflow-build-v1', '`feature_kind` within `automation`', 'dashboard-v1',

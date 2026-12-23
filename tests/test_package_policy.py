@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from check_package import check
+from bundled_references import read_reference
 
 SOURCE = Path(__file__).resolve().parents[1]
 
@@ -37,15 +38,15 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
         self.run_check()
 
     def test_dashboard_contract_must_be_present_and_routed(self):
-        path = self.package / 'skills/excel-workflow-automation-builder/references/dashboard-output-contract.md'
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
         body = path.read_text()
-        path.unlink()
+        path.write_text(body.replace('# Dashboard output: one shared production build workflow', '# Removed contract section'))
         with self.assertRaisesRegex(ValueError, 'Dashboard contract'):
             self.run_check()
         path.write_text(body)
 
     def test_dashboard_cannot_promise_unsupported_filters_or_infer_its_kind(self):
-        path = self.package / 'skills/excel-workflow-automation-builder/references/dashboard-output-contract.md'
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
         original = path.read_text()
         for boundary in ('`feature_kind` within `automation`', 'Set `filters: []`', 'no global filters or click-to-filter actions'):
             with self.subTest(boundary=boundary):
@@ -185,9 +186,9 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
 
     def test_result_example_uses_real_output_binding_with_the_same_contract(self):
         skill_root = self.package / 'skills/excel-workflow-automation-builder'
-        path = skill_root / 'references/adapter-result-contract.md'
+        path = skill_root / 'references/platform-ui-contract.md'
         self.assertIn('**Adapter and result contract**', (skill_root / 'SKILL.md').read_text())
-        body = ' '.join(path.read_text().split())
+        body = ' '.join(read_reference(skill_root, 'references/adapter-result-contract.md').split())
         for boundary in (
             'top-level function named `run_automation`',
             'in order, are `input_paths`, `output_dir`, and `parameters`',
@@ -199,7 +200,7 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
             self.assertIn(boundary, body)
 
     def test_code_fences_cannot_return_to_installed_guidance(self):
-        path = self.package / 'skills/excel-workflow-automation-builder/references/adapter-result-contract.md'
+        path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
         original = path.read_text()
         for snippet in ('\n```python\npass\n```\n', '\n~~~json\n{}\n~~~\n'):
             with self.subTest(snippet=snippet):

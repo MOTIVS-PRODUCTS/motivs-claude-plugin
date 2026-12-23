@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.11.4 - 2026-12-23
+
+- Keep the same installed file paths as the serving version.
+- Include the full Dashboard and adapter contracts as sections of the existing Platform UI reference.
+- Preserve all current guidance, contract settings and production destinations; directory acceptance remains unconfirmed.
+
 ## 0.11.3 - 2026-12-23
 
 - Identify bundled reference documents by title and describe nested fields through their object hierarchy.
