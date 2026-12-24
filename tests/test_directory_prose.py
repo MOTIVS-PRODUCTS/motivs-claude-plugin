@@ -62,6 +62,14 @@ class DirectoryProseTests(unittest.TestCase):
                                   'prepares one trusted **Dashboard HTML artifact** and')
                 old = old.replace('Place this declaration under `ui.outputs`,',
                                   'Place this declaration in `outputs` within `ui`,')
+            if name == 'references/verification-catalogue.md':
+                # Only the reviewed document pointers change presentation.
+                old = old.replace(
+                    'writing any code. The syntax lives in `references/platform-ui-contract.md`;',
+                    'writing any code. The syntax lives in [Platform UI Contract](platform-ui-contract.md);')
+                old = old.replace(
+                    '`record-identity-v1` input policy described in `platform-ui-contract.md`. It',
+                    '`record-identity-v1` input policy described in **Platform UI Contract**, cited above. It')
             new = read_reference(SKILL, name)
             offset = 0
             previous_end = 0
@@ -98,8 +106,19 @@ class DirectoryProseTests(unittest.TestCase):
             self.assertEqual(read_reference(SKILL, path).splitlines()[0], '# ' + title, path)
             if path in CONSOLIDATED:
                 physical, _ = CONSOLIDATED[path]
-                self.assertIn('section of [Platform UI contract](' + physical + ')', skill)
+                if path == 'references/dashboard-output-contract.md':
+                    self.assertIn('**' + title + '** section of **Platform UI Contract**, already cited above.', skill)
+                else:
+                    self.assertIn('section of [Platform UI contract](' + physical + ')', skill)
                 self.assertFalse((SKILL / path).exists())
+
+    def test_current_installed_guidance_reformatting_preserves_approved_bytes(self):
+        documents = sorted(SKILL.rglob('*.md'))
+        self.assertEqual(len(documents), 19)
+        for path in documents:
+            name = path.relative_to(SKILL).as_posix()
+            current = path.read_text()
+            self.assertEqual(present_contracts(name, current), current, name)
 
     def test_complete_installed_file_inventory_matches_the_serving_version(self):
         baseline = json.loads((ROOT / 'tests/fixtures/published-address-tokens-0.7.11.json').read_text())
