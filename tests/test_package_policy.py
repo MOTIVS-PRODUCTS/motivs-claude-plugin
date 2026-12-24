@@ -37,6 +37,20 @@ class DirectoryPackagePolicyTests(unittest.TestCase):
     def test_metadata_only_icon_package_is_valid(self):
         self.run_check()
 
+    def test_current_release_notes_cannot_imply_directory_endorsement(self):
+        path = self.package / 'CHANGELOG.md'
+        original = path.read_text()
+        for claim in (
+            'Preserve instructions from the source revision that passed directory policy and security scanning.',
+            'Anthropic verified this plugin.',
+            'Approved by the directory.',
+        ):
+            with self.subTest(claim=claim):
+                path.write_text(original.replace('## Current package\n', '## Current package\n\n' + claim + '\n', 1))
+                with self.assertRaisesRegex(ValueError, 'without directory endorsement claims'):
+                    self.run_check()
+        path.write_text(original)
+
     def test_dashboard_contract_must_be_present_and_routed(self):
         path = self.package / 'skills/excel-workflow-automation-builder/references/platform-ui-contract.md'
         body = path.read_text()
