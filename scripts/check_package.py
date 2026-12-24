@@ -164,8 +164,17 @@ def check(root):
             "README must identify the authoritative package version")
     require('version is declared in its plugin manifest' in (repository / 'README.md').read_text(),
             "repository README must identify the authoritative package version")
-    require('## Current package\n' in (root / 'CHANGELOG.md').read_text(),
+    changelog = (root / 'CHANGELOG.md').read_text()
+    require('## Current package\n' in changelog,
             "current package notes missing from changelog")
+    current_notes = changelog.split('## Current package\n', 1)[-1].split('\n## ', 1)[0]
+    backing_claim = re.compile(
+        r'\b(?:anthropic|directory)\b[^.!?\n]*\b(?:approv\w*|verif\w*|endors\w*|review\w*|pass\w*)\b'
+        r'|\b(?:approv\w*|verif\w*|endors\w*|review\w*|pass\w*)\b[^.!?\n]*\b(?:anthropic|directory)\b',
+        re.IGNORECASE,
+    )
+    require(not backing_claim.search(current_notes),
+            "current release notes must describe technical changes without directory endorsement claims")
     require(bool((root / 'LICENSE').read_text().strip()), "license missing")
     require((root / 'LICENSE').read_bytes() == (repository / 'LICENSE').read_bytes(),
             "installed license differs from repository license")
