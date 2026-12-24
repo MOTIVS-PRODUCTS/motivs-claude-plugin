@@ -49,7 +49,7 @@ an output. A filename, prior result or user code comment is never a capability.
   another library by changing its manifest.
 - For `dashboard`, require `schema_version = workflow-build-v1` within `workflow_build`,
   `available = true` and `dashboard-v1`, then read
-  **Dashboard output: one shared production build workflow** section of [Platform UI contract](references/platform-ui-contract.md).
+  **Dashboard output: one shared production build workflow** section of **Platform UI Contract**, already cited above.
   Its data-only private JSON output replaces the workbook-specific generation,
   blueprint reproduction and reopening instructions below. Motivs prepares the
   fixed offline HTML. Never generate application HTML/CSS/JavaScript.

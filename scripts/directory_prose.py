@@ -88,6 +88,14 @@ def contract_table(value):
 
 
 def present_contracts(name, text):
+    # Reviewed local-reference presentation only; no contract or guard changes.
+    if name == 'references/verification-catalogue.md':
+        text = text.replace(
+            'writing any code. The syntax lives in `references/platform-ui-contract.md`;',
+            'writing any code. The syntax lives in [Platform UI Contract](platform-ui-contract.md);')
+        text = text.replace(
+            '`record-identity-v1` input policy described in `platform-ui-contract.md`. It',
+            '`record-identity-v1` input policy described in **Platform UI Contract**, cited above. It')
     for before, after in FIELD_PROSE:
         text = text.replace(before, after)
     if name == 'SKILL.md':
@@ -100,6 +108,11 @@ def present_contracts(name, text):
                 label += ' section of [Platform UI contract](' + physical + ')'
             text = re.sub(r'\[[^\]\n]+\]\(' + re.escape(path) + r'\)',
                           label, text)
+        text = text.replace(
+            '**Dashboard output: one shared production build workflow** section of '
+            '[Platform UI contract](references/platform-ui-contract.md).',
+            '**Dashboard output: one shared production build workflow** section of '
+            '**Platform UI Contract**, already cited above.')
         if REFERENCE_GUIDE not in text:
             if text.count('## Result routing\n') != 1:
                 raise ValueError('Reference routing section changed; review its presentation')

@@ -2,7 +2,7 @@
 
 Recognisable report shapes and the arithmetic each one owes. Read this when
 declaring `verification` in the manifest, after picking the grain and before
-writing any code. The syntax lives in `references/platform-ui-contract.md`;
+writing any code. The syntax lives in [Platform UI Contract](platform-ui-contract.md);
 this file is about which check a given task actually calls for.
 
 Pick a form by what the task describes, the way you pick a grain. If the task
@@ -57,7 +57,7 @@ every time:
 | `tolerance` | `0.05` |
 
 For customer-confirmed missing identities and exact duplicates, use the explicit
-`record-identity-v1` input policy described in `platform-ui-contract.md`. It
+`record-identity-v1` input policy described in **Platform UI Contract**, cited above. It
 recomputes accepted records independently and refuses conflicting details; it is
 not a general filtering facility. Never retrofit it to an old immutable version
 or declare it just to make a failed total pass. Check the displayed exceptions
